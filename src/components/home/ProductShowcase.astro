@@ -175,6 +175,7 @@ const highlights = [
   .vh-featured-shot {
     position: relative;
     aspect-ratio: 16 / 10;
+    line-height: 0;
     overflow: hidden;
   }
 
@@ -183,7 +184,6 @@ const highlights = [
     height: 100%;
     object-fit: cover;
     object-position: left top;
-    display: block;
     transition: transform 320ms var(--vds-ease, cubic-bezier(0.25, 1, 0.5, 1));
   }
 
@@ -250,6 +250,7 @@ const highlights = [
 
   .vh-highlight-media {
     aspect-ratio: 16 / 10;
+    line-height: 0;
     background: var(--vds-surface-sunken, #f6f5f3);
     border-bottom: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
     overflow: hidden;
@@ -260,7 +261,6 @@ const highlights = [
     height: 100%;
     object-fit: cover;
     object-position: left top;
-    display: block;
     transition: transform 320ms var(--vds-ease, cubic-bezier(0.25, 1, 0.5, 1));
   }
 
