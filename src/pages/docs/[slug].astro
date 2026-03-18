@@ -20,12 +20,23 @@ const pageTitle = fm.title ?? slug
   .replace(/-/g, ' ')
   .replace(/\b\w/g, (c: string) => c.toUpperCase());
 
+function parseMetaParts(val: string): Array<{ code: boolean; text: string }> {
+  return String(val)
+    .split(/(`[^`]+`)/g)
+    .filter(Boolean)
+    .map(part =>
+      part.startsWith('`') && part.endsWith('`')
+        ? { code: true, text: part.slice(1, -1) }
+        : { code: false, text: part }
+    );
+}
+
 const meta = [
   { key: 'Version',      val: fm.version     },
   { key: 'Files',        val: fm.files       },
   { key: 'Author',       val: fm.author      },
   { key: 'Last Updated', val: fm.lastUpdated },
-].filter(m => m.val);
+].filter(m => m.val).map(m => ({ ...m, parts: parseMetaParts(m.val) }));
 ---
 
 <BaseLayout title={pageTitle} activeSection="documentation">
@@ -46,7 +57,13 @@ const meta = [
           {meta.map(m => (
             <>
               <dt>{m.key}</dt>
-              <dd>{m.val}</dd>
+              <dd class="doc-meta-val">
+                {m.parts.map(p =>
+                  p.code
+                    ? <code class="meta-code">{p.text}</code>
+                    : <span class="meta-sep">{p.text}</span>
+                )}
+              </dd>
             </>
           ))}
         </dl>
@@ -143,11 +160,28 @@ const meta = [
     font-weight: 500;
     font-family: var(--mono);
     color: var(--vds-text);
-    padding: 11px 16px;
+    padding: 10px 16px;
     border-bottom: 1px solid var(--vds-border);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 6px;
     word-break: break-word;
+  }
+
+  .meta-code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    background: var(--vds-surface-sunken);
+    color: var(--vds-text-heading);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xs);
+    padding: 2px 7px;
+  }
+
+  .meta-sep {
+    color: var(--vds-text-subtle);
   }
 
   .doc-meta dt:last-of-type,

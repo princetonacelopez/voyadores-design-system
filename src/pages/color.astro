@@ -212,7 +212,10 @@ const darkColumns = [
   <!-- ── 2. Official Brand Navy Accent Callout ───────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
-      <h2 class="sec-title">Brand Accent <span class="navy-chip">Logo Identity</span></h2>
+      <div class="sec-title-row">
+        <h2 class="sec-title">Brand Accent</h2>
+        <span class="navy-chip">Logo Identity</span>
+      </div>
       <p class="sec-desc">Complementary brand color sourced directly from the official Voyadores lighthouse logo and wordmark.</p>
     </div>
     <div class="navy-callout">
@@ -249,7 +252,10 @@ const darkColumns = [
   <!-- ── 3. Luminous Orange scale ───────────────────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
-      <h2 class="sec-title">Luminous Orange <span class="primary-chip">Brand Primary</span></h2>
+      <div class="sec-title-row">
+        <h2 class="sec-title">Luminous Orange</h2>
+        <span class="primary-chip">Brand Primary</span>
+      </div>
       <p class="sec-desc">
         The VDS signature color. <code>500</code> is the primary brand mark &amp; solid fill token.
         For WCAG-safe small text on light backgrounds, always use <code>600</code> (<code>#a35f10</code>) or <code>700</code> (<code>#794509</code>); on dark surfaces use <code>400</code> (<code>#f9b361</code>).
@@ -345,7 +351,10 @@ const darkColumns = [
   <!-- ── 6. Color Roles (BS 5.3 tonal layers) ──────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
-      <h2 class="sec-title">Color Roles <span class="bs-badge">Bootstrap 5.3</span></h2>
+      <div class="sec-title-row">
+        <h2 class="sec-title">Color Roles</h2>
+        <span class="bs-badge">Bootstrap 5.3</span>
+      </div>
       <p class="sec-desc">Each semantic color has three tonal layers — a light background, an accessible text shade, and a dark border — enabling on-brand UI without extra CSS.</p>
     </div>
     <div class="roles-wrap">
@@ -394,7 +403,10 @@ const darkColumns = [
   <!-- ── 7. Surface & Body tokens ───────────────────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
-      <h2 class="sec-title">Surface &amp; Body <span class="bs-badge">Bootstrap 5.3</span></h2>
+      <div class="sec-title-row">
+        <h2 class="sec-title">Surface &amp; Body</h2>
+        <span class="bs-badge">Bootstrap 5.3</span>
+      </div>
       <p class="sec-desc">Layered background and text hierarchy tokens. All values adapt automatically when <code>data-bs-theme="dark"</code> is applied.</p>
     </div>
     <div class="surface-grid">
@@ -530,6 +542,16 @@ const darkColumns = [
   /* ── Layout ─────────────────────────────────────────────────────────────── */
   .sec { margin-bottom: 64px; }
   .sec-hd { margin-bottom: 24px; }
+  .sec-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+  }
+  .sec-title-row .sec-title {
+    margin: 0;
+  }
   .sec-title {
     font-size: 20px;
     font-weight: 600;
