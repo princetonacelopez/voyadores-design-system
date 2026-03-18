@@ -408,6 +408,41 @@ const searchPayload = JSON.stringify({
               block.appendChild(btn);
             }
           });
+
+          /* Also inject floating copy buttons onto standalone markdown/doc <pre> blocks */
+          document.querySelectorAll('.doc-body pre, .vds-doc-content pre').forEach(function (pre) {
+            if (pre.closest('.code-block') || pre.closest('.vds-pre-wrap')) return;
+            var codeEl = pre.querySelector('code');
+            var rawText = (codeEl ? codeEl.textContent : pre.textContent) || '';
+            if (!rawText.trim()) return;
+
+            var wrap = document.createElement('div');
+            wrap.className = 'vds-pre-wrap';
+            pre.parentNode.insertBefore(wrap, pre);
+            wrap.appendChild(pre);
+
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vds-copy-btn vds-copy-btn--float';
+            btn.setAttribute('aria-label', 'Copy code');
+            btn.innerHTML = iconCopy + '<span>Copy</span>';
+
+            btn.addEventListener('click', function () {
+              var c = pre.querySelector('code');
+              var txt = (c ? c.textContent : pre.textContent) || '';
+              if (!txt) return;
+              copyText(txt).then(function () {
+                btn.classList.add('is-copied');
+                btn.innerHTML = iconCheck + '<span>Copied</span>';
+                setTimeout(function () {
+                  btn.classList.remove('is-copied');
+                  btn.innerHTML = iconCopy + '<span>Copy</span>';
+                }, 1800);
+              }).catch(function () {});
+            });
+
+            wrap.appendChild(btn);
+          });
         })();
 
         /* ── Global Search Modal (⌘K / Ctrl+K / `/` / vds:open-search) ──── */
@@ -810,11 +845,11 @@ const searchPayload = JSON.stringify({
   }
   .vds-skip-link:focus { top: 12px; }
 
-  /* ── Light / Dark Asset Swappers ─────────────────────────────────────── */
+  /* ── Light / Dark Asset Swappers (defensive against scoped display rules) */
   .logo-dark,
-  .vds-img-dark { display: none; }
+  .vds-img-dark { display: none !important; }
   [data-theme="dark"] .logo-light,
-  [data-theme="dark"] .vds-img-light { display: none; }
+  [data-theme="dark"] .vds-img-light { display: none !important; }
   [data-theme="dark"] .logo-dark,
   [data-theme="dark"] .vds-img-dark { display: block; }
 
@@ -1023,6 +1058,26 @@ const searchPayload = JSON.stringify({
     display: flex;
     align-items: center;
     padding-right: 12px;
+  }
+  /* WCAG-safe contrast on dark code-block tab bars (override legacy scoped .cb-tab styles) */
+  .code-block .cb-tab {
+    color: #a8a29e !important;
+  }
+  .code-block .cb-tab:hover {
+    color: #f5f3f0 !important;
+  }
+  .code-block .cb-tab.is-on {
+    color: #f9b361 !important;
+    border-bottom-color: #f9b361 !important;
+  }
+  /* Standalone markdown/doc <pre> wrapper for pinned copy button */
+  .vds-pre-wrap {
+    position: relative;
+    margin: 12px 0 20px;
+  }
+  .vds-pre-wrap > pre {
+    margin: 0 !important;
+    padding-right: 88px;
   }
 
   .vds-copy-btn {
