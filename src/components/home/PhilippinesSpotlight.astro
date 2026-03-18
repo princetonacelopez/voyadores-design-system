@@ -1,0 +1,354 @@
+---
+const banks = [
+  { name: 'BDO', file: 'icon-bank-banco-de-oro.svg' },
+  { name: 'BPI', file: 'icon-bank-bpi.svg' },
+  { name: 'GCash', file: 'icon-bank-gcash.svg' },
+  { name: 'Maya', file: 'icon-bank-maya.svg' },
+  { name: 'UnionBank', file: 'icon-bank-union-bank.svg' },
+  { name: 'Landbank', file: 'icon-bank-landbank.svg' },
+  { name: 'Metrobank', file: 'icon-bank-metrobank.svg' },
+  { name: 'RCBC', file: 'icon-bank-rcbc.svg' },
+  { name: 'Security Bank', file: 'icon-bank-security-bank.svg' },
+  { name: 'GoTyme', file: 'icon-bank-gotyme.svg' },
+  { name: 'InstaPay', file: 'icon-bank-instapay.svg' },
+  { name: 'China Bank', file: 'icon-bank-china-bank.svg' },
+];
+
+const agencies = [
+  { name: 'SSS', file: 'sss.svg' },
+  { name: 'PhilHealth', file: 'philhealth.svg' },
+  { name: 'Pag-IBIG', file: 'pag-ibig.svg' },
+];
+---
+
+<section id="philippines" class="vh-band vh-band--sunken">
+  <div class="vh-container">
+    <div class="vh-ph-card">
+      <div class="vh-ph-copy">
+        <div class="vh-ph-eyebrow-row">
+          <span class="vh-pill vh-pill--brand">Built for Philippine MSMEs</span>
+          <span class="vh-pill vh-pill--neutral">UTC+8 · PWA</span>
+        </div>
+
+        <h2 class="vh-ph-title">Local compliance and cross-platform speed, baked right in</h2>
+
+        <p class="vh-ph-desc">
+          Voyadores runs as a cloud-based Progressive Web App across Windows, macOS, Linux, and
+          mobile—with no local server required. Every icon pack and workflow comes ready for
+          Philippine payroll, banking, and statutory filing.
+        </p>
+
+        <div class="vh-ph-strip-group">
+          <div class="vh-ph-group-label">Government Statutory Icons</div>
+          <div class="vh-gov-row">
+            {agencies.map((agency) => (
+              <div class="vh-gov-chip">
+                <span class="vh-asset-bg">
+                  <img
+                    src={`/icons/government/${agency.file}`}
+                    alt={`${agency.name} logo`}
+                    width="22"
+                    height="22"
+                    loading="lazy"
+                  />
+                </span>
+                <span>{agency.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="vh-ph-strip-group">
+          <div class="vh-ph-group-label">51 Philippine Bank &amp; E-Wallet SVGs</div>
+          <div class="vh-bank-grid">
+            {banks.map((bank) => (
+              <span class="vh-bank-chip" title={bank.name}>
+                <img
+                  src={`/icons/banks/${bank.file}`}
+                  alt={`${bank.name} logo`}
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                />
+              </span>
+            ))}
+            <a href="/resources" class="vh-bank-more" aria-label="View all 51 bank icons in Resources">
+              +39
+            </a>
+          </div>
+        </div>
+
+        <div class="vh-ph-actions">
+          <a href="/resources" class="vh-link-arrow">
+            <span>Browse local icon assets</span>
+            <i class="vi-regular vi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="vh-ph-visual">
+        <div class="vh-ph-visual-grid" aria-hidden="true"></div>
+        <img
+          src="/images/illustrations/home.start.onboarding.multi-platform.svg"
+          alt="Isometric illustration showing Voyadores across desktop and mobile platforms"
+          class="vh-ph-art"
+          loading="lazy"
+        />
+        <div class="vh-ph-chips">
+          <span class="vh-meta-chip">
+            <i class="vi-regular vi-laptop" aria-hidden="true"></i>
+            Desktop &amp; Web
+          </span>
+          <span class="vh-meta-chip">
+            <i class="vi-regular vi-mobile" aria-hidden="true"></i>
+            Installable PWA
+          </span>
+          <span class="vh-meta-chip">
+            <i class="vi-regular vi-shield-check" aria-hidden="true"></i>
+            BIR 1601-C / 1604-C
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vh-ph-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 40px;
+    align-items: center;
+    padding: 44px;
+    border-radius: 26px;
+    background: var(--vds-surface-raised, #ffffff);
+    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.12));
+    box-shadow: var(--vds-shadow-sm, 0 8px 24px rgba(24, 18, 10, 0.04));
+  }
+
+  .vh-ph-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .vh-ph-eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .vh-ph-title {
+    margin: 0;
+    font-family: var(--font, 'Lexend', sans-serif);
+    font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--vds-text-heading, #181614);
+    max-width: 22ch;
+  }
+
+  .vh-ph-desc {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--vds-text-muted, #52504c);
+    max-width: 52ch;
+  }
+
+  .vh-ph-strip-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 6px;
+  }
+
+  .vh-ph-group-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--vds-text-subtle, #6e6a65);
+  }
+
+  .vh-gov-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .vh-gov-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 13px 5px 6px;
+    border-radius: var(--vds-radius-pill, 9999px);
+    background: var(--vds-surface-sunken, #f6f5f3);
+    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.1));
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--vds-text-heading, #181614);
+  }
+
+  .vh-asset-bg {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid rgba(29, 26, 22, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .vh-asset-bg img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .vh-bank-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .vh-bank-chip {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.12));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: transform 140ms ease, border-color 140ms ease;
+  }
+
+  .vh-bank-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--vds-brand, #f7921e);
+  }
+
+  .vh-bank-chip img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .vh-bank-more {
+    height: 40px;
+    padding: 0 13px;
+    border-radius: 10px;
+    background: var(--vds-brand-subtle, #fcf3e8);
+    border: 1px solid var(--vds-brand-border, color-mix(in srgb, #f7921e 30%, transparent));
+    color: var(--vds-brand-text, #a35f10);
+    font-family: var(--mono, 'Chivo Mono', monospace);
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background 150ms ease, transform 150ms ease;
+  }
+
+  .vh-bank-more:hover {
+    transform: translateY(-2px);
+    border-color: var(--vds-brand, #f7921e);
+  }
+
+  .vh-ph-actions {
+    padding-top: 6px;
+  }
+
+  /* ── Visual Side ── */
+  .vh-ph-visual {
+    position: relative;
+    border-radius: 20px;
+    padding: 36px 28px 26px;
+    background: var(--vds-surface-sunken, #f6f5f3);
+    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    overflow: hidden;
+  }
+
+  .vh-ph-visual-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--vds-text, #272727) 12%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .vh-ph-art {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 18px 24px rgba(24, 18, 10, 0.1));
+  }
+
+  .vh-ph-chips {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .vh-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--vds-radius-pill, 9999px);
+    background: var(--vds-surface-raised, #ffffff);
+    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.12));
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--vds-text-heading, #181614);
+    box-shadow: var(--vds-shadow-xs, 0 1px 3px rgba(0, 0, 0, 0.04));
+  }
+
+  .vh-meta-chip .vi-regular {
+    color: var(--vds-brand-text, #a35f10);
+    font-size: 14px;
+  }
+
+  @media (max-width: 960px) {
+    .vh-ph-card {
+      grid-template-columns: 1fr;
+      padding: 32px 26px;
+      gap: 32px;
+    }
+
+    .vh-ph-art {
+      max-width: 230px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .vh-ph-card {
+      padding: 24px 18px;
+    }
+  }
+</style>

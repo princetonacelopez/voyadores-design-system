@@ -1,0 +1,245 @@
+---
+const domains = [
+  {
+    name: 'Voyadores Marketing',
+    url: 'https://voyadores.com',
+    host: 'voyadores.com',
+    badge: 'Public Site',
+    icon: 'vi-globe',
+    description: 'Product landing page, module overviews, pricing tiers, and demo scheduling for growing Philippine businesses.',
+  },
+  {
+    name: 'Voyadores Web App',
+    url: 'https://go.voyadores.com',
+    host: 'go.voyadores.com',
+    badge: 'Cloud PWA',
+    icon: 'vi-laptop',
+    description: 'Production workspace unifying Human Resources, Accounting, Inventory, Fleet, Sales, and Manage modules.',
+  },
+  {
+    name: 'Voyadores Help Center',
+    url: 'https://help.voyadores.com',
+    host: 'help.voyadores.com',
+    badge: 'Knowledge Base',
+    icon: 'vi-book',
+    description: 'Step-by-step user guides, onboarding tutorials, and module documentation built on the same visual language.',
+  },
+];
+
+const metrics = [
+  { value: '1,361', label: 'Voyadores Icons' },
+  { value: '46', label: 'Component Guides' },
+  { value: '76', label: 'Documentation Pages' },
+  { value: 'Light & Dark', label: 'Semantic Tokens' },
+];
+---
+
+<section id="ecosystem" class="vh-band vh-band--sunken vh-band--last">
+  <div class="vh-container">
+    <div class="vh-section-head">
+      <p class="vh-section-eyebrow">Connected Ecosystem</p>
+      <h2 class="vh-section-title">One visual language across every domain</h2>
+      <p class="vh-section-desc">
+        From first impression on the marketing site to daily operations inside the web app and
+        self-service docs, every surface speaks the same Voyadores system.
+      </p>
+    </div>
+
+    <div class="vh-eco-grid">
+      {domains.map((domain) => (
+        <a
+          href={domain.url}
+          class="vh-eco-card"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="vh-eco-top">
+            <span class="vh-eco-icon" aria-hidden="true">
+              <i class={`vi-regular ${domain.icon}`}></i>
+            </span>
+            <span class="vh-pill vh-pill--subtle">{domain.badge}</span>
+            <span class="vh-eco-ext" aria-hidden="true">
+              <i class="vi-regular vi-arrow-up-right"></i>
+            </span>
+          </div>
+
+          <h3 class="vh-eco-name">{domain.name}</h3>
+          <code class="vh-eco-host">{domain.host}</code>
+          <p class="vh-eco-desc">{domain.description}</p>
+        </a>
+      ))}
+    </div>
+
+    <!-- System Metrics Strip -->
+    <div class="vh-metrics-strip" role="list" aria-label="Voyadores Design System metrics">
+      {metrics.map((metric) => (
+        <div class="vh-metric" role="listitem">
+          <span class="vh-metric-val">{metric.value}</span>
+          <span class="vh-metric-label">{metric.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .vh-band--last {
+    border-bottom: none;
+  }
+
+  .vh-eco-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .vh-eco-card {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    border-radius: 20px;
+    background: var(--vds-surface-raised, #ffffff);
+    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.12));
+    text-decoration: none;
+    transition: border-color 180ms ease,
+      transform 200ms var(--vds-ease, cubic-bezier(0.25, 1, 0.5, 1)),
+      box-shadow 200ms ease;
+  }
+
+  .vh-eco-card:hover {
+    border-color: var(--vds-brand, #f7921e);
+    transform: translateY(-2px);
+    box-shadow: var(--vds-shadow-sm, 0 8px 22px rgba(24, 18, 10, 0.06));
+  }
+
+  .vh-eco-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .vh-eco-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--vds-surface-sunken, #f6f5f3);
+    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.1));
+    color: var(--vds-text-heading, #181614);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .vh-eco-ext {
+    margin-left: auto;
+    color: var(--vds-text-subtle, #6e6a65);
+    font-size: 16px;
+    transition: transform 160ms var(--vds-ease, cubic-bezier(0.25, 1, 0.5, 1)), color 160ms ease;
+  }
+
+  .vh-eco-card:hover .vh-eco-ext {
+    color: var(--vds-brand-text, #a35f10);
+    transform: translate(2px, -2px);
+  }
+
+  .vh-eco-name {
+    margin: 0 0 6px;
+    font-family: var(--font, 'Lexend', sans-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--vds-text-heading, #181614);
+  }
+
+  .vh-eco-host {
+    align-self: flex-start;
+    margin-bottom: 12px;
+    font-family: var(--mono, 'Chivo Mono', monospace);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--vds-brand-text, #a35f10);
+  }
+
+  .vh-eco-desc {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--vds-text-muted, #52504c);
+  }
+
+  /* ── Metrics Strip ── */
+  .vh-metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-radius: 20px;
+    background: var(--vds-surface-raised, #ffffff);
+    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.12));
+    overflow: hidden;
+  }
+
+  .vh-metric {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    border-right: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
+  }
+
+  .vh-metric:last-child {
+    border-right: none;
+  }
+
+  .vh-metric-val {
+    font-family: var(--font, 'Lexend', sans-serif);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--vds-text-heading, #181614);
+    line-height: 1.15;
+  }
+
+  .vh-metric-label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--vds-text-subtle, #6e6a65);
+  }
+
+  @media (max-width: 960px) {
+    .vh-eco-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .vh-metrics-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vh-metric:nth-child(2) {
+      border-right: none;
+    }
+
+    .vh-metric:nth-child(1),
+    .vh-metric:nth-child(2) {
+      border-bottom: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .vh-metrics-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .vh-metric {
+      border-right: none;
+      border-bottom: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
+    }
+
+    .vh-metric:last-child {
+      border-bottom: none;
+    }
+  }
+</style>
