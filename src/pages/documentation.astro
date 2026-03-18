@@ -35,7 +35,13 @@ const plugins = [
   { icon: 'vi-rocket-launch',  label: 'Wizard Form',           href: '/docs/wizard-form',           desc: 'Multi-step modal form wizard with progress bar and callbacks.'        },
 ].map(d => ({ ...d, category: 'plugins', categoryLabel: 'Plugins' }));
 
-const allDocs = [...appShell, ...modules, ...utilities, ...plugins];
+const seo = [
+  { icon: 'vi-share',   label: 'Open Graph',     href: '/docs/seo/open-graph',    desc: 'Meta properties and image specs for Facebook, LinkedIn, Slack, and WhatsApp link previews.' },
+  { icon: 'vi-twitter', label: 'Twitter Cards',  href: '/docs/seo/twitter-cards', desc: 'Summary and large image card metadata for rich X/Twitter embeds.'                           },
+  { icon: 'vi-tag',     label: 'UTM Parameters', href: '/docs/seo/utm',           desc: 'Campaign attribution tags for tracking source, medium, and marketing channels.'             },
+].map(d => ({ ...d, category: 'seo', categoryLabel: 'SEO' }));
+
+const allDocs = [...appShell, ...modules, ...utilities, ...plugins, ...seo];
 
 const filters = [
   { id: 'all',       label: 'All',       count: allDocs.length   },
@@ -43,6 +49,7 @@ const filters = [
   { id: 'modules',   label: 'Modules',   count: modules.length   },
   { id: 'utilities', label: 'Utilities', count: utilities.length },
   { id: 'plugins',   label: 'Plugins',   count: plugins.length   },
+  { id: 'seo',       label: 'SEO',       count: seo.length       },
 ];
 ---
 
@@ -50,7 +57,7 @@ const filters = [
   <PageHeader
     eyebrow="Documentation"
     title="Documentation"
-    description={`${allDocs.length} technical reference documents covering Voyadores application shell modules, utilities, and plugins.`}
+    description={`${allDocs.length} technical reference documents covering Voyadores application shell modules, utilities, plugins, and SEO metadata guides.`}
   />
 
   <!-- Filter Toolbar -->

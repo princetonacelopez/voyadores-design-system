@@ -3,31 +3,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 
 const bootstrapComponents = [
-  { id: 'buttons',      label: 'Buttons',       href: '/components/bootstrap/buttons',      desc: 'Solid, outline, link, ghost, and size variants.'             },
-  { id: 'button-group', label: 'Button Group',  href: '/components/bootstrap/button-group', desc: 'Horizontal & vertical button toolbars.'                     },
-  { id: 'badges',       label: 'Badges',        href: '/components/bootstrap/badges',       desc: 'Small count or label chips with color variants.'            },
-  { id: 'alerts',       label: 'Alerts',        href: '/components/bootstrap/alerts',       desc: 'Contextual feedback messages, dismissible.'                 },
-  { id: 'cards',        label: 'Cards',         href: '/components/bootstrap/cards',        desc: 'Flexible content containers with headers and images.'       },
-  { id: 'tables',       label: 'Tables',        href: '/components/bootstrap/tables',       desc: 'Responsive, striped, hover, and bordered tables.'           },
-  { id: 'list-group',   label: 'List Group',    href: '/components/bootstrap/list-group',   desc: 'Flexible list items with active and disabled states.'       },
-  { id: 'forms',        label: 'Forms',         href: '/components/bootstrap/forms',        desc: 'Inputs, selects, checkboxes, radios, switches, and ranges.' },
-  { id: 'input-group',  label: 'Input Group',   href: '/components/bootstrap/input-group',  desc: 'Text addons attached to form inputs.'                       },
-  { id: 'validation',   label: 'Validation',    href: '/components/bootstrap/validation',   desc: 'Valid and invalid states with feedback messages.'           },
-  { id: 'navs',         label: 'Navs & Tabs',   href: '/components/bootstrap/navs',         desc: 'Tab navigation with switchable content panels.'             },
-  { id: 'navbar',       label: 'Navbar',        href: '/components/bootstrap/navbar',       desc: 'Expandable navigation bar with branding.'                   },
-  { id: 'breadcrumb',   label: 'Breadcrumb',    href: '/components/bootstrap/breadcrumb',   desc: 'Hierarchical page location indicator.'                      },
-  { id: 'pagination',   label: 'Pagination',    href: '/components/bootstrap/pagination',   desc: 'Previous/next and numbered page navigation.'               },
-  { id: 'dropdowns',    label: 'Dropdowns',     href: '/components/bootstrap/dropdowns',    desc: 'Toggle menus with button triggers.'                        },
-  { id: 'accordion',    label: 'Accordion',     href: '/components/bootstrap/accordion',    desc: 'Collapsible sections with animated height.'                 },
-  { id: 'modal',        label: 'Modal',         href: '/components/bootstrap/modal',        desc: 'Dialog overlays with header, body, and footer.'            },
-  { id: 'offcanvas',    label: 'Offcanvas',     href: '/components/bootstrap/offcanvas',    desc: 'Slide-out panel from any edge of the screen.'              },
-  { id: 'progress',     label: 'Progress',      href: '/components/bootstrap/progress',     desc: 'Animated progress bars with color variants.'               },
-  { id: 'spinners',     label: 'Spinners',      href: '/components/bootstrap/spinners',     desc: 'Loading indicators in border and grow styles.'             },
-  { id: 'toasts',       label: 'Toasts',        href: '/components/bootstrap/toasts',       desc: 'Lightweight notification messages with auto-dismiss.'      },
-  { id: 'carousel',     label: 'Carousel',      href: '/components/bootstrap/carousel',     desc: 'Image slideshow with controls and indicators.'             },
-  { id: 'tooltips',     label: 'Tooltips',      href: '/components/bootstrap/tooltips',     desc: 'Hover-activated contextual hints.'                         },
-  { id: 'popovers',     label: 'Popovers',      href: '/components/bootstrap/popovers',     desc: 'Click-triggered overlays with title and content.'         },
-  { id: 'placeholders', label: 'Placeholders',  href: '/components/bootstrap/placeholders', desc: 'Skeleton loading states with glow and wave animations.'    },
+  { id: 'accordion',    label: 'Accordion',    href: '/components/bootstrap/accordion',    desc: 'Collapsible sections with animated height.'                 },
+  { id: 'alerts',       label: 'Alerts',       href: '/components/bootstrap/alerts',       desc: 'Contextual feedback messages, dismissible.'                 },
+  { id: 'avatars',      label: 'Avatars',      href: '/components/bootstrap/avatars',      desc: 'User profile images and initials in eight size variants.'   },
+  { id: 'badges',       label: 'Badges',       href: '/components/bootstrap/badges',       desc: 'Small count or label chips with color variants.'            },
+  { id: 'breadcrumb',   label: 'Breadcrumb',   href: '/components/bootstrap/breadcrumb',   desc: 'Hierarchical page location indicator.'                      },
+  { id: 'breakpoints',  label: 'Breakpoints',  href: '/components/bootstrap/breakpoints',  desc: 'Responsive grid breakpoints from xs to xxxl.'               },
+  { id: 'button-group', label: 'Button Group', href: '/components/bootstrap/button-group', desc: 'Horizontal & vertical button toolbars.'                     },
+  { id: 'buttons',      label: 'Buttons',      href: '/components/bootstrap/buttons',      desc: 'Solid, outline, link, ghost, and size variants.'            },
+  { id: 'cards',        label: 'Cards',        href: '/components/bootstrap/cards',        desc: 'Flexible content containers with headers and images.'       },
+  { id: 'carousel',     label: 'Carousel',     href: '/components/bootstrap/carousel',     desc: 'Image slideshow with controls and indicators.'              },
+  { id: 'containers',   label: 'Containers',   href: '/components/bootstrap/containers',   desc: 'Fixed-width and fluid layout container wrappers.'           },
+  { id: 'dropdowns',    label: 'Dropdowns',    href: '/components/bootstrap/dropdowns',    desc: 'Toggle menus with button triggers.'                         },
+  { id: 'forms',        label: 'Forms',        href: '/components/bootstrap/forms',        desc: 'Inputs, selects, checkboxes, radios, switches, and ranges.' },
+  { id: 'input-group',  label: 'Input Group',  href: '/components/bootstrap/input-group',  desc: 'Text addons attached to form inputs.'                       },
+  { id: 'list-group',   label: 'List Group',   href: '/components/bootstrap/list-group',   desc: 'Flexible list items with active and disabled states.'       },
+  { id: 'modal',        label: 'Modal',        href: '/components/bootstrap/modal',        desc: 'Dialog overlays with header, body, and footer.'             },
+  { id: 'navbar',       label: 'Navbar',       href: '/components/bootstrap/navbar',       desc: 'Expandable navigation bar with branding.'                   },
+  { id: 'navs',         label: 'Navs & Tabs',  href: '/components/bootstrap/navs',         desc: 'Tab navigation with switchable content panels.'             },
+  { id: 'offcanvas',    label: 'Offcanvas',    href: '/components/bootstrap/offcanvas',    desc: 'Slide-out panel from any edge of the screen.'               },
+  { id: 'pagination',   label: 'Pagination',   href: '/components/bootstrap/pagination',   desc: 'Previous/next and numbered page navigation.'                },
+  { id: 'placeholders', label: 'Placeholders', href: '/components/bootstrap/placeholders', desc: 'Skeleton loading states with glow and wave animations.'     },
+  { id: 'popovers',     label: 'Popovers',     href: '/components/bootstrap/popovers',     desc: 'Click-triggered overlays with title and content.'           },
+  { id: 'progress',     label: 'Progress',     href: '/components/bootstrap/progress',     desc: 'Animated progress bars with color variants.'                },
+  { id: 'spacing',      label: 'Spacing',      href: '/components/bootstrap/spacing',      desc: 'Margin, padding, and gap utility scale reference.'          },
+  { id: 'spinners',     label: 'Spinners',     href: '/components/bootstrap/spinners',     desc: 'Loading indicators in border and grow styles.'              },
+  { id: 'statuses',     label: 'Statuses',     href: '/components/bootstrap/statuses',     desc: 'Compact circular indicators for presence and state.'        },
+  { id: 'tables',       label: 'Tables',       href: '/components/bootstrap/tables',       desc: 'Responsive, striped, hover, and bordered tables.'           },
+  { id: 'toasts',       label: 'Toasts',       href: '/components/bootstrap/toasts',       desc: 'Lightweight notification messages with auto-dismiss.'       },
+  { id: 'tooltips',     label: 'Tooltips',     href: '/components/bootstrap/tooltips',     desc: 'Hover-activated contextual hints.'                          },
+  { id: 'validation',   label: 'Validation',   href: '/components/bootstrap/validation',   desc: 'Valid and invalid states with feedback messages.'           },
 ].map(c => ({ ...c, category: 'bootstrap', categoryLabel: 'Bootstrap 5.3' }));
 
 const otherComponents = [
@@ -64,6 +69,16 @@ function schematicSvg(id: string): string {
       return `<rect x="26" y="38" width="36" height="16" rx="8" opacity=".75" ${s}/><rect x="68" y="38" width="42" height="16" rx="8" opacity=".25" ${s}/><rect x="116" y="38" width="30" height="16" rx="8" opacity=".16" ${stroke}/>`;
     case 'alerts':
       return `<rect x="20" y="28" width="132" height="36" rx="8" opacity=".1" ${s}/><rect x="20" y="28" width="132" height="36" rx="8" opacity=".26" ${stroke}/><circle cx="34" cy="46" r="5" opacity=".7" ${s}/><rect x="46" y="40" width="58" height="4" rx="2" opacity=".6" ${s}/><rect x="46" y="48" width="84" height="3.5" rx="1.75" opacity=".28" ${s}/>`;
+    case 'avatars':
+      return `<circle cx="52" cy="46" r="10" opacity=".28" ${s}/><circle cx="86" cy="46" r="18" opacity=".75" ${s}/><circle cx="122" cy="46" r="13" opacity=".45" ${s}/><circle cx="86" cy="41" r="5" opacity=".28" fill="var(--vds-surface-sunken)"/><path d="M74 58a12 12 0 0 1 24 0" opacity=".28" fill="var(--vds-surface-sunken)"/>`;
+    case 'breakpoints':
+      return `<rect x="22" y="24" width="128" height="44" rx="6" opacity=".16" ${stroke}/><rect x="34" y="24" width="104" height="44" rx="4" opacity=".28" ${stroke}/><rect x="52" y="24" width="68" height="44" rx="3" opacity=".52" ${stroke}/><rect x="70" y="24" width="32" height="44" rx="2" opacity=".12" ${s}/><line x1="70" y1="74" x2="102" y2="74" opacity=".7" ${stroke}/><line x1="34" y1="18" x2="138" y2="18" opacity=".32" ${stroke}/>`;
+    case 'containers':
+      return `<rect x="18" y="18" width="136" height="56" rx="6" opacity=".2" stroke-dasharray="4 3" ${stroke}/><rect x="36" y="26" width="100" height="40" rx="5" opacity=".1" ${s}/><rect x="36" y="26" width="100" height="40" rx="5" opacity=".55" ${stroke}/><rect x="48" y="38" width="76" height="4" rx="2" opacity=".4" ${s}/><rect x="48" y="48" width="52" height="4" rx="2" opacity=".25" ${s}/>`;
+    case 'spacing':
+      return `<rect x="28" y="18" width="116" height="56" rx="6" opacity=".12" ${s}/><rect x="28" y="18" width="116" height="56" rx="6" opacity=".34" stroke-dasharray="3 3" ${stroke}/><rect x="48" y="32" width="76" height="28" rx="4" opacity=".68" ${s}/><line x1="28" y1="46" x2="48" y2="46" opacity=".6" ${stroke}/><line x1="124" y1="46" x2="144" y2="46" opacity=".6" ${stroke}/>`;
+    case 'statuses':
+      return `<circle cx="38" cy="36" r="6" opacity=".82" ${s}/><rect x="52" y="33.5" width="44" height="5" rx="2.5" opacity=".48" ${s}/><circle cx="38" cy="56" r="6" opacity=".42" ${s}/><rect x="52" y="53.5" width="58" height="5" rx="2.5" opacity=".3" ${s}/><circle cx="132" cy="36" r="6" opacity=".22" ${stroke}/><circle cx="132" cy="56" r="6" opacity=".65" ${s}/>`;
     case 'cards':
       return `<rect x="40" y="14" width="92" height="64" rx="8" opacity=".06" ${s}/><rect x="40" y="14" width="92" height="64" rx="8" opacity=".32" ${stroke}/><rect x="40" y="14" width="92" height="26" rx="8" opacity=".18" ${s}/><rect x="50" y="48" width="50" height="5" rx="2.5" opacity=".6" ${s}/><rect x="50" y="58" width="70" height="3.5" rx="1.75" opacity=".28" ${s}/><rect x="50" y="65" width="44" height="3.5" rx="1.75" opacity=".22" ${s}/>`;
     case 'tables':
