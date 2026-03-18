@@ -1,49 +1,278 @@
 ---
+import { getBreadcrumbs } from '../data/navigation';
+
 interface Props {
   eyebrow?: string;
   title: string;
   description?: string;
+  badge?: string;
 }
-const { eyebrow, title, description } = Astro.props;
+
+const { eyebrow, title, description, badge } = Astro.props;
+const breadcrumbs = getBreadcrumbs(Astro.url.pathname);
+const hasAside = Astro.slots.has('aside');
 ---
 
-<header class="ph">
-  {eyebrow && <p class="ph-ey">{eyebrow}</p>}
-  <h1 class="ph-h1">{title}</h1>
-  {description && <p class="ph-desc">{description}</p>}
+<header class="vds-page-header">
+  <div class="vds-ph-bg" aria-hidden="true"></div>
+  <div class="vds-ph-inner">
+    <div class="vds-ph-copy">
+      {breadcrumbs.length > 1 && (
+        <nav class="vds-ph-crumbs" aria-label="Breadcrumb">
+          <ol class="vds-ph-crumb-list">
+            {breadcrumbs.map((crumb, idx) => {
+              const isLast = idx === breadcrumbs.length - 1;
+              return (
+                <li class="vds-ph-crumb-item">
+                  {idx > 0 && (
+                    <svg class="vds-ph-crumb-sep" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  )}
+                  {crumb.href && !isLast ? (
+                    <a href={crumb.href} class="vds-ph-crumb-link">{crumb.label}</a>
+                  ) : (
+                    <span class:list={['vds-ph-crumb-text', { 'is-current': isLast }]} aria-current={isLast ? 'page' : undefined}>
+                      {crumb.label}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      )}
+
+      {(eyebrow || badge) && (
+        <div class="vds-ph-meta">
+          {eyebrow && <span class="vds-ph-eyebrow">{eyebrow}</span>}
+          {badge && <span class="vds-ph-badge">{badge}</span>}
+        </div>
+      )}
+
+      <h1 class="vds-ph-title">{title}</h1>
+      {description && <p class="vds-ph-desc">{description}</p>}
+    </div>
+
+    <div class="vds-ph-aside">
+      {hasAside ? (
+        <slot name="aside" />
+      ) : (
+        <div class="vds-ph-accent" aria-hidden="true">
+          <svg width="164" height="120" viewBox="0 0 164 120" fill="none">
+            <rect x="8" y="16" width="88" height="60" rx="10" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2" />
+            <rect x="20" y="28" width="28" height="8" rx="4" fill="currentColor" fill-opacity="0.10" />
+            <rect x="20" y="42" width="64" height="6" rx="3" fill="currentColor" fill-opacity="0.07" />
+            <rect x="20" y="54" width="46" height="6" rx="3" fill="currentColor" fill-opacity="0.07" />
+            <rect x="64" y="44" width="90" height="64" rx="12" fill="var(--vds-surface)" stroke="var(--vds-brand-border)" stroke-width="1.2" />
+            <circle cx="84" cy="64" r="6" fill="var(--vds-brand)" fill-opacity="0.85" />
+            <rect x="98" y="60" width="42" height="8" rx="4" fill="var(--vds-brand-subtle)" stroke="var(--vds-brand-border)" stroke-width="1" />
+            <rect x="78" y="80" width="62" height="6" rx="3" fill="currentColor" fill-opacity="0.10" />
+            <rect x="78" y="92" width="40" height="6" rx="3" fill="currentColor" fill-opacity="0.07" />
+          </svg>
+        </div>
+      )}
+    </div>
+  </div>
 </header>
 
 <style>
-  .ph {
-    padding-bottom: 64px;
-    border-bottom: 1px solid var(--g5);
-    margin-bottom: 64px;
+  /* ── Sunken Editorial PageHeader (Bootstrap-immune) ──────────────────── */
+  .vds-page-header {
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 44px;
+    padding: 32px 36px 34px;
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    font-family: var(--font);
+    color: var(--vds-text);
   }
-  .ph-ey {
-    font-size: 12px;
+
+  .vds-ph-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(var(--vds-border) 1px, transparent 1px);
+    background-size: 20px 20px;
+    mask-image: radial-gradient(ellipse 65% 110% at 100% 0%, rgba(0, 0, 0, 0.55) 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 65% 110% at 100% 0%, rgba(0, 0, 0, 0.55) 0%, transparent 75%);
+  }
+
+  .vds-ph-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .vds-ph-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Breadcrumbs */
+  .vds-ph-crumbs {
+    margin: 0 0 18px;
+    padding: 0;
+  }
+
+  .vds-ph-crumb-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .vds-ph-crumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .vds-ph-crumb-sep {
+    display: block;
+    color: var(--vds-text-subtle);
+    opacity: 0.55;
+    flex-shrink: 0;
+  }
+
+  .vds-ph-crumb-link {
+    color: var(--vds-text-subtle);
+    text-decoration: none;
     font-weight: 500;
-    color: var(--g2);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
+    transition: color 0.14s var(--vds-ease);
   }
-  .ph-h1 {
-    font-size: 42px;
+
+  .vds-ph-crumb-link:hover {
+    color: var(--vds-brand-text);
+    text-decoration: none;
+  }
+
+  .vds-ph-crumb-text {
+    color: var(--vds-text-subtle);
+    font-weight: 500;
+  }
+
+  .vds-ph-crumb-text.is-current {
+    color: var(--vds-text-muted);
     font-weight: 600;
-    line-height: 1.04;
-    letter-spacing: -0.84px;
-    color: var(--black);
-    margin-bottom: 16px;
   }
-  .ph-desc {
-    font-size: 16px;
+
+  /* Eyebrow & Badge */
+  .vds-ph-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+
+  .vds-ph-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--vds-brand-text-strong);
+    background: var(--vds-brand-subtle);
+    border: 1px solid var(--vds-brand-border);
+    border-radius: var(--vds-radius-pill);
+  }
+
+  .vds-ph-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    font-family: var(--mono);
+    font-size: 11px;
     font-weight: 500;
-    color: var(--g2);
-    line-height: 1.6;
-    max-width: 560px;
+    line-height: 1.3;
+    color: var(--vds-text-muted);
+    background: var(--vds-surface);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-pill);
+  }
+
+  /* Title & Description */
+  .vds-ph-title {
+    margin: 0 0 12px;
+    padding: 0;
+    font-family: var(--font);
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--vds-text-heading);
+  }
+
+  .vds-ph-desc {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font);
+    font-size: 15.5px;
+    font-weight: 400;
+    line-height: 1.62;
+    color: var(--vds-text-muted);
+    max-width: 64ch;
+  }
+
+  .vds-ph-aside {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .vds-ph-accent {
+    color: var(--vds-text-heading);
+    opacity: 0.92;
+  }
+
+  @media (max-width: 1023px) {
+    .vds-page-header {
+      padding: 26px 24px 28px;
+      margin-bottom: 36px;
+    }
+
+    .vds-ph-accent {
+      display: none;
+    }
   }
 
   @media (max-width: 767px) {
-    .ph-h1 { font-size: 32px; }
+    .vds-page-header {
+      padding: 22px 20px 24px;
+      border-radius: var(--vds-radius-lg);
+      margin-bottom: 28px;
+    }
+
+    .vds-ph-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .vds-ph-crumbs {
+      margin-bottom: 14px;
+    }
+
+    .vds-ph-desc {
+      font-size: 14.5px;
+    }
   }
 </style>

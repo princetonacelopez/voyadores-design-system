@@ -1,683 +1,884 @@
 ---
+import {
+  DESIGN_SYSTEM_LINKS,
+  SIDEBAR_GROUPS,
+  normalizePath,
+} from '../data/navigation';
+
 interface Props {
   activeSection?: string;
 }
-const { activeSection = '' } = Astro.props;
-const path = Astro.url.pathname;
-const isComponents = path.startsWith('/components');
-const isBootstrap  = path.startsWith('/components/bootstrap');
-const isOthers     = isComponents && !isBootstrap && path !== '/components' && path !== '/components/';
 
-function active(href: string) {
-  if (href === '/') return path === '/' || path === '';
-  return path.startsWith(href);
+const { activeSection = '' } = Astro.props;
+const currentPath = normalizePath(Astro.url.pathname);
+
+function isActiveHref(href: string): boolean {
+  const target = normalizePath(href);
+  if (target === '/') return currentPath === '/';
+  return currentPath === target;
 }
 
-const getStartedDesign = [
-  { label: 'Figma Libraries',              href: '/figma-libraries'                         },
-  { label: 'UX Design Process & Guidelines', href: '/get-started/design/ux-design-process'  },
-];
-
-const getStartedInternal = [
-  { label: 'Changelog Guidelines', href: '/get-started/internal/changelog-guidelines'          },
-  { label: 'Meeting Guidelines',   href: '/get-started/internal/meeting-invitation-guidelines' },
-  { label: 'QA Items Assignment and Resolution Guidelines', href: '/get-started/internal/qa-items-assignment-resolution-guidelines' },
-];
-
-const getStartedDevelop = [
-  { label: 'Developer Setup',              href: '/get-started/develop/developer-setup'        },
-  { label: 'Build Categorization Process', href: '/get-started/develop/build-categorization' },
-  { label: 'Code Branching Guidelines',    href: '/get-started/develop/code-branching'        },
-  { label: 'Code Management Guidelines',   href: '/get-started/develop/code-management'       },
-  { label: 'Versioning',                   href: '/get-started/develop/versioning'            },
-];
-
-const isGetStarted = path.startsWith('/get-started');
-
-const designSystemLinks = [
-  { label: 'Home',         href: '/'            },
-  { label: 'Introduction', href: '/introduction' },
-  { label: 'Strategy',     href: '/strategy'     },
-];
-
-const navGroups = [
-  {
-    id: 'grp-brand',
-    label: 'Brand',
-    items: [
-      { label: 'Accessibility', href: '/get-started/design/accessibility'   },
-      { label: 'Breakpoints',   href: '/components/bootstrap/breakpoints'   },
-      { label: 'Color',         href: '/color'                              },
-      { label: 'Images',        href: '/images'                             },
-      { label: 'Logo',          href: '/logo'                               },
-      { label: 'Spacing',       href: '/components/bootstrap/spacing'       },
-      { label: 'Typography',    href: '/typography'                         },
-    ],
-  },
-  {
-    id: 'grp-content',
-    label: 'Content',
-    items: [
-      { label: 'Language and Grammar', href: '/language-and-grammar' },
-      { label: 'Iconography',         href: '/iconography'        },
-      { label: 'Illustrations', href: '/illustrations' },
-    ],
-  },
-];
-
-const bootstrapComponents = [
-  { label: 'Accordion',    href: '/components/bootstrap/accordion'    },
-  { label: 'Alerts',       href: '/components/bootstrap/alerts'       },
-  { label: 'Avatars',      href: '/components/bootstrap/avatars'      },
-  { label: 'Badges',       href: '/components/bootstrap/badges'       },
-  { label: 'Breadcrumb',   href: '/components/bootstrap/breadcrumb'   },
-  { label: 'Button Group', href: '/components/bootstrap/button-group' },
-  { label: 'Buttons',      href: '/components/bootstrap/buttons'      },
-  { label: 'Cards',        href: '/components/bootstrap/cards'        },
-  { label: 'Carousel',     href: '/components/bootstrap/carousel'     },
-  { label: 'Containers',   href: '/components/bootstrap/containers'   },
-  { label: 'Dropdowns',    href: '/components/bootstrap/dropdowns'    },
-  { label: 'Forms',        href: '/components/bootstrap/forms'        },
-  { label: 'Input Group',  href: '/components/bootstrap/input-group'  },
-  { label: 'List Group',   href: '/components/bootstrap/list-group'   },
-  { label: 'Modal',        href: '/components/bootstrap/modal'        },
-  { label: 'Navbar',       href: '/components/bootstrap/navbar'       },
-  { label: 'Navs & Tabs',  href: '/components/bootstrap/navs'         },
-  { label: 'Offcanvas',    href: '/components/bootstrap/offcanvas'    },
-  { label: 'Pagination',   href: '/components/bootstrap/pagination'   },
-  { label: 'Placeholders', href: '/components/bootstrap/placeholders' },
-  { label: 'Popovers',     href: '/components/bootstrap/popovers'     },
-  { label: 'Progress',     href: '/components/bootstrap/progress'     },
-  { label: 'Spinners',     href: '/components/bootstrap/spinners'     },
-  { label: 'Statuses',     href: '/components/bootstrap/statuses'     },
-  { label: 'Tables',       href: '/components/bootstrap/tables'       },
-  { label: 'Toasts',       href: '/components/bootstrap/toasts'       },
-  { label: 'Tooltips',     href: '/components/bootstrap/tooltips'     },
-  { label: 'Validation',   href: '/components/bootstrap/validation'   },
-];
-
-const otherComponents = [
-  { label: 'Dropzone',         href: '/components/dropzone'         },
-  { label: 'File Upload',      href: '/components/file-upload'      },
-  { label: 'File Viewer',      href: '/components/file-viewer'      },
-  { label: 'Form Validation',  href: '/components/form-validation'  },
-  { label: 'Highcharts',       href: '/components/highcharts'       },
-  { label: 'Mask',             href: '/components/mask'             },
-  { label: 'Moment',           href: '/components/moment'           },
-  { label: 'Noty',             href: '/components/noty'             },
-  { label: 'Numeral',          href: '/components/numeral'          },
-  { label: 'Repeater',         href: '/components/repeater'         },
-  { label: 'Selectize',        href: '/components/selectize'        },
-  { label: 'Summernote',       href: '/components/summernote'       },
-  { label: 'Table Control',    href: '/components/table'            },
-  { label: 'Template Editor',  href: '/components/template-editor'  },
-  { label: 'Treeview',         href: '/components/treeview'         },
-  { label: 'Wizard Form',      href: '/components/wizard-form'      },
-];
-
-const docsShell = [
-  { label: 'Browser & TZ Detection', href: '/docs/detection'    },
-  { label: 'Menu Web',               href: '/docs/menu-web'     },
-  { label: 'Theme Picker',           href: '/docs/theme-picker' },
-];
-
-const docsModules = [
-  { label: 'Default URL',        href: '/docs/default-url'         },
-  { label: 'Feature Onboarding', href: '/docs/feature-onboarding'  },
-  { label: 'Notifications',      href: '/docs/notifications'       },
-  { label: 'Quick Links',        href: '/docs/quicklinks'          },
-  { label: 'User Onboarding',    href: '/docs/user-onboarding'     },
-  { label: 'Visual Indicator',   href: '/docs/visual-indicator'    },
-];
-
-const docsUtilities = [
-  { label: 'Browser Storage',  href: '/docs/browser-storage'  },
-  { label: 'DateTime Picker',  href: '/docs/datetime-picker'  },
-  { label: 'Request & URI',    href: '/docs/request-and-uri'  },
-  { label: 'ViewModelBase',    href: '/docs/view-model'        },
-];
-
-const docsPlugins = [
-  { label: 'Action Button Manager', href: '/docs/action-button-manager' },
-  { label: 'Currency Picker',       href: '/docs/currency-picker'       },
-  { label: 'File Template Editor',  href: '/docs/file-template-editor'  },
-  { label: 'Repeater',              href: '/docs/repeater'              },
-  { label: 'Table Control',          href: '/docs/table-plugin'          },
-  { label: 'Template Editor',       href: '/docs/template-editor'       },
-  { label: 'Treeview',              href: '/docs/treeview'              },
-  { label: 'Wizard Form',           href: '/docs/wizard-form'           },
-];
-
-const docsSeo = [
-  { label: 'Open Graph',    href: '/docs/seo/open-graph'     },
-  { label: 'X (Twitter) Cards', href: '/docs/seo/twitter-cards' },
-  { label: 'UTM Parameters',    href: '/docs/seo/utm'           },
-];
-
-const isDocs    = path.startsWith('/docs');
-const isSeoPath = docsSeo.some(i => path === i.href || path === i.href + '/');
+function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
+  if (group.items?.some((item) => isActiveHref(item.href))) return true;
+  if (group.subgroups?.some((sub) => sub.items.some((item) => isActiveHref(item.href)))) return true;
+  if (group.id === 'grp-components' && currentPath === '/components') return true;
+  if (group.id === 'grp-docs' && currentPath === '/documentation') return true;
+  if (group.id === 'grp-get-started' && currentPath === '/resources') return true;
+  return false;
+}
 ---
 
-<aside id="sidebar" class="sidebar">
-  <!-- Logo -->
-  <a href="/" class="s-logo">
-    <img class="logo-light" src="/images/voyadores-logo-combination-horizontal-light.svg" alt="Voyadores" width="128" />
-    <img class="logo-dark"  src="/images/voyadores-logo-combination-horizontal-dark.svg"  alt="Voyadores" width="128" />
-  </a>
+<aside id="sidebar" class="vds-sidebar" aria-label="Documentation navigation" data-active-section={activeSection}>
+  <!-- Mobile Drawer Header -->
+  <div class="vds-sb-mobile-head">
+    <a href="/" class="vds-sb-mobile-logo" aria-label="Voyadores Home">
+      <img class="vds-img-light" src="/images/voyadores-logo-combination-horizontal-light.svg" alt="Voyadores" width="122" height="28" />
+      <img class="vds-img-dark" src="/images/voyadores-logo-combination-horizontal-dark.svg" alt="Voyadores" width="122" height="28" />
+    </a>
+    <button type="button" class="vds-sb-close" id="vds-sidebar-close" aria-label="Close navigation menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
 
-  <!-- Nav -->
-  <nav class="s-nav" aria-label="Main">
+  <!-- Live Filter Input -->
+  <div class="vds-sb-filter-wrap">
+    <svg class="vds-sb-filter-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+    <input
+      type="search"
+      id="vds-sb-filter"
+      class="vds-sb-filter"
+      placeholder="Filter navigation..."
+      aria-label="Filter navigation links"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button
+      type="button"
+      id="vds-sb-filter-clear"
+      class="vds-sb-filter-clear"
+      aria-label="Clear filter"
+      hidden
+    >
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
 
-    <!-- Design System flat links (top-level, no collapse) -->
-    <div class="s-top-section">
-      {designSystemLinks.map(item => (
+  <!-- Navigation Tree -->
+  <nav class="vds-sb-nav" id="vds-sb-nav" aria-label="Sidebar">
+    <!-- Top flat Design System links -->
+    <div class="vds-sb-section vds-sb-section--top" data-sb-section>
+      {DESIGN_SYSTEM_LINKS.map((item) => (
         <a
           href={item.href}
-          class:list={['s-link', { 'is-on': active(item.href) }]}
+          class:list={['vds-sb-link', 'vds-sb-link--top', { 'is-on': isActiveHref(item.href) }]}
+          data-sb-item={item.label.toLowerCase()}
+          aria-current={isActiveHref(item.href) ? 'page' : undefined}
         >
-          {item.label}
+          <span class="vds-sb-link-label">{item.label}</span>
+          {item.badge && <span class="vds-sb-badge">{item.badge}</span>}
         </a>
       ))}
     </div>
 
-    <!-- Get Started super-group -->
-    <div class:list={['s-group', { 'is-open': isGetStarted }]} id="grp-get-started">
-      <button
-        class="s-group-header"
-        data-group="grp-get-started"
-        aria-expanded={isGetStarted ? 'true' : 'false'}
-      >
-        <span class="s-group-label">Get Started</span>
-        <svg class="s-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"/>
-        </svg>
-      </button>
-
-      <div class="s-group-items">
-
-        <!-- Design sub-group -->
-        <div class:list={['s-subgroup', { 'is-open': getStartedDesign.some(i => path === i.href || path === i.href + '/') }]} id="grp-gs-design">
-          <button
-            class="s-subgroup-header"
-            data-group="grp-gs-design"
-            aria-expanded={getStartedDesign.some(i => path === i.href || path === i.href + '/') ? 'true' : 'false'}
-          >
-            <span>Design</span>
-            <svg class="s-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="s-subgroup-items">
-            {getStartedDesign.map(item => (
-              <a href={item.href} class:list={['s-sublink', { 'is-on': path === item.href || path === item.href + '/' }]}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- Develop sub-group -->
-        <div class:list={['s-subgroup', { 'is-open': getStartedDevelop.some(i => path === i.href || path === i.href + '/') }]} id="grp-gs-develop">
-          <button
-            class="s-subgroup-header"
-            data-group="grp-gs-develop"
-            aria-expanded={getStartedDevelop.some(i => path === i.href || path === i.href + '/') ? 'true' : 'false'}
-          >
-            <span>Develop</span>
-            <svg class="s-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="s-subgroup-items">
-            {getStartedDevelop.map(item => (
-              <a href={item.href} class:list={['s-sublink', { 'is-on': path === item.href || path === item.href + '/' }]}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- Internal sub-group -->
-        <div class:list={['s-subgroup', { 'is-open': getStartedInternal.some(i => path === i.href || path === i.href + '/') }]} id="grp-gs-internal">
-          <button
-            class="s-subgroup-header"
-            data-group="grp-gs-internal"
-            aria-expanded={getStartedInternal.some(i => path === i.href || path === i.href + '/') ? 'true' : 'false'}
-          >
-            <span>Internal</span>
-            <svg class="s-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="s-subgroup-items">
-            {getStartedInternal.map(item => (
-              <a href={item.href} class:list={['s-sublink', { 'is-on': path === item.href || path === item.href + '/' }]}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Grouped top-level nav -->
-    {navGroups.map(group => {
-      const groupActive = group.items.some(i => active(i.href));
+    <!-- Collapsible Groups -->
+    {SIDEBAR_GROUPS.map((group) => {
+      const open = isGroupOpen(group);
       return (
-        <div class:list={['s-group', { 'is-open': groupActive }]} id={group.id}>
+        <div
+          class:list={['vds-sb-group', { 'is-open': open }]}
+          id={group.id}
+          data-sb-group
+          data-default-open={open ? 'true' : 'false'}
+        >
           <button
-            class="s-group-header"
+            type="button"
+            class="vds-sb-group-btn"
             data-group={group.id}
-            aria-expanded={groupActive ? 'true' : 'false'}
+            aria-expanded={open ? 'true' : 'false'}
+            aria-controls={`${group.id}-panel`}
           >
-            <span class="s-group-label">{group.label}</span>
-            <svg class="s-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
+            <span class="vds-sb-group-label">{group.label}</span>
+            <svg class="vds-sb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
-          <div class="s-group-items">
-            {group.items.map(item => (
-              <a
-                href={item.href}
-                class:list={['s-link', { 'is-on': active(item.href) }]}
-              >
-                {item.label}
-              </a>
-            ))}
+
+          <div class="vds-sb-group-items" id={`${group.id}-panel`}>
+            <div class="vds-sb-group-inner">
+              {group.items && group.items.map((item) => (
+                <a
+                  href={item.href}
+                  class:list={['vds-sb-link', { 'is-on': isActiveHref(item.href) }]}
+                  data-sb-item={`${group.label} ${item.label}`.toLowerCase()}
+                  aria-current={isActiveHref(item.href) ? 'page' : undefined}
+                >
+                  <span class="vds-sb-link-label">{item.label}</span>
+                  {item.badge && <span class="vds-sb-badge">{item.badge}</span>}
+                </a>
+              ))}
+
+              {group.subgroups && group.subgroups.map((sub) => {
+                const subOpen =
+                  sub.items.some((item) => isActiveHref(item.href)) ||
+                  (sub.id === 'grp-bootstrap' && currentPath === '/components');
+                return (
+                  <div
+                    class:list={['vds-sb-subgroup', { 'is-open': subOpen }]}
+                    id={sub.id}
+                    data-sb-subgroup
+                    data-default-open={subOpen ? 'true' : 'false'}
+                  >
+                    <button
+                      type="button"
+                      class="vds-sb-subgroup-btn"
+                      data-group={sub.id}
+                      aria-expanded={subOpen ? 'true' : 'false'}
+                      aria-controls={`${sub.id}-panel`}
+                    >
+                      <span class="vds-sb-subgroup-label">{sub.label}</span>
+                      <span class="vds-sb-count">{sub.items.length}</span>
+                      <svg class="vds-sb-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </button>
+
+                    <div class="vds-sb-subgroup-items" id={`${sub.id}-panel`}>
+                      <div class="vds-sb-subgroup-inner">
+                        {sub.items.map((item) => (
+                          <a
+                            href={item.href}
+                            class:list={['vds-sb-sublink', { 'is-on': isActiveHref(item.href) }]}
+                            data-sb-item={`${group.label} ${sub.label} ${item.label}`.toLowerCase()}
+                            aria-current={isActiveHref(item.href) ? 'page' : undefined}
+                          >
+                            <span class="vds-sb-link-label">{item.label}</span>
+                            {item.badge && <span class="vds-sb-badge">{item.badge}</span>}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       );
     })}
 
-    <!-- Components super-group -->
-    <div class:list={['s-group s-group--components', { 'is-open': isComponents }]} id="grp-components">
-      <button
-        class="s-group-header"
-        data-group="grp-components"
-        aria-expanded={isComponents ? 'true' : 'false'}
-      >
-        <span class="s-group-label">Components</span>
-        <svg class="s-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"/>
-        </svg>
-      </button>
-
-      <div class="s-group-items">
-
-        <!-- Bootstrap sub-group -->
-        <div class:list={['s-subgroup', { 'is-open': isBootstrap || path === '/components' || path === '/components/' }]} id="grp-bootstrap">
-          <button
-            class="s-subgroup-header"
-            data-group="grp-bootstrap"
-            aria-expanded={(isBootstrap || path === '/components' || path === '/components/') ? 'true' : 'false'}
-          >
-            <span>Bootstrap</span>
-            <svg class="s-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="s-subgroup-items">
-            {bootstrapComponents.map(item => (
-              <a
-                href={item.href}
-                class:list={['s-sublink', { 'is-on': path === item.href || path === item.href + '/' }]}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- Others sub-group -->
-        <div class:list={['s-subgroup', { 'is-open': isOthers }]} id="grp-others">
-          <button
-            class="s-subgroup-header"
-            data-group="grp-others"
-            aria-expanded={isOthers ? 'true' : 'false'}
-          >
-            <span>Others</span>
-            <svg class="s-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="s-subgroup-items">
-            {otherComponents.map(item => (
-              <a
-                href={item.href}
-                class:list={['s-sublink', { 'is-on': path === item.href || path === item.href + '/' }]}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-      </div>
+    <!-- Filter Empty State -->
+    <div class="vds-sb-empty" id="vds-sb-empty" hidden>
+      <p class="vds-sb-empty-title">No matching pages</p>
+      <p class="vds-sb-empty-desc">Try searching globally with <kbd class="vds-sb-empty-kbd">⌘K</kbd>.</p>
     </div>
-
-    <!-- Documentation super-group -->
-    <div class:list={['s-group s-group--docs', { 'is-open': isDocs }]} id="grp-docs">
-      <button
-        class="s-group-header"
-        data-group="grp-docs"
-        aria-expanded={isDocs ? 'true' : 'false'}
-      >
-        <span class="s-group-label">Documentation</span>
-        <svg class="s-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"/>
-        </svg>
-      </button>
-
-      <div class="s-group-items">
-
-        <!-- App Shell sub-group -->
-        <div class:list={['s-subgroup', { 'is-open': docsShell.some(i => path === i.href || path === i.href + '/') }]} id="grp-docs-shell">
-          <button
-            class="s-subgroup-header"
-            data-group="grp-docs-shell"
-            aria-expanded={docsShell.some(i => path === i.href || path === i.href + '/') ? 'true' : 'false'}
-          >
-            <span>App Shell</span>
-            <svg class="s-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="s-subgroup-items">
-            {docsShell.map(item => (
-              <a href={item.href} class:list={['s-sublink', { 'is-on': path === item.href || path === item.href + '/' }]}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- Modules sub-group -->
-        <div class:list={['s-subgroup', { 'is-open': docsModules.some(i => path === i.href || path === i.href + '/') }]} id="grp-docs-modules">
-          <button
-            class="s-subgroup-header"
-            data-group="grp-docs-modules"
-            aria-expanded={docsModules.some(i => path === i.href || path === i.href + '/') ? 'true' : 'false'}
-          >
-            <span>Modules</span>
-            <svg class="s-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="s-subgroup-items">
-            {docsModules.map(item => (
-              <a href={item.href} class:list={['s-sublink', { 'is-on': path === item.href || path === item.href + '/' }]}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- Utilities sub-group -->
-        <div class:list={['s-subgroup', { 'is-open': docsUtilities.some(i => path === i.href || path === i.href + '/') }]} id="grp-docs-utilities">
-          <button
-            class="s-subgroup-header"
-            data-group="grp-docs-utilities"
-            aria-expanded={docsUtilities.some(i => path === i.href || path === i.href + '/') ? 'true' : 'false'}
-          >
-            <span>Utilities</span>
-            <svg class="s-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="s-subgroup-items">
-            {docsUtilities.map(item => (
-              <a href={item.href} class:list={['s-sublink', { 'is-on': path === item.href || path === item.href + '/' }]}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- Plugins sub-group -->
-        <div class:list={['s-subgroup', { 'is-open': docsPlugins.some(i => path === i.href || path === i.href + '/') }]} id="grp-docs-plugins">
-          <button
-            class="s-subgroup-header"
-            data-group="grp-docs-plugins"
-            aria-expanded={docsPlugins.some(i => path === i.href || path === i.href + '/') ? 'true' : 'false'}
-          >
-            <span>Plugins</span>
-            <svg class="s-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="s-subgroup-items">
-            {docsPlugins.map(item => (
-              <a href={item.href} class:list={['s-sublink', { 'is-on': path === item.href || path === item.href + '/' }]}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- SEO sub-group -->
-        <div class:list={['s-subgroup', { 'is-open': isSeoPath }]} id="grp-docs-seo">
-          <button
-            class="s-subgroup-header"
-            data-group="grp-docs-seo"
-            aria-expanded={isSeoPath ? 'true' : 'false'}
-          >
-            <span>SEO</span>
-            <svg class="s-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="s-subgroup-items">
-            {docsSeo.map(item => (
-              <a href={item.href} class:list={['s-sublink', { 'is-on': path === item.href || path === item.href + '/' }]}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-      </div>
-    </div>
-
   </nav>
 
-  <!-- Sidebar footer: theme toggle -->
-  <div class="s-footer">
-    <button class="theme-toggle s-theme-btn" id="theme-toggle-sidebar" aria-label="Toggle theme" title="Toggle theme">
-      <svg class="icon-sun"    width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      <svg class="icon-moon"   width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg class="icon-system" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-      <span class="s-theme-label">
-        <span class="label-light">Light mode</span>
-        <span class="label-dark">Dark mode</span>
-        <span class="label-system">System</span>
-      </span>
-    </button>
+  <!-- Utility Footer -->
+  <div class="vds-sb-footer">
+    <a href="/resources" class:list={['vds-sb-util-link', { 'is-on': isActiveHref('/resources') }]}>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      <span>CDN &amp; Assets</span>
+      <span class="vds-sb-version">v1.1.0</span>
+    </a>
   </div>
 </aside>
 
 <script is:inline>
-(function () {
-  // Generic group toggle for all .s-group and .s-subgroup headers
-  document.querySelectorAll('[data-group]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var id   = btn.getAttribute('data-group');
-      var el   = document.getElementById(id);
-      if (!el) return;
-      var open = el.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  (function () {
+    var sidebar = document.getElementById('sidebar');
+    if (!sidebar) return;
+
+    // Collapsible group / subgroup toggle
+    sidebar.querySelectorAll('[data-group]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-group');
+        var el = id ? document.getElementById(id) : null;
+        if (!el) return;
+        var open = el.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
     });
-  });
-})();
+
+    // Live filter input
+    var input = document.getElementById('vds-sb-filter');
+    var clearBtn = document.getElementById('vds-sb-filter-clear');
+    var emptyState = document.getElementById('vds-sb-empty');
+    var allLinks = Array.from(sidebar.querySelectorAll('[data-sb-item]'));
+    var allGroups = Array.from(sidebar.querySelectorAll('[data-sb-group]'));
+    var allSubgroups = Array.from(sidebar.querySelectorAll('[data-sb-subgroup]'));
+    var topSection = sidebar.querySelector('[data-sb-section]');
+
+    function applyFilter() {
+      if (!input) return;
+      var q = input.value.trim().toLowerCase();
+      if (clearBtn) clearBtn.hidden = q.length === 0;
+
+      if (!q) {
+        allLinks.forEach(function (a) { a.hidden = false; });
+        allSubgroups.forEach(function (sg) {
+          sg.hidden = false;
+          var def = sg.getAttribute('data-default-open') === 'true';
+          sg.classList.toggle('is-open', def);
+          var btn = sg.querySelector('[data-group]');
+          if (btn) btn.setAttribute('aria-expanded', def ? 'true' : 'false');
+        });
+        allGroups.forEach(function (g) {
+          g.hidden = false;
+          var def = g.getAttribute('data-default-open') === 'true';
+          g.classList.toggle('is-open', def);
+          var btn = g.querySelector('[data-group]');
+          if (btn) btn.setAttribute('aria-expanded', def ? 'true' : 'false');
+        });
+        if (topSection) topSection.hidden = false;
+        if (emptyState) emptyState.hidden = true;
+        return;
+      }
+
+      var totalMatches = 0;
+
+      allLinks.forEach(function (a) {
+        var text = (a.getAttribute('data-sb-item') || '') + ' ' + (a.textContent || '').toLowerCase();
+        var match = text.indexOf(q) !== -1;
+        a.hidden = !match;
+        if (match) totalMatches++;
+      });
+
+      if (topSection) {
+        var topHasMatch = Array.from(topSection.querySelectorAll('[data-sb-item]')).some(function (a) {
+          return !a.hidden;
+        });
+        topSection.hidden = !topHasMatch;
+      }
+
+      allSubgroups.forEach(function (sg) {
+        var hasMatch = Array.from(sg.querySelectorAll('[data-sb-item]')).some(function (a) {
+          return !a.hidden;
+        });
+        sg.hidden = !hasMatch;
+        if (hasMatch) {
+          sg.classList.add('is-open');
+          var btn = sg.querySelector('[data-group]');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      allGroups.forEach(function (g) {
+        var hasMatch = Array.from(g.querySelectorAll('[data-sb-item]')).some(function (a) {
+          return !a.hidden;
+        });
+        g.hidden = !hasMatch;
+        if (hasMatch) {
+          g.classList.add('is-open');
+          var btn = g.querySelector('[data-group]');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      if (emptyState) emptyState.hidden = totalMatches > 0;
+    }
+
+    if (input) {
+      input.addEventListener('input', applyFilter);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && input.value) {
+          e.stopPropagation();
+          input.value = '';
+          applyFilter();
+        }
+      });
+    }
+
+    if (clearBtn && input) {
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        applyFilter();
+        input.focus();
+      });
+    }
+
+    // Keep active item visible inside sidebar scroll container on initial load
+    var activeItem = sidebar.querySelector('.is-on[aria-current="page"]');
+    if (activeItem && typeof activeItem.scrollIntoView === 'function') {
+      requestAnimationFrame(function () {
+        activeItem.scrollIntoView({ block: 'nearest' });
+      });
+    }
+  })();
 </script>
 
 <style>
-  .sidebar {
-    position: fixed; top: 0; left: 0;
-    width: var(--sidebar); height: 100vh;
-    background: var(--white);
-    border-right: 1px solid var(--g5);
-    display: flex; flex-direction: column;
+  /* ── Sidebar Shell (Bootstrap-immune explicit resets) ────────────────── */
+  .vds-sidebar {
+    box-sizing: border-box;
+    position: fixed;
+    top: var(--vds-topbar-h);
+    left: 0;
+    bottom: 0;
+    width: var(--vds-sidebar-w);
+    margin: 0;
+    padding: 0;
+    background: var(--vds-surface);
+    border: 0;
+    border-right: 1px solid var(--vds-border);
+    display: flex;
+    flex-direction: column;
     z-index: 150;
-    overflow-y: auto; overflow-x: hidden;
-    transition: background .25s, border-color .25s;
+    font-family: var(--font);
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: var(--vds-text);
+    overflow: hidden;
+    transition: background-color 0.2s var(--vds-ease), border-color 0.2s var(--vds-ease);
   }
 
-  /* ── Top-level Design System links ──────────────────────────────────── */
-  .s-top-section {
-    padding: 8px 0 4px;
-    border-bottom: 1px solid var(--g5);
-    margin-bottom: 2px;
-  }
-  /* Match left indent to Get Started group header (24px not 32px) */
-  .s-top-section .s-link {
-    padding-left: 24px;
-    min-height: 36px;
-    display: flex; align-items: center;
+  /* ── Mobile Drawer Header (hidden on desktop) ────────────────────────── */
+  .vds-sb-mobile-head {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--vds-border);
+    flex-shrink: 0;
   }
 
-  /* ── Logo ─────────────────────────────────────────────────────────────── */
-  .s-logo {
-    display: block; padding: 24px 24px 20px;
-    flex-shrink: 0; border-bottom: 1px solid var(--g5);
-    margin-bottom: 8px;
-    transition: border-color .25s;
+  .vds-sb-mobile-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
   }
-  .s-logo img { width: 120px; height: auto; }
 
-  /* ── Nav shell ───────────────────────────────────────────────────────── */
-  .s-nav { display: flex; flex-direction: column; flex: 1; padding: 4px 0; }
-
-  /* ── Group (top-level collapsible section) ───────────────────────────── */
-  .s-group { }
-
-  .s-group-header {
-    display: flex; align-items: center; justify-content: space-between;
-    width: 100%; padding: 8px 16px 8px 24px;
-    background: none; border: none;
-    font-size: 11px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--g2);
-    cursor: pointer; text-align: left;
-    transition: color .15s;
-    gap: 4px;
+  .vds-sb-mobile-logo img {
+    height: 24px;
+    width: auto;
+    max-width: none;
   }
-  .s-group-header:hover { color: var(--black); }
-  .s-group-header .s-group-label { flex: 1; }
 
-  /* Chevron rotation */
-  .s-chevron { transition: transform .22s cubic-bezier(.4,0,.2,1); flex-shrink: 0; }
-  .s-group.is-open > .s-group-header .s-chevron,
-  .s-subgroup.is-open > .s-subgroup-header .s-chevron { transform: rotate(180deg); }
-
-  /* Animated height for group items */
-  .s-group-items {
-    overflow: hidden; max-height: 0;
-    transition: max-height .28s cubic-bezier(.4,0,.2,1);
+  .vds-sb-close {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-md);
+    background: var(--vds-surface-sunken);
+    color: var(--vds-text-muted);
+    cursor: pointer;
   }
-  .s-group.is-open > .s-group-items { max-height: 2000px; }
 
-  /* ── Regular nav link inside a group ─────────────────────────────────── */
-  .s-link {
-    display: block; padding: 8px 16px 8px 32px;
-    font-size: 14px; font-weight: 500; color: var(--g2);
-    line-height: 1.4; text-decoration: none;
-    border-left: 2px solid transparent;
-    transition: color .12s, background .12s, border-color .12s;
+  .vds-sb-close:hover {
+    background: var(--vds-surface-hovered);
+    color: var(--vds-text-heading);
+  }
+
+  /* ── Live Filter Input ───────────────────────────────────────────────── */
+  .vds-sb-filter-wrap {
+    box-sizing: border-box;
+    position: relative;
+    padding: 14px 14px 10px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--vds-border);
+  }
+
+  .vds-sb-filter-icon {
+    position: absolute;
+    left: 24px;
+    top: calc(50% + 2px);
+    transform: translateY(-50%);
+    color: var(--vds-text-subtle);
+    pointer-events: none;
+  }
+
+  .vds-sb-filter {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: 34px;
+    margin: 0;
+    padding: 0 28px 0 32px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--vds-text-heading);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-md);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 0.15s var(--vds-ease), background-color 0.15s var(--vds-ease), box-shadow 0.15s var(--vds-ease);
+  }
+
+  .vds-sb-filter::placeholder {
+    color: var(--vds-text-subtle);
+  }
+
+  .vds-sb-filter::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .vds-sb-filter:hover {
+    border-color: var(--vds-border-strong);
+  }
+
+  .vds-sb-filter:focus {
+    background: var(--vds-surface);
+    border-color: var(--vds-brand);
+    box-shadow: 0 0 0 3px var(--vds-brand-subtle);
+  }
+
+  .vds-sb-filter-clear {
+    box-sizing: border-box;
+    position: absolute;
+    right: 20px;
+    top: calc(50% + 2px);
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: var(--vds-radius-xs);
+    background: transparent;
+    color: var(--vds-text-subtle);
+    cursor: pointer;
+  }
+
+  .vds-sb-filter-clear[hidden] {
+    display: none;
+  }
+
+  .vds-sb-filter-clear:hover {
+    background: var(--vds-surface-hovered);
+    color: var(--vds-text-heading);
+  }
+
+  /* ── Scrollable Nav Container ────────────────────────────────────────── */
+  .vds-sb-nav {
+    box-sizing: border-box;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 10px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--vds-border) transparent;
+  }
+
+  .vds-sb-nav::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .vds-sb-nav::-webkit-scrollbar-thumb {
+    background: var(--vds-border);
+    border-radius: 6px;
+  }
+
+  .vds-sb-section--top {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--vds-border);
+  }
+
+  .vds-sb-section--top[hidden] {
+    display: none;
+  }
+
+  /* ── Group Header ────────────────────────────────────────────────────── */
+  .vds-sb-group {
+    margin: 0;
+    padding: 0;
+  }
+
+  .vds-sb-group[hidden] {
+    display: none;
+  }
+
+  .vds-sb-group + .vds-sb-group {
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px solid var(--vds-border);
+  }
+
+  .vds-sb-group-btn {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: var(--vds-radius-sm);
+    background: transparent;
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vds-text-subtle);
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.14s var(--vds-ease), background-color 0.14s var(--vds-ease);
+  }
+
+  .vds-sb-group-btn:hover {
+    color: var(--vds-text-heading);
+    background: var(--vds-surface-hovered);
+  }
+
+  .vds-sb-group-btn:focus-visible {
+    outline: 2px solid var(--vds-brand);
+    outline-offset: -2px;
+  }
+
+  .vds-sb-group-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .vds-sb-chevron {
+    flex-shrink: 0;
+    opacity: 0.7;
+    transition: transform 0.22s var(--vds-ease);
+  }
+
+  .vds-sb-group.is-open > .vds-sb-group-btn .vds-sb-chevron,
+  .vds-sb-subgroup.is-open > .vds-sb-subgroup-btn .vds-sb-chevron {
+    transform: rotate(180deg);
+  }
+
+  .vds-sb-group-items,
+  .vds-sb-subgroup-items {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.24s var(--vds-ease);
+  }
+
+  .vds-sb-group.is-open > .vds-sb-group-items,
+  .vds-sb-subgroup.is-open > .vds-sb-subgroup-items {
+    grid-template-rows: 1fr;
+  }
+
+  .vds-sb-group-inner,
+  .vds-sb-subgroup-inner {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .vds-sb-group.is-open > .vds-sb-group-items > .vds-sb-group-inner {
+    padding-top: 2px;
+    padding-bottom: 4px;
+  }
+
+  /* ── Sub-groups ──────────────────────────────────────────────────────── */
+  .vds-sb-subgroup[hidden] {
+    display: none;
+  }
+
+  .vds-sb-subgroup-btn {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    margin: 2px 0 0;
+    padding: 6px 10px 6px 14px;
+    border: 0;
+    border-radius: var(--vds-radius-sm);
+    background: transparent;
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--vds-text-muted);
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.14s var(--vds-ease), background-color 0.14s var(--vds-ease);
+  }
+
+  .vds-sb-subgroup-btn:hover {
+    color: var(--vds-text-heading);
+    background: var(--vds-surface-hovered);
+  }
+
+  .vds-sb-subgroup-btn:focus-visible {
+    outline: 2px solid var(--vds-brand);
+    outline-offset: -2px;
+  }
+
+  .vds-sb-subgroup-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .vds-sb-count {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--vds-text-subtle);
+    padding: 1px 5px;
+    border-radius: var(--vds-radius-pill);
+    background: var(--vds-surface-sunken);
+  }
+
+  .vds-sb-subgroup-inner {
+    margin-left: 16px;
+    padding-left: 8px;
+    border-left: 1px solid var(--vds-border);
+  }
+
+  .vds-sb-subgroup.is-open > .vds-sb-subgroup-items > .vds-sb-subgroup-inner {
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+
+  /* ── Links & Active State ────────────────────────────────────────────── */
+  .vds-sb-link,
+  .vds-sb-sublink {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    font-family: var(--font);
+    line-height: 1.35;
+    text-decoration: none;
+    border-radius: var(--vds-radius-sm);
+    color: var(--vds-text-muted);
+    transition: color 0.14s var(--vds-ease), background-color 0.14s var(--vds-ease);
+  }
+
+  .vds-sb-link {
+    padding: 7px 10px 7px 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .vds-sb-link--top {
+    padding-left: 10px;
+    font-weight: 500;
+  }
+
+  .vds-sb-sublink {
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 450;
+  }
+
+  .vds-sb-link[hidden],
+  .vds-sb-sublink[hidden] {
+    display: none;
+  }
+
+  .vds-sb-link-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .s-link:hover { color: var(--black); background: rgba(127,127,127,.06); }
-  .s-link.is-on {
-    color: var(--brand); font-weight: 600;
-    border-left-color: var(--brand);
-    background: rgba(247,146,30,.06);
+
+  .vds-sb-link:hover,
+  .vds-sb-sublink:hover {
+    color: var(--vds-text-heading);
+    background: var(--vds-surface-hovered);
+    text-decoration: none;
   }
 
-  /* ── Sub-group (Bootstrap / Others inside Components) ────────────────── */
-  .s-subgroup { }
-
-  .s-subgroup-header {
-    display: flex; align-items: center; justify-content: space-between;
-    width: 100%; padding: 7px 16px 7px 32px;
-    background: none; border: none;
-    font-size: 13px; font-weight: 600; color: var(--g2);
-    cursor: pointer; text-align: left;
-    transition: color .15s;
-    gap: 4px;
-  }
-  .s-subgroup-header span { flex: 1; }
-  .s-subgroup-header:hover { color: var(--black); }
-
-  .s-subgroup-items {
-    overflow: hidden; max-height: 0;
-    transition: max-height .28s cubic-bezier(.4,0,.2,1);
-  }
-  .s-subgroup.is-open > .s-subgroup-items { max-height: 1600px; }
-
-  /* ── Sub-link (inside Bootstrap or Others) ───────────────────────────── */
-  .s-sublink {
-    display: block; padding: 6px 16px 6px 44px;
-    font-size: 13px; font-weight: 400; color: var(--g2);
-    line-height: 1.4; text-decoration: none; white-space: nowrap;
-    border-left: 2px solid transparent;
-    transition: color .12s, background .12s, border-color .12s;
-  }
-  .s-sublink:hover { color: var(--black); background: rgba(127,127,127,.04); }
-  .s-sublink.is-on {
-    color: var(--brand); font-weight: 600;
-    border-left-color: var(--brand);
-    background: rgba(247,146,30,.05);
+  .vds-sb-link:focus-visible,
+  .vds-sb-sublink:focus-visible {
+    outline: 2px solid var(--vds-brand);
+    outline-offset: -2px;
   }
 
-  /* ── Divider between groups ──────────────────────────────────────────── */
-  .s-group + .s-group { border-top: 1px solid var(--g5); margin-top: 2px; padding-top: 2px; }
+  /* Active Pill + 2px Brand Left Rail */
+  .vds-sb-link.is-on,
+  .vds-sb-sublink.is-on {
+    background: var(--vds-brand-subtle);
+    color: var(--vds-brand-text);
+    font-weight: 600;
+  }
 
-  /* ── Footer: theme toggle ────────────────────────────────────────────── */
-  .s-footer {
+  .vds-sb-link.is-on::before,
+  .vds-sb-sublink.is-on::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 5px;
+    width: 2.5px;
+    border-radius: 2px;
+    background: var(--vds-brand);
+  }
+
+  .vds-sb-sublink.is-on::before {
+    left: -9px;
+  }
+
+  .vds-sb-badge {
     flex-shrink: 0;
-    padding: 12px 16px;
-    border-top: 1px solid var(--g5);
-    margin-top: auto;
-    transition: border-color .25s;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 1px 6px;
+    border-radius: var(--vds-radius-pill);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    color: var(--vds-text-subtle);
   }
 
-  .s-theme-btn {
-    display: flex; align-items: center; gap: 10px;
-    width: 100%; padding: 8px 12px; border-radius: 6px;
-    background: var(--g6); border: 1px solid var(--g5);
-    color: var(--g1); font-size: 13px; font-weight: 500;
-    transition: background .15s, border-color .15s, color .15s;
-    text-align: left;
+  .is-on .vds-sb-badge {
+    background: var(--vds-surface);
+    border-color: var(--vds-brand-border);
+    color: var(--vds-brand-text-strong);
   }
-  .s-theme-btn:hover { background: var(--g5); border-color: var(--g4); color: var(--black); }
 
-  .s-theme-label { flex: 1; }
-  /* label-* visibility is controlled by global CSS in BaseLayout */
+  /* Empty state */
+  .vds-sb-empty {
+    padding: 28px 14px;
+    text-align: center;
+  }
 
-  /* ── Mobile ──────────────────────────────────────────────────────────── */
-  @media (max-width: 767px) {
-    .sidebar {
-      transform: translateX(-100%);
-      transition: transform .25s cubic-bezier(.4,0,.2,1), background .25s, border-color .25s;
-      /* Full height — covers topbar, starts from very top */
-      padding-top: 0;
+  .vds-sb-empty[hidden] {
+    display: none;
+  }
+
+  .vds-sb-empty-title {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vds-text-heading);
+  }
+
+  .vds-sb-empty-desc {
+    margin: 0;
+    font-size: 12px;
+    color: var(--vds-text-subtle);
+  }
+
+  .vds-sb-empty-kbd {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 1px 5px;
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xs);
+    color: var(--vds-text-muted);
+  }
+
+  /* ── Sidebar Utility Footer ──────────────────────────────────────────── */
+  .vds-sb-footer {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    padding: 10px;
+    border-top: 1px solid var(--vds-border);
+    background: var(--vds-surface);
+  }
+
+  .vds-sb-util-link {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--vds-text-muted);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-md);
+    text-decoration: none;
+    transition: background-color 0.14s var(--vds-ease), border-color 0.14s var(--vds-ease), color 0.14s var(--vds-ease);
+  }
+
+  .vds-sb-util-link:hover {
+    color: var(--vds-text-heading);
+    background: var(--vds-surface-hovered);
+    border-color: var(--vds-border-strong);
+    text-decoration: none;
+  }
+
+  .vds-sb-util-link.is-on {
+    color: var(--vds-brand-text);
+    background: var(--vds-brand-subtle);
+    border-color: var(--vds-brand-border);
+  }
+
+  .vds-sb-util-link > span:first-of-type {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .vds-sb-version {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--vds-text-subtle);
+  }
+
+  /* ── Mobile Drawer Mode (< 960px matches TopNav breakpoint) ──────────── */
+  @media (max-width: 960px) {
+    .vds-sidebar {
       top: 0;
-      height: 100vh;
-      z-index: 210; /* above topbar (200) */
-      width: min(var(--sidebar), 88vw);
+      bottom: 0;
+      width: min(300px, 88vw);
+      z-index: 260;
+      transform: translateX(-100%);
+      transition:
+        transform 0.26s var(--vds-ease),
+        background-color 0.2s var(--vds-ease),
+        border-color 0.2s var(--vds-ease);
       box-shadow: none;
     }
-    .sidebar.open {
-      transform: translateX(0);
-      box-shadow: 4px 0 32px rgba(0,0,0,.18);
-    }
-    /* Logo area adds spacing at top instead of padding-top */
-    .s-logo { padding-top: 28px; }
 
-    /* Bigger touch targets on mobile */
-    .s-link        { min-height: 44px; display: flex; align-items: center; }
-    .s-group-header   { min-height: 44px; }
-    .s-subgroup-header { min-height: 44px; }
-    .s-sublink     { padding-top: 8px; padding-bottom: 8px; }
-    .s-theme-btn   { min-height: 48px; }
+    .vds-sidebar.open {
+      transform: translateX(0);
+      box-shadow: var(--vds-shadow-overlay);
+    }
+
+    .vds-sb-mobile-head {
+      display: flex;
+    }
+
+    .vds-sb-link,
+    .vds-sb-sublink,
+    .vds-sb-group-btn,
+    .vds-sb-subgroup-btn {
+      min-height: 40px;
+    }
   }
 </style>

@@ -1,0 +1,377 @@
+---
+interface Props {
+  variant?: 'home' | 'docs';
+}
+const { variant = 'docs' } = Astro.props;
+
+const columns = [
+  {
+    heading: 'Design System',
+    links: [
+      { label: 'Introduction', href: '/introduction' },
+      { label: 'Strategy', href: '/strategy' },
+      { label: 'Components', href: '/components' },
+      { label: 'Documentation', href: '/documentation' },
+    ],
+  },
+  {
+    heading: 'Foundations',
+    links: [
+      { label: 'Color', href: '/color' },
+      { label: 'Typography', href: '/typography' },
+      { label: 'Logo', href: '/logo' },
+      { label: 'Language & Grammar', href: '/language-and-grammar' },
+    ],
+  },
+  {
+    heading: 'Ecosystem',
+    links: [
+      { label: 'voyadores.com', href: 'https://voyadores.com', external: true },
+      { label: 'go.voyadores.com', href: 'https://go.voyadores.com', external: true },
+      { label: 'help.voyadores.com', href: 'https://help.voyadores.com', external: true },
+      { label: 'nesv.ph', href: 'https://nesv.ph', external: true },
+    ],
+  },
+  {
+    heading: 'Resources',
+    links: [
+      { label: 'Figma Libraries', href: '/figma-libraries' },
+      { label: 'Developer Setup', href: '/get-started/develop/developer-setup' },
+      { label: 'Accessibility', href: '/get-started/design/accessibility' },
+      { label: 'Iconography', href: '/iconography' },
+    ],
+  },
+];
+---
+
+<footer class:list={['vds-footer', `vds-footer--${variant}`]}>
+  <div class="vds-footer-inner">
+    <div class="vds-footer-top">
+      <div class="vds-footer-brand">
+        <a href="/" class="vds-footer-logo" aria-label="Voyadores Design System Home">
+          <img class="vds-img-light" src="/images/voyadores-logo-combination-horizontal-light.svg" alt="Voyadores" width="136" height="32" />
+          <img class="vds-img-dark" src="/images/voyadores-logo-combination-horizontal-dark.svg" alt="Voyadores" width="136" height="32" />
+        </a>
+        <p class="vds-footer-mission">
+          A unified design language empowering Philippine MSMEs with software that starts easy and grows with you.
+        </p>
+        <div class="vds-footer-meta-row">
+          <span class="vds-footer-pill">v1.1.0</span>
+          <span class="vds-footer-tz">UTC+8 · Manila</span>
+        </div>
+      </div>
+
+      <div class="vds-footer-grid">
+        {columns.map((col) => (
+          <div class="vds-footer-col">
+            <h3 class="vds-footer-heading">{col.heading}</h3>
+            <ul class="vds-footer-list">
+              {col.links.map((link) => (
+                <li class="vds-footer-item">
+                  <a
+                    href={link.href}
+                    class="vds-footer-link"
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                  >
+                    <span>{link.label}</span>
+                    {link.external && (
+                      <svg class="vds-footer-ext" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="vds-footer-bottom">
+      <div class="vds-footer-legal">
+        <span>© 2026 Voyadores™ · Built by <a href="https://nesv.ph" target="_blank" rel="noopener noreferrer" class="vds-footer-inline-link">NESV</a></span>
+        <span class="vds-footer-dot" aria-hidden="true">·</span>
+        <span class="vds-footer-dpo">DPO / DPS Registered</span>
+      </div>
+      <div class="vds-footer-bottom-right">
+        <a href="/resources" class="vds-footer-bottom-link">CDN Files</a>
+        <span class="vds-footer-dot" aria-hidden="true">·</span>
+        <span class="vds-footer-version">v1.1.0</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .vds-footer {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--vds-surface-sunken);
+    border-top: 1px solid var(--vds-border);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--vds-text-muted);
+    transition: background-color 0.2s var(--vds-ease), border-color 0.2s var(--vds-ease);
+  }
+
+  .vds-footer-inner {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 auto;
+    padding: 56px 40px 32px;
+  }
+
+  .vds-footer--home .vds-footer-inner {
+    max-width: 1280px;
+    padding: 64px 32px 36px;
+  }
+
+  .vds-footer--docs .vds-footer-inner {
+    max-width: 1120px;
+    margin: 0;
+    padding: 56px 56px 32px;
+  }
+
+  .vds-footer-top {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(220px, 1.35fr) repeat(1, minmax(0, 2.65fr));
+    gap: 48px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid var(--vds-border);
+  }
+
+  .vds-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .vds-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+    border-radius: var(--vds-radius-xs);
+  }
+
+  .vds-footer-logo:focus-visible {
+    outline: 2px solid var(--vds-brand);
+    outline-offset: 4px;
+  }
+
+  .vds-footer-logo img {
+    height: 28px;
+    width: auto;
+    max-width: none;
+  }
+
+  .vds-footer-mission {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font);
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--vds-text-muted);
+    max-width: 300px;
+  }
+
+  .vds-footer-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .vds-footer-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--vds-brand-text-strong);
+    background: var(--vds-brand-subtle);
+    border: 1px solid var(--vds-brand-border);
+    border-radius: var(--vds-radius-pill);
+  }
+
+  .vds-footer-tz {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--vds-text-subtle);
+    line-height: 1.2;
+  }
+
+  .vds-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .vds-footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .vds-footer-heading {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vds-text-heading);
+  }
+
+  .vds-footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .vds-footer-item {
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+    font-size: 13.5px;
+  }
+
+  .vds-footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    padding: 2px 0;
+    font-family: var(--font);
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--vds-text-muted);
+    text-decoration: none;
+    transition: color 0.15s var(--vds-ease);
+  }
+
+  .vds-footer-link:hover {
+    color: var(--vds-brand-text);
+    text-decoration: none;
+  }
+
+  .vds-footer-link:focus-visible {
+    outline: 2px solid var(--vds-brand);
+    outline-offset: 2px;
+    border-radius: var(--vds-radius-xs);
+  }
+
+  .vds-footer-ext {
+    display: block;
+    flex-shrink: 0;
+    opacity: 0.55;
+    transition: opacity 0.15s var(--vds-ease), transform 0.15s var(--vds-ease);
+  }
+
+  .vds-footer-link:hover .vds-footer-ext {
+    opacity: 1;
+    transform: translate(1px, -1px);
+  }
+
+  .vds-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 24px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--vds-text-subtle);
+  }
+
+  .vds-footer-legal,
+  .vds-footer-bottom-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .vds-footer-inline-link,
+  .vds-footer-bottom-link {
+    color: var(--vds-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s var(--vds-ease);
+  }
+
+  .vds-footer-inline-link:hover,
+  .vds-footer-bottom-link:hover {
+    color: var(--vds-brand-text);
+    text-decoration: underline;
+  }
+
+  .vds-footer-dot {
+    opacity: 0.45;
+  }
+
+  .vds-footer-version {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--vds-text-muted);
+    background: var(--vds-surface);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-pill);
+  }
+
+  @media (max-width: 1023px) {
+    .vds-footer-top {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .vds-footer--docs .vds-footer-inner {
+      padding: 48px 32px 28px;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .vds-footer-inner,
+    .vds-footer--home .vds-footer-inner,
+    .vds-footer--docs .vds-footer-inner {
+      padding: 40px 20px 28px;
+    }
+
+    .vds-footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 20px;
+    }
+
+    .vds-footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

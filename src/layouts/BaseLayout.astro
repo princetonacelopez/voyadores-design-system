@@ -1,13 +1,19 @@
 ---
+import TopNav from '../components/TopNav.astro';
 import Sidebar from '../components/Sidebar.astro';
+import PrevNext from '../components/PrevNext.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SEARCH_INDEX, POPULAR_PAGES } from '../data/navigation';
 import Analytics from '@vercel/analytics/astro';
-import SpeedInsights from "@vercel/speed-insights/astro";
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
   title: string;
   description?: string;
   activeSection?: string;
   ogImage?: string;
+  layout?: 'home' | 'docs';
+  hideFooter?: boolean;
 }
 
 const {
@@ -15,18 +21,34 @@ const {
   description = 'Visual identity, components, and guidelines for building consistent Voyadores products.',
   activeSection = '',
   ogImage,
+  layout = 'docs',
+  hideFooter = false,
 } = Astro.props;
 
-const siteURL    = Astro.site ?? Astro.url.origin;
+const siteURL = Astro.site ?? Astro.url.origin;
 const canonicalURL = new URL(Astro.url.pathname, siteURL);
-const ogImageURL   = ogImage
+const ogImageURL = ogImage
   ? new URL(ogImage, siteURL).toString()
   : new URL('/images/voyadores-design-system-social.jpg', siteURL).toString();
-const ogTitle    = 'Voyadores Design System';
+const ogTitle = title === 'Home' ? 'Voyadores Design System' : `${title} — Voyadores Design System`;
+
+const searchPayload = JSON.stringify({
+  items: SEARCH_INDEX.map((item) => ({
+    label: item.label,
+    href: item.href,
+    description: item.description || '',
+    badge: item.badge || '',
+    section: item.section,
+    group: item.group || '',
+    subgroup: item.subgroup || '',
+    keywords: item.keywords || [],
+  })),
+  popular: POPULAR_PAGES.map((p) => p.href),
+});
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -50,25 +72,39 @@ const ogTitle    = 'Voyadores Design System';
     <meta name="twitter:title"       content={ogTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image"       content={ogImageURL} />
+
     <link rel="icon" type="image/svg+xml" href="/icons/favicon/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/icons/favicon/apple-touch-icon.png" />
 
-    <!-- Urbanist + Chivo Mono -->
+    <!-- Lexend (primary) + Urbanist (alt) + Chivo Mono (code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Urbanist:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Lexend:wght@300;400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Voyadores Icon Font -->
     <link rel="stylesheet" href="/fonts/Voyadores-Icon/voyadores-icon.css" />
 
-    <!-- Anti-flash theme init (must be inline, before render) -->
+    <!-- Anti-flash theme init (syncs data-theme + data-bs-theme before paint) -->
     <script is:inline>
       (function () {
-        var t = localStorage.getItem('voy-theme') || 'system';
+        var t = 'system';
+        try {
+          t = localStorage.getItem('voy-theme') || 'system';
+        } catch (e) {}
         var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-        document.documentElement.setAttribute('data-color-scheme', t);
+        var root = document.documentElement;
+        if (dark) {
+          root.setAttribute('data-theme', 'dark');
+          root.setAttribute('data-bs-theme', 'dark');
+        } else {
+          root.removeAttribute('data-theme');
+          root.setAttribute('data-bs-theme', 'light');
+        }
+        root.setAttribute('data-color-scheme', t);
       })();
     </script>
 
@@ -76,240 +112,723 @@ const ogTitle    = 'Voyadores Design System';
     <slot name="head" />
     <Analytics />
   </head>
-  <body>
+  <body class:list={['vds-body', `vds-body--${layout}`]}>
     <SpeedInsights />
-    <!-- Modern inversion cursor -->
-    <div class="c-cursor" id="c-cursor"></div>
 
-    <div class="app-shell">
-      <!-- Topbar (mobile) — logo removed; sidebar has the logo at full height -->
-      <header class="topbar" id="topbar">
-        <button class="ham" id="menu-toggle" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-        <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle theme" title="Toggle theme">
-          <svg class="icon-sun"    width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon"   width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-system" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </button>
-      </header>
+    <a href="#main" class="vds-skip-link">Skip to content</a>
 
-      <div class="overlay" id="sidebar-overlay"></div>
+    <TopNav activeSection={activeSection} layout={layout} />
 
-      <Sidebar activeSection={activeSection} />
+    {layout === 'home' ? (
+      <div class="vds-home-shell">
+        <main class="vds-home-main" id="main">
+          <slot />
+        </main>
+        {!hideFooter && <SiteFooter variant="home" />}
+      </div>
+    ) : (
+      <div class="vds-doc-shell">
+        <div class="vds-overlay" id="sidebar-overlay" aria-hidden="true"></div>
 
-      <main class="main" id="main">
-        <slot />
-      </main>
+        <Sidebar activeSection={activeSection} />
 
-      <!-- Right TOC sidebar -->
-      <aside class="r-toc" id="r-toc" aria-label="On this page">
-        <div class="toc-label">On this page</div>
-        <nav class="toc-nav" id="toc-nav"></nav>
-      </aside>
+        <div class="vds-doc-column">
+          <div class="vds-doc-body-row">
+            <main class="main vds-doc-main" id="main">
+              <div class="vds-doc-content">
+                <slot />
+                <PrevNext />
+              </div>
+            </main>
+
+            <aside class="r-toc vds-toc" id="r-toc" aria-label="On this page">
+              <div class="vds-toc-sticky">
+                <div class="vds-toc-label">On this page</div>
+                <nav class="vds-toc-nav" id="toc-nav"></nav>
+              </div>
+            </aside>
+          </div>
+
+          {!hideFooter && <SiteFooter variant="docs" />}
+        </div>
+      </div>
+    )}
+
+    <!-- Global Command Search Modal (⌘K / Ctrl+K / `/` / vds:open-search) -->
+    <div
+      class="vds-search-backdrop"
+      id="vds-search-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search Voyadores Design System"
+      hidden
+    >
+      <div class="vds-search-dialog" role="document">
+        <div class="vds-search-input-row">
+          <svg class="vds-search-lead-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="text"
+            id="vds-search-input"
+            class="vds-search-input"
+            placeholder="Search foundations, components, guidelines, docs..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search pages"
+            aria-controls="vds-search-results"
+          />
+          <button type="button" class="vds-search-esc-btn" id="vds-search-close" aria-label="Close search">
+            <kbd class="vds-search-keycap">Esc</kbd>
+          </button>
+        </div>
+
+        <div class="vds-search-results" id="vds-search-results" role="listbox" aria-label="Search results"></div>
+
+        <div class="vds-search-footer">
+          <div class="vds-search-hints">
+            <span class="vds-search-hint"><kbd class="vds-search-keycap">↑</kbd><kbd class="vds-search-keycap">↓</kbd> Navigate</span>
+            <span class="vds-search-hint"><kbd class="vds-search-keycap">↵</kbd> Open</span>
+            <span class="vds-search-hint"><kbd class="vds-search-keycap">Esc</kbd> Close</span>
+          </div>
+          <span class="vds-search-count" id="vds-search-count"></span>
+        </div>
+      </div>
     </div>
 
-    <script>
-      /* ── Theme toggle ─────────────────────────────────────────────────── */
-      const html    = document.documentElement;
-      const toggles = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
-      const mq      = window.matchMedia('(prefers-color-scheme: dark)');
+    <script type="application/json" id="vds-search-data" set:html={searchPayload}></script>
 
-      type Scheme = 'light' | 'dark' | 'system';
-      const cycle: Scheme[] = ['light', 'dark', 'system'];
+    <script is:inline>
+      (function () {
+        var html = document.documentElement;
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var cycle = ['light', 'dark', 'system'];
 
-      function applyScheme(scheme: Scheme) {
-        const isDark = scheme === 'dark' || (scheme === 'system' && mq.matches);
-        if (isDark) html.setAttribute('data-theme', 'dark');
-        else        html.removeAttribute('data-theme');
-        html.setAttribute('data-color-scheme', scheme);
-        localStorage.setItem('voy-theme', scheme);
-      }
+        /* ── Theme Management (data-theme + data-bs-theme + event) ──────── */
+        function applyScheme(scheme) {
+          var isDark = scheme === 'dark' || (scheme === 'system' && mq.matches);
+          if (isDark) {
+            html.setAttribute('data-theme', 'dark');
+            html.setAttribute('data-bs-theme', 'dark');
+          } else {
+            html.removeAttribute('data-theme');
+            html.setAttribute('data-bs-theme', 'light');
+          }
+          html.setAttribute('data-color-scheme', scheme);
+          try {
+            localStorage.setItem('voy-theme', scheme);
+          } catch (e) {}
+          document.dispatchEvent(new CustomEvent('vds:theme-change', {
+            detail: { scheme: scheme, isDark: isDark }
+          }));
+        }
 
-      // Re-apply system pref on OS change
-      mq.addEventListener('change', () => {
-        if (html.getAttribute('data-color-scheme') === 'system') applyScheme('system');
-      });
+        window.vdsSetTheme = applyScheme;
 
-      toggles.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const cur = (html.getAttribute('data-color-scheme') || 'system') as Scheme;
-          const next = cycle[(cycle.indexOf(cur) + 1) % cycle.length];
-          applyScheme(next);
+        if (mq.addEventListener) {
+          mq.addEventListener('change', function () {
+            if (html.getAttribute('data-color-scheme') === 'system') applyScheme('system');
+          });
+        }
+
+        document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var cur = html.getAttribute('data-color-scheme') || 'system';
+            var next = cycle[(cycle.indexOf(cur) + 1) % cycle.length];
+            applyScheme(next);
+          });
         });
-      });
 
-      /* ── Modern Inversion Cursor ─────────────────────────────────────── */
-      const cur = document.getElementById('c-cursor') as HTMLElement;
+        /* ── Mobile Sidebar Drawer (docs layout) ────────────────────────── */
+        var menuBtn = document.getElementById('menu-toggle');
+        var overlay = document.getElementById('sidebar-overlay');
+        var sidebar = document.getElementById('sidebar');
+        var sbClose = document.getElementById('vds-sidebar-close');
 
-      if (cur && window.matchMedia('(pointer: fine)').matches) {
-        let mx = 0, my = 0, cx = 0, cy = 0;
+        if (sidebar && menuBtn && overlay) {
+          var openDrawer = function () {
+            sidebar.classList.add('open');
+            overlay.classList.add('show');
+            menuBtn.classList.add('open');
+            menuBtn.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+          };
+          var closeDrawer = function () {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+            menuBtn.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          };
+          menuBtn.addEventListener('click', function () {
+            sidebar.classList.contains('open') ? closeDrawer() : openDrawer();
+          });
+          overlay.addEventListener('click', closeDrawer);
+          if (sbClose) sbClose.addEventListener('click', closeDrawer);
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && sidebar.classList.contains('open')) closeDrawer();
+          });
+        }
 
-        const LERP = 0.16;
+        /* ── Right Sticky TOC (docs layout) ─────────────────────────────── */
+        (function buildTOC() {
+          var main = document.getElementById('main');
+          var toc = document.getElementById('r-toc');
+          var tocNav = document.getElementById('toc-nav');
+          if (!main || !toc || !tocNav) return;
 
-        document.addEventListener('mousemove', (e: MouseEvent) => {
-          mx = e.clientX; my = e.clientY;
-        });
+          var headings = Array.from(main.querySelectorAll('h2')).filter(function (h) {
+            return !h.closest('.vds-page-header') && !h.closest('.vds-prevnext') && h.textContent && h.textContent.trim().length > 0;
+          });
+          if (headings.length < 2) return;
 
-        (function tick() {
-          cx += (mx - cx) * LERP;
-          cy += (my - cy) * LERP;
-          cur.style.transform = `translate(${cx}px,${cy}px)`;
-          requestAnimationFrame(tick as FrameRequestCallback);
+          var usedIds = {};
+          headings.forEach(function (h, i) {
+            if (!h.id) {
+              var base = h.textContent.trim()
+                .toLowerCase()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '') || ('section-' + i);
+              var id = base;
+              var n = 2;
+              while (usedIds[id] || document.getElementById(id)) {
+                id = base + '-' + n++;
+              }
+              h.id = id;
+            }
+            usedIds[h.id] = true;
+          });
+
+          headings.forEach(function (h) {
+            var a = document.createElement('a');
+            a.href = '#' + h.id;
+            a.className = 'vds-toc-link';
+            a.textContent = h.textContent.trim();
+            a.addEventListener('click', function (e) {
+              e.preventDefault();
+              var target = document.getElementById(h.id);
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (history.replaceState) history.replaceState(null, '', '#' + h.id);
+              }
+            });
+            tocNav.appendChild(a);
+          });
+
+          toc.classList.add('has-items');
+          html.classList.add('has-toc');
+
+          var links = Array.from(tocNav.querySelectorAll('.vds-toc-link'));
+          var setActive = function (id) {
+            links.forEach(function (l) {
+              l.classList.toggle('is-active', l.getAttribute('href') === '#' + id);
+            });
+          };
+          if (headings[0]) setActive(headings[0].id);
+
+          if ('IntersectionObserver' in window) {
+            var obs = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) setActive(entry.target.id);
+              });
+            }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+            headings.forEach(function (h) { obs.observe(h); });
+          }
         })();
 
-        document.addEventListener('mouseleave', () => { cur.style.opacity = '0'; });
-        document.addEventListener('mouseenter', () => { cur.style.opacity = '1'; });
-      }
+        /* ── Global Copy Button Injection on .code-block ────────────────── */
+        (function initCopyButtons() {
+          var iconCopy = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+          var iconCheck = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
-      /* ── Mobile Sidebar ───────────────────────────────────────────────── */
-      const menuBtn = document.getElementById('menu-toggle') as HTMLElement;
-      const overlay = document.getElementById('sidebar-overlay') as HTMLElement;
-      const sidebar = document.getElementById('sidebar') as HTMLElement;
-      const openS  = () => { sidebar.classList.add('open'); overlay.classList.add('show'); document.body.style.overflow='hidden'; menuBtn.classList.add('open'); };
-      const closeS = () => { sidebar.classList.remove('open'); overlay.classList.remove('show'); document.body.style.overflow=''; menuBtn.classList.remove('open'); };
-      menuBtn.addEventListener('click', () => sidebar.classList.contains('open') ? closeS() : openS());
-      overlay.addEventListener('click', closeS);
-
-      /* ── Right TOC ────────────────────────────────────────────────────── */
-      (function buildTOC() {
-        const main    = document.getElementById('main');
-        const toc     = document.getElementById('r-toc');
-        const tocNav  = document.getElementById('toc-nav');
-        if (!main || !toc || !tocNav) return;
-
-        const headings = Array.from(main.querySelectorAll('h2'));
-        if (headings.length < 2) return;
-
-        // Auto-assign IDs
-        headings.forEach((h, i) => {
-          if (!h.id) {
-            const slug = h.textContent!.trim()
-              .toLowerCase()
-              .replace(/[^a-z0-9\s-]/g, '')
-              .replace(/\s+/g, '-')
-              .replace(/-+/g, '-')
-              .replace(/^-|-$/g, '') || `section-${i}`;
-            h.id = slug;
+          function getVisibleCode(block) {
+            var pres = Array.from(block.querySelectorAll('pre'));
+            var visible = pres.find(function (p) {
+              return window.getComputedStyle(p).display !== 'none';
+            }) || pres[0];
+            if (!visible) return '';
+            var code = visible.querySelector('code');
+            return (code ? code.textContent : visible.textContent) || '';
           }
-        });
 
-        // Build nav links
-        headings.forEach(h => {
-          const a = document.createElement('a');
-          a.href = '#' + h.id;
-          a.className = 'toc-link';
-          a.textContent = h.textContent!.trim();
-          a.addEventListener('click', e => {
-            e.preventDefault();
-            const target = document.getElementById(h.id);
-            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+              return navigator.clipboard.writeText(text);
+            }
+            return new Promise(function (resolve, reject) {
+              var ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.left = '-9999px';
+              document.body.appendChild(ta);
+              ta.select();
+              try {
+                document.execCommand('copy');
+                resolve();
+              } catch (err) {
+                reject(err);
+              } finally {
+                document.body.removeChild(ta);
+              }
+            });
+          }
+
+          document.querySelectorAll('.code-block').forEach(function (block) {
+            if (block.querySelector('.vds-copy-btn')) return;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vds-copy-btn';
+            btn.setAttribute('aria-label', 'Copy code');
+            btn.innerHTML = iconCopy + '<span>Copy</span>';
+
+            btn.addEventListener('click', function () {
+              var txt = getVisibleCode(block);
+              if (!txt) return;
+              copyText(txt).then(function () {
+                btn.classList.add('is-copied');
+                btn.innerHTML = iconCheck + '<span>Copied</span>';
+                setTimeout(function () {
+                  btn.classList.remove('is-copied');
+                  btn.innerHTML = iconCopy + '<span>Copy</span>';
+                }, 1800);
+              }).catch(function () {});
+            });
+
+            var tabs = block.querySelector('.cb-tabs');
+            if (tabs) {
+              tabs.classList.add('vds-has-copy');
+              btn.classList.add('vds-copy-btn--inline');
+              tabs.appendChild(btn);
+            } else {
+              block.classList.add('vds-code-rel');
+              btn.classList.add('vds-copy-btn--float');
+              block.appendChild(btn);
+            }
           });
-          tocNav.appendChild(a);
-        });
+        })();
 
-        toc.classList.add('has-items');
-        html.classList.add('has-toc');
+        /* ── Global Search Modal (⌘K / Ctrl+K / `/` / vds:open-search) ──── */
+        (function initSearch() {
+          var modal = document.getElementById('vds-search-modal');
+          var input = document.getElementById('vds-search-input');
+          var resultsEl = document.getElementById('vds-search-results');
+          var countEl = document.getElementById('vds-search-count');
+          var closeBtn = document.getElementById('vds-search-close');
+          var dataEl = document.getElementById('vds-search-data');
+          if (!modal || !input || !resultsEl || !dataEl) return;
 
-        // Scrollspy
-        const links = Array.from(tocNav.querySelectorAll<HTMLAnchorElement>('.toc-link'));
-        const obs = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            const link = links.find(l => l.getAttribute('href') === '#' + entry.target.id);
-            if (link) link.classList.toggle('is-active', entry.isIntersecting);
+          var payload = { items: [], popular: [] };
+          try {
+            payload = JSON.parse(dataEl.textContent || '{}');
+          } catch (e) {}
+
+          var allItems = payload.items || [];
+          var popularSet = new Set(payload.popular || []);
+          var visibleItems = [];
+          var activeIdx = 0;
+          var lastFocused = null;
+
+          function escapeHtml(str) {
+            return String(str)
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;');
+          }
+
+          function scoreItem(item, q) {
+            var lbl = item.label.toLowerCase();
+            var sec = (item.section + ' ' + item.group + ' ' + item.subgroup).toLowerCase();
+            var desc = (item.description || '').toLowerCase();
+            var kws = (item.keywords || []).join(' ').toLowerCase();
+            if (lbl === q) return 100;
+            if (lbl.indexOf(q) === 0) return 80;
+            if (lbl.indexOf(q) !== -1) return 60;
+            if (kws.indexOf(q) !== -1) return 40;
+            if (sec.indexOf(q) !== -1) return 25;
+            if (desc.indexOf(q) !== -1) return 15;
+            // Multi-word AND match
+            var tokens = q.split(/\s+/).filter(Boolean);
+            if (tokens.length > 1) {
+              var hay = lbl + ' ' + sec + ' ' + desc + ' ' + kws;
+              if (tokens.every(function (t) { return hay.indexOf(t) !== -1; })) return 30;
+            }
+            return 0;
+          }
+
+          function renderResults(query) {
+            var q = (query || '').trim().toLowerCase();
+            var heading = '';
+            if (!q) {
+              heading = 'Popular';
+              visibleItems = (payload.popular || []).map(function (href) {
+                return allItems.find(function (i) { return i.href === href; });
+              }).filter(Boolean);
+            } else {
+              var scored = [];
+              allItems.forEach(function (item) {
+                var s = scoreItem(item, q);
+                if (s > 0) scored.push({ item: item, score: s });
+              });
+              scored.sort(function (a, b) { return b.score - a.score || a.item.label.localeCompare(b.item.label); });
+              visibleItems = scored.slice(0, 24).map(function (x) { return x.item; });
+              heading = visibleItems.length ? 'Results' : '';
+            }
+
+            activeIdx = 0;
+
+            if (!visibleItems.length) {
+              resultsEl.innerHTML =
+                '<div class="vds-sr-empty">' +
+                  '<p class="vds-sr-empty-title">No results for "' + escapeHtml(query.trim()) + '"</p>' +
+                  '<p class="vds-sr-empty-sub">Try searching for buttons, color, typography, forms, or tables.</p>' +
+                '</div>';
+              if (countEl) countEl.textContent = '0 results';
+              return;
+            }
+
+            var htmlParts = [];
+            if (heading) {
+              htmlParts.push('<div class="vds-sr-group-label">' + escapeHtml(heading) + '</div>');
+            }
+            visibleItems.forEach(function (item, idx) {
+              var cat = item.subgroup && item.subgroup !== item.section
+                ? item.section + ' / ' + item.subgroup
+                : item.section;
+              htmlParts.push(
+                '<a href="' + escapeHtml(item.href) + '" class="vds-sr-item' + (idx === 0 ? ' is-selected' : '') + '" role="option" aria-selected="' + (idx === 0 ? 'true' : 'false') + '" data-sr-idx="' + idx + '">' +
+                  '<span class="vds-sr-item-icon" aria-hidden="true">' +
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' +
+                  '</span>' +
+                  '<span class="vds-sr-item-body">' +
+                    '<span class="vds-sr-item-top">' +
+                      '<span class="vds-sr-item-title">' + escapeHtml(item.label) + '</span>' +
+                      '<span class="vds-sr-item-cat">' + escapeHtml(cat) + '</span>' +
+                      (item.badge ? '<span class="vds-sr-item-badge">' + escapeHtml(item.badge) + '</span>' : '') +
+                    '</span>' +
+                    (item.description ? '<span class="vds-sr-item-desc">' + escapeHtml(item.description) + '</span>' : '') +
+                  '</span>' +
+                  '<span class="vds-sr-item-enter" aria-hidden="true">↵</span>' +
+                '</a>'
+              );
+            });
+
+            resultsEl.innerHTML = htmlParts.join('');
+            if (countEl) {
+              countEl.textContent = q
+                ? visibleItems.length + (visibleItems.length === 1 ? ' result' : ' results')
+                : allItems.length + ' pages indexed';
+            }
+
+            resultsEl.querySelectorAll('.vds-sr-item').forEach(function (el) {
+              el.addEventListener('mouseenter', function () {
+                var i = parseInt(el.getAttribute('data-sr-idx') || '0', 10);
+                setSelected(i, false);
+              });
+            });
+          }
+
+          function setSelected(idx, shouldScroll) {
+            if (!visibleItems.length) return;
+            activeIdx = (idx + visibleItems.length) % visibleItems.length;
+            var rows = resultsEl.querySelectorAll('.vds-sr-item');
+            rows.forEach(function (r, i) {
+              var on = i === activeIdx;
+              r.classList.toggle('is-selected', on);
+              r.setAttribute('aria-selected', on ? 'true' : 'false');
+              if (on && shouldScroll && typeof r.scrollIntoView === 'function') {
+                r.scrollIntoView({ block: 'nearest' });
+              }
+            });
+          }
+
+          function openSearch() {
+            if (!modal.hidden) return;
+            lastFocused = document.activeElement;
+            modal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            renderResults(input.value);
+            requestAnimationFrame(function () { input.focus(); input.select(); });
+          }
+
+          function closeSearch() {
+            if (modal.hidden) return;
+            modal.hidden = true;
+            document.body.style.overflow = '';
+            if (lastFocused && typeof lastFocused.focus === 'function') {
+              lastFocused.focus();
+            }
+          }
+
+          document.addEventListener('vds:open-search', openSearch);
+          if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeSearch();
           });
-        }, { rootMargin: '-5% 0px -75% 0px', threshold: 0 });
 
-        headings.forEach(h => obs.observe(h));
+          input.addEventListener('input', function () {
+            renderResults(input.value);
+          });
+
+          input.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              setSelected(activeIdx + 1, true);
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              setSelected(activeIdx - 1, true);
+            } else if (e.key === 'Enter' && visibleItems[activeIdx]) {
+              e.preventDefault();
+              window.location.href = visibleItems[activeIdx].href;
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              closeSearch();
+            }
+          });
+
+          document.addEventListener('keydown', function (e) {
+            var isK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
+            if (isK) {
+              e.preventDefault();
+              modal.hidden ? openSearch() : closeSearch();
+              return;
+            }
+            if (e.key === 'Escape' && !modal.hidden) {
+              e.preventDefault();
+              closeSearch();
+              return;
+            }
+            if (e.key === '/' && modal.hidden && !e.metaKey && !e.ctrlKey && !e.altKey) {
+              var tag = (document.activeElement && document.activeElement.tagName) || '';
+              var editable = document.activeElement && document.activeElement.isContentEditable;
+              if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !editable) {
+                e.preventDefault();
+                openSearch();
+              }
+            }
+          });
+        })();
       })();
     </script>
   </body>
 </html>
 
 <style is:global>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  /* ── Base Reset ──────────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { height: 100%; scroll-behavior: smooth; overflow-x: hidden; }
+  body { margin: 0; padding: 0; min-height: 100%; overflow-x: hidden; }
 
-
-
-  /* ── Light theme tokens ──────────────────────────────────────────────── */
+  /* ── Semantic VDS Tokens + Legacy Compatibility Tokens (Light) ───────── */
   :root {
-    --brand:   #f7921e;
-    --black:   #111111;
-    --white:   #ffffff;
-    --g1:      #262626;
-    --g2:      #7f7f7f;
-    --g3:      #c8c8c8;
-    --g4:      #e0e0e0;
-    --g5:      #ebebeb;
-    --g6:      #f6f6f6;
-    --font:    "Urbanist", system-ui, -apple-system, sans-serif;
-    --mono:    "Chivo Mono", "SFMono-Regular", Consolas, monospace;
-    --sidebar: 240px;
-    --topbar:  56px;
-    --r-toc:   200px;
+    /* Legacy vars preserved for all 95 inner pages */
+    --brand:    #f7921e;
+    --black:    #161616;
+    --white:    #ffffff;
+    --g1:       #272727;
+    --g2:       #6e6a65;
+    --g3:       #c7c3bd;
+    --g4:       #dcd9d4;
+    --g5:       #e8e5e0;
+    --g6:       #f6f5f3;
+    --font:     "Lexend", system-ui, -apple-system, sans-serif;
+    --font-alt: "Urbanist", system-ui, sans-serif;
+    --mono:     "Chivo Mono", "SFMono-Regular", Consolas, monospace;
+    --sidebar:  264px;
+    --topbar:   64px;
+    --r-toc:    200px;
+
+    /* Semantic VDS Surfaces */
+    --vds-surface:         #ffffff;
+    --vds-surface-sunken:  #f6f5f3;
+    --vds-surface-raised:  #ffffff;
+    --vds-surface-overlay: #ffffff;
+    --vds-surface-hovered: #f2f0ed;
+
+    /* Borders */
+    --vds-border:        rgba(29, 26, 22, 0.12);
+    --vds-border-strong: rgba(29, 26, 22, 0.22);
+
+    /* Text */
+    --vds-text:         #272727;
+    --vds-text-heading: #161616;
+    --vds-text-muted:   #52504c;
+    --vds-text-subtle:  #6e6a65;
+
+    /* Brand & Navy */
+    --vds-brand:             #f7921e;
+    --vds-brand-hover:       #e08114;
+    --vds-brand-subtle:      #fcf3e8;
+    --vds-brand-border:      rgba(247, 146, 30, 0.35);
+    --vds-brand-text:        #a35f10;
+    --vds-brand-text-strong: #794509;
+    --vds-navy:              #06476c;
+
+    /* Semantic Status Tones */
+    --vds-success:        #077d55;
+    --vds-success-subtle: #c7ebd1;
+    --vds-success-text:   #075e45;
+    --vds-info:           #186ade;
+    --vds-info-subtle:    #d4e4fa;
+    --vds-info-text:      #0d4ea6;
+    --vds-warning:        #f5c518;
+    --vds-warning-subtle: #faf6cf;
+    --vds-warning-text:   #70491c;
+    --vds-danger:         #d91f11;
+    --vds-danger-subtle:  #fadcd9;
+    --vds-danger-text:    #a1160a;
+
+    /* Elevation Shadows */
+    --vds-shadow-xs:      0 1px 2px rgba(29, 26, 22, 0.05);
+    --vds-shadow-sm:      0 1px 3px rgba(29, 26, 22, 0.08), 0 0 1px rgba(29, 26, 22, 0.08);
+    --vds-shadow-md:      0 4px 12px rgba(29, 26, 22, 0.08), 0 0 1px rgba(29, 26, 22, 0.08);
+    --vds-shadow-lg:      0 10px 24px rgba(29, 26, 22, 0.10), 0 0 1px rgba(29, 26, 22, 0.08);
+    --vds-shadow-overlay: 0 16px 40px rgba(22, 20, 17, 0.16), 0 0 1px rgba(22, 20, 17, 0.18);
+
+    /* Radii Scale */
+    --vds-radius-xs:   4px;
+    --vds-radius-sm:   6px;
+    --vds-radius-md:   8px;
+    --vds-radius-lg:   12px;
+    --vds-radius-xl:   16px;
+    --vds-radius-2xl:  24px;
+    --vds-radius-pill: 9999px;
+
+    /* Layout & Motion */
+    --vds-topbar-h:  64px;
+    --vds-sidebar-w: 264px;
+    --vds-toc-w:     200px;
+    --vds-ease:      cubic-bezier(0.25, 1, 0.5, 1);
   }
 
-  /* ── Dark theme tokens ───────────────────────────────────────────────── */
+  /* ── Dark Mode Tokens ────────────────────────────────────────────────── */
   [data-theme="dark"] {
-    --black:  #f0f0f0;
-    --white:  #141414;
-    --g1:     #e4e4e4;
-    --g2:     #888888;
-    --g3:     #3c3c3c;
-    --g4:     #2e2e2e;
-    --g5:     #252525;
-    --g6:     #1c1c1c;
+    /* Legacy vars */
+    --black: #f5f3f0;
+    --white: #161616;
+    --g1:    #e4e1dc;
+    --g2:    #9a958e;
+    --g3:    #44413c;
+    --g4:    #33312d;
+    --g5:    #272624;
+    --g6:    #1d1c1a;
+
+    /* Semantic VDS Surfaces */
+    --vds-surface:         #161616;
+    --vds-surface-sunken:  #121110;
+    --vds-surface-raised:  #201f1e;
+    --vds-surface-overlay: #272624;
+    --vds-surface-hovered: #272624;
+
+    /* Borders */
+    --vds-border:        rgba(255, 248, 240, 0.12);
+    --vds-border-strong: rgba(255, 248, 240, 0.22);
+
+    /* Text */
+    --vds-text:         #f5f3f0;
+    --vds-text-heading: #ffffff;
+    --vds-text-muted:   #c7c3bd;
+    --vds-text-subtle:  #9a958e;
+
+    /* Brand & Navy */
+    --vds-brand:             #f9b361;
+    --vds-brand-hover:       #fcca91;
+    --vds-brand-subtle:      rgba(247, 146, 30, 0.14);
+    --vds-brand-border:      rgba(249, 179, 97, 0.32);
+    --vds-brand-text:        #f9b361;
+    --vds-brand-text-strong: #fcca91;
+    --vds-navy:              #0a5d8c;
+
+    /* Semantic Status Tones */
+    --vds-success:        #16a163;
+    --vds-success-subtle: rgba(22, 161, 99, 0.18);
+    --vds-success-text:   #63d9a2;
+    --vds-info:           #3d8df5;
+    --vds-info-subtle:    rgba(61, 141, 245, 0.18);
+    --vds-info-text:      #8ab9fa;
+    --vds-warning:        #f5c518;
+    --vds-warning-subtle: rgba(245, 197, 24, 0.16);
+    --vds-warning-text:   #f8dc75;
+    --vds-danger:         #fa5343;
+    --vds-danger-subtle:  rgba(250, 83, 67, 0.18);
+    --vds-danger-text:    #ff948a;
+
+    /* Shadows */
+    --vds-shadow-xs:      0 1px 2px rgba(0, 0, 0, 0.35);
+    --vds-shadow-sm:      0 2px 6px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 248, 240, 0.08);
+    --vds-shadow-md:      0 6px 16px rgba(0, 0, 0, 0.45), 0 0 1px rgba(255, 248, 240, 0.1);
+    --vds-shadow-lg:      0 12px 28px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 248, 240, 0.1);
+    --vds-shadow-overlay: 0 20px 48px rgba(0, 0, 0, 0.65), 0 0 1px rgba(255, 248, 240, 0.14);
   }
 
-  html { height: 100%; scroll-behavior: smooth; }
-
-  body {
+  /* ── Base Typography & Elements ──────────────────────────────────────── */
+  body.vds-body {
     font-family: var(--font);
     font-size: 16px;
-    line-height: 1.5;
-    color: var(--black);
-    background: var(--white);
+    line-height: 1.55;
+    color: var(--vds-text);
+    background: var(--vds-surface);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    min-height: 100%;
-    transition: background .25s, color .25s;
+    transition: background-color 0.2s var(--vds-ease), color 0.2s var(--vds-ease);
   }
 
-  a    { color: inherit; text-decoration: none; }
+  body.vds-body a { color: inherit; }
   img, svg { display: block; max-width: 100%; }
-  button { font-family: var(--font); }
   code, pre { font-family: var(--mono); }
 
-  /* ── Global content readability ──────────────────────────────────────── */
-  /* Lift small body text across all pages to improve readability */
-  p    { font-size: 1rem; line-height: 1.7; }
-  li   { font-size: 1rem; line-height: 1.7; }
+  /* Preserve clean legacy doc anchor feel without breaking BS buttons */
+  .vds-doc-content a:not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link):not(.vds-ph-crumb-link):not(.vds-pn-card) {
+    text-decoration: none;
+  }
 
-  /* ── Shared code block ───────────────────────────────────────────────── */
-  .code-block { background: #0f0f0f; border-radius: 6px; overflow: auto; border: 1px solid var(--g5); }
-  .code-block pre { margin: 0; padding: 20px 24px; }
-  .code-block code { font-family: var(--mono); font-size: 13px; color: #e8e8e8; line-height: 1.8; white-space: pre; }
+  /* Keep readable paragraphs inside docs without interfering with shell or BS demos */
+  .vds-doc-content > p,
+  .vds-doc-content > section > p,
+  .vds-doc-content .doc-body p {
+    line-height: 1.7;
+  }
 
-  /* ── Logo visibility (light/dark) ────────────────────────────────────── */
-  .logo-dark  { display: none; }
-  [data-theme="dark"] .logo-light { display: none; }
-  [data-theme="dark"] .logo-dark  { display: block; }
+  /* ── Skip Link ───────────────────────────────────────────────────────── */
+  .vds-skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 9999;
+    padding: 10px 16px;
+    background: var(--vds-brand);
+    color: #161616;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--vds-radius-md);
+    text-decoration: none;
+    transition: top 0.15s;
+  }
+  .vds-skip-link:focus { top: 12px; }
 
-  /* ── Theme toggle icon ───────────────────────────────────────────────── */
-  /* Default (light): show sun */
-  .icon-moon   { display: none; }
+  /* ── Light / Dark Asset Swappers ─────────────────────────────────────── */
+  .logo-dark,
+  .vds-img-dark { display: none; }
+  [data-theme="dark"] .logo-light,
+  [data-theme="dark"] .vds-img-light { display: none; }
+  [data-theme="dark"] .logo-dark,
+  [data-theme="dark"] .vds-img-dark { display: block; }
+
+  /* ── Theme Toggle Icon & Label Visibility ────────────────────────────── */
+  .icon-moon,
   .icon-system { display: none; }
-  /* Dark mode: show moon */
   [data-color-scheme="dark"] .icon-sun    { display: none; }
   [data-color-scheme="dark"] .icon-moon   { display: block; }
   [data-color-scheme="dark"] .icon-system { display: none; }
-  /* System mode: show monitor */
   [data-color-scheme="system"] .icon-sun    { display: none; }
   [data-color-scheme="system"] .icon-moon   { display: none; }
   [data-color-scheme="system"] .icon-system { display: block; }
 
-  /* ── Theme toggle label (global — scoped CSS can't target html attrs) ── */
-  .label-dark   { display: none; }
+  .label-dark,
   .label-system { display: none; }
   [data-color-scheme="dark"]   .label-light  { display: none; }
   [data-color-scheme="dark"]   .label-dark   { display: inline; }
@@ -318,169 +837,552 @@ const ogTitle    = 'Voyadores Design System';
   [data-color-scheme="system"] .label-dark   { display: none; }
   [data-color-scheme="system"] .label-system { display: inline; }
 
-  /* ── Modern inversion cursor ─────────────────────────────────────────── */
-  .c-cursor {
-    position: fixed; top: 0; left: 0; z-index: 99999;
-    width: 20px; height: 20px;
-    background: #fff;
-    border-radius: 50%;
-    pointer-events: none;
-    margin: -10px 0 0 -10px;
-    mix-blend-mode: difference;
-    transition: width  .3s cubic-bezier(.34,1.56,.64,1),
-                height .3s cubic-bezier(.34,1.56,.64,1),
-                margin .3s cubic-bezier(.34,1.56,.64,1),
-                border-radius .3s ease,
-                opacity .2s ease;
-    will-change: transform;
-  }
-  /* Hide on touch devices */
-  @media (pointer: coarse) { .c-cursor { display: none; } }
-
-  /* ── Layout shell ────────────────────────────────────────────────────── */
-  html, body { overflow-x: hidden; max-width: 100vw; }
-  .app-shell { display: flex; min-height: 100vh; overflow-x: hidden; }
-
-  .main {
-    flex: 1;
-    min-width: 0; /* prevent flex child overflow */
-    margin-left: var(--sidebar);
-    padding: 80px;
+  /* ── Home Layout Canvas ──────────────────────────────────────────────── */
+  .vds-home-shell {
     min-height: 100vh;
-    transition: padding-right .2s;
-    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--vds-surface);
+  }
+  .vds-home-main {
+    flex: 1;
+    width: 100%;
+    padding-top: var(--vds-topbar-h);
+    min-width: 0;
   }
 
-  /* When right TOC is active, give main breathing room */
-  html.has-toc .main {
-    padding-right: calc(var(--r-toc) + 56px);
+  /* ── Docs Layout Shell ───────────────────────────────────────────────── */
+  .vds-doc-shell {
+    min-height: 100vh;
+    padding-top: var(--vds-topbar-h);
+    display: flex;
+    background: var(--vds-surface);
   }
 
-  /* ── Topbar (mobile only) ────────────────────────────────────────────── */
-  .topbar {
-    display: none; position: fixed; top: 0; left: 0; right: 0;
-    height: var(--topbar); background: var(--white);
-    border-bottom: 1px solid var(--g5);
-    align-items: center; justify-content: space-between;
-    padding: 0 16px; z-index: 200;
-    transition: background .25s, border-color .25s;
+  .vds-doc-column {
+    flex: 1;
+    min-width: 0;
+    margin-left: var(--vds-sidebar-w);
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - var(--vds-topbar-h));
   }
-  .topbar-logo { display: flex; align-items: center; flex: 1; }
-  .ham {
-    background: none; border: none; padding: 6px;
-    display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;
-  }
-  .ham span {
-    display: block; width: 20px; height: 1.5px;
-    background: var(--black); border-radius: 1px;
-    transition: .2s ease; transform-origin: center;
-  }
-  .ham.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-  .ham.open span:nth-child(2) { opacity: 0; }
-  .ham.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-  .theme-toggle {
-    display: flex; align-items: center; justify-content: center;
-    width: 36px; height: 36px; border-radius: 8px;
-    background: var(--g6); border: 1px solid var(--g5);
-    color: var(--g1); flex-shrink: 0;
-    transition: background .15s, border-color .15s, color .15s;
+  .vds-doc-body-row {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    min-width: 0;
+    width: 100%;
   }
-  .theme-toggle:hover { background: var(--g5); border-color: var(--g4); color: var(--black); }
 
-  .overlay {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,.35); backdrop-filter: blur(2px);
-    z-index: 149;
+  .vds-doc-main {
+    flex: 1;
+    min-width: 0;
+    padding: 40px 56px 72px;
   }
-  .overlay.show { display: block; }
 
-  /* ── Right TOC ───────────────────────────────────────────────────────── */
-  .r-toc {
+  .vds-doc-content {
+    width: 100%;
+    max-width: 980px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+
+  .vds-doc-content h2 {
+    scroll-margin-top: calc(var(--vds-topbar-h) + 24px);
+  }
+
+  /* Safe table overflow without breaking Bootstrap tables */
+  .doc-body table,
+  .vds-doc-content > table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vds-doc-main pre {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+
+  /* Mobile Sidebar Backdrop */
+  .vds-overlay {
+    display: none;
     position: fixed;
-    top: 0; right: 0;
-    width: var(--r-toc);
-    height: 100vh;
-    padding: 88px 24px 40px 8px;
-    overflow-y: auto;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .25s;
+    inset: 0;
+    background: rgba(16, 15, 13, 0.48);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 240;
   }
-  .r-toc.has-items {
-    pointer-events: all;
+  .vds-overlay.show { display: block; }
+
+  /* ── Right Sticky TOC Rail (Bootstrap-immune) ────────────────────────── */
+  .vds-toc {
+    display: none;
+    box-sizing: border-box;
+    width: var(--vds-toc-w);
+    flex-shrink: 0;
+    padding: 44px 24px 40px 0;
+    font-family: var(--font);
+  }
+  .vds-toc.has-items {
+    display: block;
+  }
+
+  .vds-toc-sticky {
+    position: sticky;
+    top: calc(var(--vds-topbar-h) + 28px);
+    max-height: calc(100vh - var(--vds-topbar-h) - 56px);
+    overflow-y: auto;
+    padding-left: 16px;
+    border-left: 1px solid var(--vds-border);
+  }
+
+  .vds-toc-label {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vds-text-subtle);
+    margin: 0 0 12px;
+    padding: 0;
+  }
+
+  .vds-toc-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .vds-toc-link {
+    display: block;
+    position: relative;
+    margin: 0;
+    padding: 5px 8px;
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 450;
+    line-height: 1.4;
+    color: var(--vds-text-subtle);
+    text-decoration: none;
+    border-radius: var(--vds-radius-xs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.14s var(--vds-ease), background-color 0.14s var(--vds-ease);
+  }
+  .vds-toc-link:hover {
+    color: var(--vds-text-heading);
+    background: var(--vds-surface-hovered);
+    text-decoration: none;
+  }
+  .vds-toc-link.is-active {
+    color: var(--vds-brand-text);
+    font-weight: 600;
+    background: var(--vds-brand-subtle);
+  }
+  .vds-toc-link.is-active::before {
+    content: '';
+    position: absolute;
+    left: -17px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--vds-brand);
+  }
+
+  /* ── Shared Code Blocks & Global Copy Button ─────────────────────────── */
+  .code-block {
+    background: #141312;
+    border-radius: var(--vds-radius-lg);
+    overflow: hidden;
+    border: 1px solid rgba(255, 248, 240, 0.1);
+  }
+  .code-block pre {
+    margin: 0;
+    padding: 20px 24px;
+  }
+  .code-block code {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #ebe8e3;
+    line-height: 1.75;
+    white-space: pre;
+  }
+  .code-block.vds-code-rel {
+    position: relative;
+  }
+  .code-block .cb-tabs.vds-has-copy {
+    display: flex;
+    align-items: center;
+    padding-right: 12px;
+  }
+
+  .vds-copy-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 10px;
+    margin: 0;
+    font-family: var(--font);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1;
+    color: #b7b2aa;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--vds-radius-sm);
+    cursor: pointer;
+    transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+  }
+  .vds-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .vds-copy-btn.is-copied {
+    color: #63d9a2;
+    border-color: rgba(99, 217, 162, 0.38);
+    background: rgba(22, 161, 99, 0.16);
+  }
+  .vds-copy-btn--inline {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .vds-copy-btn--float {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+  }
+
+  /* ── Global Command Search Modal (Bootstrap-immune) ──────────────────── */
+  .vds-search-backdrop {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: min(12vh, 96px) 16px 24px;
+    background: rgba(16, 15, 13, 0.52);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    font-family: var(--font);
+    animation: vdsFadeIn 0.14s var(--vds-ease);
+  }
+  .vds-search-backdrop[hidden] {
+    display: none;
+  }
+
+  @keyframes vdsFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .vds-search-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 620px;
+    max-height: min(74vh, 600px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--vds-surface-overlay);
+    border: 1px solid var(--vds-border-strong);
+    border-radius: var(--vds-radius-xl);
+    box-shadow: var(--vds-shadow-overlay);
+    color: var(--vds-text);
+    animation: vdsModalIn 0.16s var(--vds-ease);
+  }
+
+  @keyframes vdsModalIn {
+    from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .vds-search-input-row {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--vds-border);
+    flex-shrink: 0;
+  }
+
+  .vds-search-lead-icon {
+    flex-shrink: 0;
+    color: var(--vds-text-subtle);
+  }
+
+  .vds-search-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--vds-text-heading);
+  }
+  .vds-search-input::placeholder {
+    color: var(--vds-text-subtle);
+  }
+
+  .vds-search-esc-btn {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .vds-search-keycap {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--vds-text-muted);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xs);
+    box-shadow: 0 1px 0 rgba(29, 26, 22, 0.06);
+  }
+
+  .vds-search-results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    scrollbar-width: thin;
+  }
+
+  .vds-sr-group-label {
+    padding: 6px 10px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vds-text-subtle);
+  }
+
+  .vds-sr-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    margin: 0;
+    border-radius: var(--vds-radius-md);
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: var(--vds-text);
+    transition: background-color 0.12s, border-color 0.12s;
+  }
+
+  .vds-sr-item.is-selected {
+    background: var(--vds-brand-subtle);
+    border-color: var(--vds-brand-border);
+    text-decoration: none;
+  }
+
+  .vds-sr-item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    border-radius: var(--vds-radius-sm);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    color: var(--vds-text-subtle);
+  }
+  .vds-sr-item.is-selected .vds-sr-item-icon {
+    background: var(--vds-surface);
+    border-color: var(--vds-brand-border);
+    color: var(--vds-brand-text);
+  }
+
+  .vds-sr-item-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .vds-sr-item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .vds-sr-item-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--vds-text-heading);
+  }
+  .vds-sr-item.is-selected .vds-sr-item-title {
+    color: var(--vds-brand-text-strong);
+  }
+
+  .vds-sr-item-cat {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--vds-text-subtle);
+    padding: 1px 7px;
+    border-radius: var(--vds-radius-pill);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+  }
+
+  .vds-sr-item-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--vds-brand-text-strong);
+    padding: 1px 6px;
+    border-radius: var(--vds-radius-pill);
+    background: var(--vds-brand-subtle);
+    border: 1px solid var(--vds-brand-border);
+  }
+
+  .vds-sr-item-desc {
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--vds-text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .vds-sr-item-enter {
+    align-self: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--vds-brand-text);
+    opacity: 0;
+    flex-shrink: 0;
+    transition: opacity 0.12s;
+  }
+  .vds-sr-item.is-selected .vds-sr-item-enter {
     opacity: 1;
   }
 
-  .toc-label {
-    font-size: 11px; font-weight: 700; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--g2);
-    margin-bottom: 12px; padding-bottom: 10px;
-    border-bottom: 1px solid var(--g5);
+  .vds-sr-empty {
+    padding: 36px 20px;
+    text-align: center;
+  }
+  .vds-sr-empty-title {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vds-text-heading);
+  }
+  .vds-sr-empty-sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--vds-text-subtle);
   }
 
-  .toc-nav { display: flex; flex-direction: column; gap: 1px; }
-
-  .toc-link {
-    display: block;
-    font-size: 13px; font-weight: 500; color: var(--g2);
-    line-height: 1.4; padding: 5px 8px;
-    border-left: 2px solid transparent; border-radius: 0 3px 3px 0;
-    text-decoration: none; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis;
-    transition: color .12s, border-color .12s, background .12s;
+  .vds-search-footer {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--vds-surface-sunken);
+    border-top: 1px solid var(--vds-border);
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--vds-text-subtle);
   }
-  .toc-link:hover { color: var(--black); background: var(--g6); }
-  .toc-link.is-active {
-    color: var(--brand); font-weight: 600;
-    border-left-color: var(--brand);
-    background: rgba(247,146,30,.06);
+  .vds-search-hints {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .vds-search-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .vds-search-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--vds-text-subtle);
+    white-space: nowrap;
   }
 
-  /* ── Global overflow prevention ─────────────────────────────────────── */
-  /* Any element that could be wider than its container scrolls internally */
-  table  { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  pre    { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
-  img    { max-width: 100%; height: auto; }
-  code   { word-break: break-word; }
-  /* Grids and flex containers must not exceed their parent */
-  * { box-sizing: border-box; }
-
-  /* ── Responsive ──────────────────────────────────────────────────────── */
+  /* ── Responsive Layout Breakpoints ───────────────────────────────────── */
   @media (max-width: 1280px) {
-    .r-toc { display: none; }
-    html.has-toc .main { padding-right: 80px; }
-  }
-  @media (max-width: 1023px) {
-    .main { padding: 56px 40px; }
-    html.has-toc .main { padding-right: 40px; }
-  }
-  @media (max-width: 767px) {
-    /* Show topbar, hide sidebar off-screen */
-    .topbar { display: flex; }
-
-    /* Content takes full width — sidebar is off-screen until toggled */
-    .main {
-      margin-left: 0;
-      width: 100%;
-      max-width: 100vw;
-      padding: 20px 16px;
-      padding-top: calc(var(--topbar) + 20px);
+    .vds-toc,
+    .vds-toc.has-items {
+      display: none;
     }
-    html.has-toc .main { padding-right: 16px; }
-
-    /* Touch targets */
-    a, button { min-height: 44px; }
-    .s-link, .s-sublink, .s-group-header, .s-subgroup-header { min-height: 44px; }
-
-    /* Prevent any wide content causing page scroll */
-    .main * { max-width: 100%; }
-
-    /* Tables and code scroll within their container, not the page */
-    .main table, .main pre { max-width: calc(100vw - 32px); }
+    .vds-doc-main {
+      padding: 36px 36px 64px;
+    }
   }
-  @media (max-width: 480px) {
-    .main { padding: 16px 12px; padding-top: calc(var(--topbar) + 16px); }
-    .main table, .main pre { max-width: calc(100vw - 24px); }
+
+  @media (max-width: 960px) {
+    .vds-doc-column {
+      margin-left: 0;
+    }
+    .vds-doc-main {
+      padding: 28px 24px 56px;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .vds-doc-main {
+      padding: 20px 16px 48px;
+    }
+    .vds-search-backdrop {
+      padding: 12px;
+    }
+    .vds-search-hints {
+      gap: 8px;
+    }
+    .vds-search-count {
+      display: none;
+    }
   }
 </style>

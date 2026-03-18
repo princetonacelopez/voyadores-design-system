@@ -1,0 +1,167 @@
+---
+import { getPrevNext } from '../data/navigation';
+
+const { prev, next } = getPrevNext(Astro.url.pathname);
+---
+
+{(prev || next) && (
+  <nav class="vds-prevnext" aria-label="Pagination">
+    {prev ? (
+      <a href={prev.href} class="vds-pn-card vds-pn-card--prev">
+        <span class="vds-pn-kicker">
+          <svg class="vds-pn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          Previous
+        </span>
+        <span class="vds-pn-title">{prev.label}</span>
+        {prev.group && prev.group !== 'Overview' && (
+          <span class="vds-pn-meta">{prev.section} / {prev.group}</span>
+        )}
+      </a>
+    ) : (
+      <div class="vds-pn-spacer" aria-hidden="true"></div>
+    )}
+
+    {next ? (
+      <a href={next.href} class="vds-pn-card vds-pn-card--next">
+        <span class="vds-pn-kicker">
+          Next
+          <svg class="vds-pn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </span>
+        <span class="vds-pn-title">{next.label}</span>
+        {next.group && next.group !== 'Overview' && (
+          <span class="vds-pn-meta">{next.section} / {next.group}</span>
+        )}
+      </a>
+    ) : (
+      <div class="vds-pn-spacer" aria-hidden="true"></div>
+    )}
+  </nav>
+)}
+
+<style>
+  .vds-prevnext {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 56px 0 0;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--vds-border);
+    font-family: var(--font);
+  }
+
+  .vds-pn-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    margin: 0;
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-lg);
+    text-decoration: none;
+    color: var(--vds-text);
+    transition:
+      border-color 0.18s var(--vds-ease),
+      background-color 0.18s var(--vds-ease),
+      box-shadow 0.18s var(--vds-ease),
+      transform 0.18s var(--vds-ease);
+  }
+
+  .vds-pn-card:hover {
+    border-color: var(--vds-brand-border);
+    background: var(--vds-surface-hovered);
+    box-shadow: var(--vds-shadow-xs);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  .vds-pn-card:focus-visible {
+    outline: 2px solid var(--vds-brand);
+    outline-offset: 2px;
+  }
+
+  .vds-pn-card--next {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .vds-pn-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--vds-text-subtle);
+    transition: color 0.18s var(--vds-ease);
+  }
+
+  .vds-pn-card:hover .vds-pn-kicker {
+    color: var(--vds-brand-text);
+  }
+
+  .vds-pn-arrow {
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.18s var(--vds-ease);
+  }
+
+  .vds-pn-card--prev:hover .vds-pn-arrow {
+    transform: translateX(-3px);
+  }
+
+  .vds-pn-card--next:hover .vds-pn-arrow {
+    transform: translateX(3px);
+  }
+
+  .vds-pn-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--vds-text-heading);
+    transition: color 0.18s var(--vds-ease);
+  }
+
+  .vds-pn-card:hover .vds-pn-title {
+    color: var(--vds-brand-text-strong);
+  }
+
+  .vds-pn-meta {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--vds-text-subtle);
+  }
+
+  .vds-pn-spacer {
+    display: block;
+  }
+
+  @media (max-width: 639px) {
+    .vds-prevnext {
+      grid-template-columns: 1fr;
+      margin-top: 40px;
+      padding-top: 24px;
+    }
+
+    .vds-pn-spacer {
+      display: none;
+    }
+
+    .vds-pn-card--next {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+</style>
