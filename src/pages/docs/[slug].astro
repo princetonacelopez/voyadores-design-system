@@ -28,12 +28,18 @@ const meta = [
 ].filter(m => m.val);
 ---
 
-<BaseLayout title={pageTitle}>
+<BaseLayout title={pageTitle} activeSection="documentation">
   <div class="doc-page">
+
+    <!-- Back link -->
+    <a href="/documentation" class="doc-back">
+      <i class="vi-regular vi-arrow-left" aria-hidden="true"></i>
+      Documentation
+    </a>
 
     <!-- Page header -->
     <header class="doc-header">
-      <p class="doc-eyebrow">Documentation</p>
+      <p class="doc-eyebrow">Reference</p>
       <h1>{pageTitle}</h1>
       {meta.length > 0 && (
         <dl class="doc-meta">
@@ -48,9 +54,9 @@ const meta = [
     </header>
 
     <!-- Markdown body -->
-    <div class="doc-body">
+    <article class="doc-body">
       <Content />
-    </div>
+    </article>
 
   </div>
 </BaseLayout>
@@ -59,227 +65,255 @@ const meta = [
   /* ── Shell ───────────────────────────────────────────────────────────── */
   .doc-page {
     max-width: 860px;
-    padding: 0 0 96px;
+    padding: 0 0 88px;
+  }
+
+  .doc-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--vds-text-muted);
+    text-decoration: none;
+    margin-bottom: 18px;
+    transition: color .15s var(--vds-ease);
+  }
+  .doc-back:hover {
+    color: var(--vds-brand-text);
   }
 
   /* ── Page header ─────────────────────────────────────────────────────── */
   .doc-header {
-    padding-bottom: 32px;
-    margin-bottom: 48px;
-    border-bottom: 1px solid var(--g5);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--vds-border);
   }
 
   .doc-eyebrow {
+    font-family: var(--mono);
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .08em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--g2);
-    margin-bottom: 10px;
+    color: var(--vds-brand-text);
+    margin: 0 0 10px;
   }
 
   .doc-header h1 {
-    font-size: 36px;
+    font-size: 38px;
     font-weight: 700;
     line-height: 1.1;
-    letter-spacing: -.5px;
-    color: var(--black);
-    margin-bottom: 20px;
+    letter-spacing: -0.025em;
+    color: var(--vds-text-heading);
+    margin: 0 0 22px;
   }
 
   /* ── Meta definition list ────────────────────────────────────────────── */
   .doc-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 1px solid var(--g5);
-    border-radius: 8px;
-    overflow: hidden;
-    max-width: 640px;
-  }
-
-  .doc-meta dt,
-  .doc-meta dd {
-    /* each pair is a row via grid on the parent */
-  }
-
-  /* Use a grid trick: dt + dd sit side-by-side in the same row */
-  .doc-meta {
     display: grid;
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 136px 1fr;
+    margin: 0;
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-lg);
+    overflow: hidden;
+    background: var(--vds-surface-raised);
+    box-shadow: var(--vds-shadow-xs);
+    max-width: 680px;
   }
 
   .doc-meta dt {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .06em;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--g2);
-    padding: 10px 14px;
-    background: var(--g6);
-    border-bottom: 1px solid var(--g5);
+    color: var(--vds-text-subtle);
+    padding: 11px 16px;
+    background: var(--vds-surface-sunken);
+    border-bottom: 1px solid var(--vds-border);
+    border-right: 1px solid var(--vds-border);
     display: flex;
     align-items: center;
   }
 
   .doc-meta dd {
-    font-size: 12px;
+    margin: 0;
+    font-size: 12.5px;
     font-weight: 500;
     font-family: var(--mono);
-    color: var(--g1);
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--g5);
+    color: var(--vds-text);
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--vds-border);
     display: flex;
     align-items: center;
     word-break: break-word;
   }
 
-  /* Remove border from last row */
   .doc-meta dt:last-of-type,
   .doc-meta dd:last-of-type {
     border-bottom: none;
   }
 
   /* ── Markdown body ───────────────────────────────────────────────────── */
-  .doc-body { }
+  .doc-body {
+    color: var(--vds-text);
+    font-size: 14.5px;
+    line-height: 1.72;
+  }
 
   /* Suppress h1 inside markdown body (title is in .doc-header) */
   .doc-body :global(h1) { display: none; }
 
   .doc-body :global(h2) {
-    font-size: 20px;
-    font-weight: 700;
-    margin: 40px 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--g5);
-    color: var(--black);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 44px 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--vds-border);
+    color: var(--vds-text-heading);
   }
 
   .doc-body :global(h3) {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 28px 0 8px;
-    color: var(--black);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 30px 0 10px;
+    color: var(--vds-text-heading);
   }
 
   .doc-body :global(h4) {
-    font-size: 13px;
-    font-weight: 700;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: .06em;
-    color: var(--g2);
-    margin: 24px 0 6px;
+    letter-spacing: 0.06em;
+    color: var(--vds-text-subtle);
+    margin: 24px 0 8px;
   }
 
   .doc-body :global(hr) {
     border: none;
-    border-top: 1px solid var(--g5);
-    margin: 28px 0;
+    border-top: 1px solid var(--vds-border);
+    margin: 32px 0;
   }
 
   .doc-body :global(p) {
-    font-size: 13px;
-    line-height: 1.8;
-    color: var(--g1);
-    margin: 0 0 12px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--vds-text);
+    margin: 0 0 14px;
+    max-width: 72ch;
+  }
+
+  .doc-body :global(a) {
+    color: var(--vds-brand-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .doc-body :global(a:hover) {
+    color: var(--vds-brand-text-strong);
   }
 
   .doc-body :global(:not(pre) > code) {
     font-family: var(--mono);
-    font-size: 11.5px;
-    background: var(--g6);
-    color: var(--black);
-    border: 1px solid var(--g5);
-    border-radius: 4px;
-    padding: 1px 5px;
+    font-size: 0.86em;
+    background: var(--vds-surface-sunken);
+    color: var(--vds-text-heading);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xs);
+    padding: 1px 6px;
   }
 
   .doc-body :global(pre) {
-    background: #1a1a1a;
-    border-radius: 8px;
+    background: #161616;
+    border: 1px solid rgba(255, 248, 240, 0.12);
+    border-radius: var(--vds-radius-lg);
     padding: 18px 20px;
     overflow-x: auto;
-    margin: 12px 0 20px;
+    margin: 14px 0 22px;
   }
 
   .doc-body :global(pre code) {
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 12.5px;
     line-height: 1.65;
-    color: #e8e8e8;
+    color: #f5f3f0;
     background: none;
     border: none;
     padding: 0;
   }
 
   .doc-body :global(table) {
+    display: block;
     width: 100%;
+    overflow-x: auto;
     border-collapse: collapse;
-    font-size: 12.5px;
-    margin: 12px 0 24px;
+    font-size: 13px;
+    margin: 16px 0 26px;
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-lg);
+    background: var(--vds-surface-raised);
   }
 
   .doc-body :global(th) {
-    background: var(--g6);
+    background: var(--vds-surface-sunken);
+    font-family: var(--mono);
     font-weight: 600;
     text-align: left;
-    padding: 8px 12px;
-    border: 1px solid var(--g5);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--vds-border);
+    border-right: 1px solid var(--vds-border);
     white-space: nowrap;
-    color: var(--black);
-    font-size: 11.5px;
+    color: var(--vds-text-subtle);
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: .04em;
+    letter-spacing: 0.05em;
   }
+  .doc-body :global(th:last-child) { border-right: none; }
 
   .doc-body :global(td) {
-    padding: 7px 12px;
-    border: 1px solid var(--g5);
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--vds-border);
+    border-right: 1px solid var(--vds-border);
     vertical-align: top;
-    color: var(--g1);
-    line-height: 1.5;
+    color: var(--vds-text);
+    line-height: 1.55;
   }
+  .doc-body :global(td:last-child) { border-right: none; }
+  .doc-body :global(tbody tr:last-child td) { border-bottom: none; }
 
-  .doc-body :global(tr:nth-child(even) td) {
-    background: rgba(0,0,0,.018);
+  .doc-body :global(tbody tr:nth-child(even) td) {
+    background: color-mix(in srgb, var(--vds-surface-sunken) 45%, transparent);
   }
 
   .doc-body :global(ul),
   .doc-body :global(ol) {
-    padding-left: 24px;
-    margin: 0 0 14px;
+    padding-left: 22px;
+    margin: 0 0 16px;
+    max-width: 72ch;
   }
 
   .doc-body :global(li) {
-    font-size: 13px;
-    line-height: 1.75;
-    color: var(--g1);
-    margin-bottom: 2px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--vds-text);
+    margin-bottom: 4px;
   }
 
   .doc-body :global(blockquote) {
-    border-left: 3px solid var(--brand);
-    margin: 0 0 16px;
-    padding: 10px 16px;
-    background: rgba(247,146,30,.05);
-    border-radius: 0 6px 6px 0;
+    border-left: 3px solid var(--vds-brand);
+    margin: 16px 0 20px;
+    padding: 12px 18px;
+    background: var(--vds-brand-subtle);
+    border-radius: 0 var(--vds-radius-md) var(--vds-radius-md) 0;
+    max-width: 72ch;
   }
 
   .doc-body :global(blockquote p) {
     margin: 0;
-    font-size: 12.5px;
-    color: var(--g1);
-  }
-
-  .doc-body :global(ol li a),
-  .doc-body :global(ul li a) {
-    color: var(--brand);
-    text-decoration: none;
-  }
-
-  .doc-body :global(ol li a:hover),
-  .doc-body :global(ul li a:hover) {
-    text-decoration: underline;
+    font-size: 13.5px;
+    color: var(--vds-text-heading);
   }
 
   .doc-body :global(h1 a),
@@ -292,7 +326,7 @@ const meta = [
 
   /* ── Responsive ──────────────────────────────────────────────────────── */
   @media (max-width: 640px) {
-    .doc-header h1 { font-size: 28px; }
-    .doc-meta { grid-template-columns: 100px 1fr; }
+    .doc-header h1 { font-size: 30px; }
+    .doc-meta { grid-template-columns: 108px 1fr; }
   }
 </style>

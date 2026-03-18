@@ -2,12 +2,38 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
-function lum(hex: string) {
-  const n = parseInt(hex.replace('#',''), 16);
-  return .2126*((n>>16)&0xff) + .7152*((n>>8)&0xff) + .0722*(n&0xff);
+// ── WCAG 2.1 contrast helpers (computed at build time) ───────────────────────
+function hexToRgb(hex: string): [number, number, number] {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return [(n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff];
 }
-function textOn(hex: string) { return lum(hex) > 140 ? '#1a1a1a' : '#ffffff'; }
+
+function relLum(hex: string): number {
+  const [r, g, b] = hexToRgb(hex).map(v => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(hexA: string, hexB: string): number {
+  const l1 = relLum(hexA);
+  const l2 = relLum(hexB);
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function wcagBadge(ratio: number): { label: string; pass: boolean } {
+  if (ratio >= 7) return { label: `AAA ${ratio.toFixed(1)}`, pass: true };
+  if (ratio >= 4.5) return { label: `AA ${ratio.toFixed(1)}`, pass: true };
+  if (ratio >= 3) return { label: `AA Lg ${ratio.toFixed(1)}`, pass: true };
+  return { label: `${ratio.toFixed(1)}:1`, pass: false };
+}
+
+function bestTextOn(hex: string): '#161616' | '#ffffff' {
+  return contrastRatio(hex, '#ffffff') >= contrastRatio(hex, '#161616') ? '#ffffff' : '#161616';
+}
 
 // ── Semantic tokens ───────────────────────────────────────────────────────────
 const semantic = [
@@ -17,7 +43,24 @@ const semantic = [
   { name: 'Info',      hex: '#186ade', v: '--vds-info',      sub: 'Blue'                },
   { name: 'Warning',   hex: '#f5c518', v: '--vds-warning',   sub: 'Yellow'              },
   { name: 'Danger',    hex: '#d91f11', v: '--vds-danger',    sub: 'Red'                 },
-];
+].map(s => {
+  const whiteRatio = contrastRatio(s.hex, '#ffffff');
+  const darkRatio = contrastRatio(s.hex, '#161616');
+  const best = bestTextOn(s.hex);
+  const badge = wcagBadge(best === '#ffffff' ? whiteRatio : darkRatio);
+  return { ...s, best, badge, whiteRatio, darkRatio };
+});
+
+// ── Official Brand Accents ────────────────────────────────────────────────────
+const brandNavy = {
+  name: 'Brand Navy',
+  hex: '#06476c',
+  v: '--vds-navy',
+  role: 'Official Logo Wordmark & Blueprint Accent',
+  desc: 'Deep marine navy used in the official Voyadores lighthouse logo and wordmark. Pair with Luminous Orange (#f7921e) for high-contrast architectural callouts and trust-forward headers.',
+  onWhite: wcagBadge(contrastRatio('#06476c', '#ffffff')),
+  onBrand: contrastRatio('#06476c', '#f7921e').toFixed(1),
+};
 
 // ── Color roles (BS 5.3 tonal layers) ────────────────────────────────────────
 const colorRoles = [
@@ -36,8 +79,8 @@ const orangeScale = [
   { step: '300',  hex: '#fcca91', v: '--vds-luminous-orange-300'  },
   { step: '400',  hex: '#f9b361', v: '--vds-luminous-orange-400'  },
   { step: '500',  hex: '#f7921e', v: '--vds-luminous-orange-500', primary: true },
-  { step: '600',  hex: '#a35f10', v: '--vds-luminous-orange-600'  },
-  { step: '700',  hex: '#794509', v: '--vds-luminous-orange-700'  },
+  { step: '600',  hex: '#a35f10', v: '--vds-luminous-orange-600', note: 'WCAG Text' },
+  { step: '700',  hex: '#794509', v: '--vds-luminous-orange-700', note: 'Emphasis' },
   { step: '800',  hex: '#5b3205', v: '--vds-luminous-orange-800'  },
   { step: '900',  hex: '#432403', v: '--vds-luminous-orange-900'  },
   { step: '1000', hex: '#261201', v: '--vds-luminous-orange-1000' },
@@ -73,14 +116,50 @@ const extended = [
 
 // ── Surface / body tokens ─────────────────────────────────────────────────────
 const surfaces = [
-  { name: 'Body BG',        hex: '#ffffff',  v: '--vds-body-bg',        desc: 'Page background'           },
-  { name: 'Secondary BG',   hex: '#f5f5f5',  v: '--vds-secondary-bg',   desc: 'Cards, inputs, panels'     },
-  { name: 'Tertiary BG',    hex: '#f4f4f5',  v: '--vds-tertiary-bg',    desc: 'Subtle section fills'      },
-  { name: 'Border',         hex: '#e4e4e7',  v: '--vds-border-color',   desc: 'Default dividers'          },
-  { name: 'Body Text',      hex: '#272727',  v: '--vds-body-color',     desc: 'Default paragraph text'   },
-  { name: 'Secondary Text', hex: '#4e4e4e',  v: '--vds-secondary-color',desc: 'Muted / supporting text'  },
-  { name: 'Tertiary Text',  hex: '#a4a4a4',  v: '--vds-tertiary-color', desc: 'Placeholder, disabled'    },
-  { name: 'Emphasis',       hex: '#000000',  v: '--vds-emphasis-color', desc: 'High-contrast headings'   },
+  { name: 'Body BG',        hex: '#ffffff', v: '--vds-body-bg',        desc: 'Page background'        },
+  { name: 'Secondary BG',   hex: '#f5f5f5', v: '--vds-secondary-bg',   desc: 'Cards, inputs, panels'  },
+  { name: 'Tertiary BG',    hex: '#f4f4f5', v: '--vds-tertiary-bg',    desc: 'Subtle section fills'   },
+  { name: 'Border',         hex: '#e4e4e7', v: '--vds-border-color',   desc: 'Default dividers'       },
+  { name: 'Body Text',      hex: '#272727', v: '--vds-body-color',     desc: 'Default paragraph text' },
+  { name: 'Secondary Text', hex: '#4e4e4e', v: '--vds-secondary-color',desc: 'Muted / supporting text'},
+  { name: 'Tertiary Text',  hex: '#a4a4a4', v: '--vds-tertiary-color', desc: 'Placeholder, disabled'  },
+  { name: 'Emphasis',       hex: '#000000', v: '--vds-emphasis-color', desc: 'High-contrast headings' },
+];
+
+const darkColumns = [
+  {
+    label: 'Semantic',
+    tokens: [
+      { label: 'Primary',   hex: '#f9b361', v: '--vds-primary' },
+      { label: 'Secondary', hex: '#888888', v: '--vds-secondary' },
+      { label: 'Success',   hex: '#16a163', v: '--vds-success' },
+      { label: 'Info',      hex: '#3d8df5', v: '--vds-info' },
+      { label: 'Warning',   hex: '#f5c518', v: '--vds-warning' },
+      { label: 'Danger',    hex: '#fa5343', v: '--vds-danger' },
+    ],
+  },
+  {
+    label: 'bg-subtle',
+    tokens: [
+      { label: 'primary-bg-subtle',   hex: '#5b3205', v: '--vds-primary-bg-subtle' },
+      { label: 'secondary-bg-subtle', hex: '#393939', v: '--vds-secondary-bg-subtle' },
+      { label: 'success-bg-subtle',   hex: '#094536', v: '--vds-success-bg-subtle' },
+      { label: 'info-bg-subtle',      hex: '#103a75', v: '--vds-info-bg-subtle' },
+      { label: 'warning-bg-subtle',   hex: '#b3870e', v: '--vds-warning-bg-subtle' },
+      { label: 'danger-bg-subtle',    hex: '#75160c', v: '--vds-danger-bg-subtle' },
+    ],
+  },
+  {
+    label: 'Surfaces',
+    tokens: [
+      { label: 'body-bg',         hex: '#161616', v: '--vds-body-bg' },
+      { label: 'secondary-bg',    hex: '#272727', v: '--vds-secondary-bg' },
+      { label: 'tertiary-bg',     hex: '#393939', v: '--vds-tertiary-bg' },
+      { label: 'border-color',    hex: '#27272a', v: '--vds-border-color' },
+      { label: 'body-color',      hex: '#f5f5f5', v: '--vds-body-color' },
+      { label: 'secondary-color', hex: '#d5d5d5', v: '--vds-secondary-color' },
+    ],
+  },
 ];
 ---
 
@@ -88,80 +167,155 @@ const surfaces = [
   <PageHeader
     eyebrow="Color"
     title="Color Palette"
-    description="All color tokens defined as CSS custom properties (--vds-*) on :root. The VDS theme extends Bootstrap 5.3 with semantic roles, subtle tonal layers, emphasis text, and adaptive surface colors."
+    description="All color tokens defined as CSS custom properties (--vds-*) on :root. Click any swatch to copy its hex value, or click a CSS variable tag to copy its token."
   />
+
+  <!-- ── Copy hint bar ───────────────────────────────────────────────────── -->
+  <div class="copy-hint">
+    <i class="vi-regular vi-copy" aria-hidden="true"></i>
+    <span>Click any color swatch to copy its <strong>hex code</strong>. Click any <code>--vds-*</code> token chip to copy its CSS variable.</span>
+  </div>
 
   <!-- ── 1. Semantic Colors ──────────────────────────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
       <h2 class="sec-title">Semantic Colors</h2>
-      <p class="sec-desc">Core tokens for interactive elements, alerts, and status indicators. Applied via Bootstrap utility classes and VDS CSS variables.</p>
+      <p class="sec-desc">Core tokens for interactive elements, alerts, and status indicators. Contrast badges are computed at build time against the optimal text pair (<code>#161616</code> or <code>#ffffff</code>).</p>
     </div>
     <div class="semantic-grid">
       {semantic.map(s => (
-        <div class="sem-card">
-          <div class="sem-swatch" style={`background:${s.hex}`}>
-            <span class="sem-hex" style={`color:${textOn(s.hex)}`}>{s.hex}</span>
-          </div>
+        <article class="sem-card">
+          <button
+            type="button"
+            class="sem-swatch swatch-copy"
+            style={`background:${s.hex}; color:${s.best}`}
+            data-copy={s.hex}
+            aria-label={`Copy ${s.name} hex ${s.hex}`}
+          >
+            <span class="wcag-pill" style={`background:${s.best === '#ffffff' ? 'rgba(0,0,0,0.28)' : 'rgba(255,255,255,0.68)'}; color:${s.best}`}>
+              {s.badge.label}
+            </span>
+            <span class="sem-hex">{s.hex}</span>
+          </button>
           <div class="sem-body">
             <span class="sem-name">{s.name}</span>
             <span class="sem-sub">{s.sub}</span>
-            <span class="sem-var">{s.v}</span>
+            <button type="button" class="var-chip swatch-copy" data-copy={`var(${s.v})`} title={`Copy var(${s.v})`}>
+              {s.v}
+            </button>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   </section>
 
-  <!-- ── 2. Luminous Orange scale ───────────────────────────────────────── -->
+  <!-- ── 2. Official Brand Navy Accent Callout ───────────────────────────── -->
+  <section class="sec">
+    <div class="sec-hd">
+      <h2 class="sec-title">Brand Accent <span class="navy-chip">Logo Identity</span></h2>
+      <p class="sec-desc">Complementary brand color sourced directly from the official Voyadores lighthouse logo and wordmark.</p>
+    </div>
+    <div class="navy-callout">
+      <button
+        type="button"
+        class="navy-swatch swatch-copy"
+        style={`background:${brandNavy.hex}`}
+        data-copy={brandNavy.hex}
+        aria-label={`Copy Brand Navy hex ${brandNavy.hex}`}
+      >
+        <span class="navy-badge-top">AAA vs White ({brandNavy.onWhite.label.replace('AAA ', '')}:1)</span>
+        <div class="navy-swatch-bottom">
+          <span class="navy-hex">{brandNavy.hex}</span>
+          <span class="navy-copy-cue"><i class="vi-regular vi-copy" aria-hidden="true"></i> Copy</span>
+        </div>
+      </button>
+      <div class="navy-body">
+        <div class="navy-title-row">
+          <h3>{brandNavy.name}</h3>
+          <button type="button" class="var-chip swatch-copy" data-copy={`var(${brandNavy.v})`}>
+            {brandNavy.v}
+          </button>
+        </div>
+        <p class="navy-role">{brandNavy.role}</p>
+        <p class="navy-desc">{brandNavy.desc}</p>
+        <div class="navy-pairs">
+          <span class="pair-chip pair-chip--navy">White on Navy: {brandNavy.onWhite.label}</span>
+          <span class="pair-chip pair-chip--orange">Navy on Orange: {brandNavy.onBrand}:1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. Luminous Orange scale ───────────────────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
       <h2 class="sec-title">Luminous Orange <span class="primary-chip">Brand Primary</span></h2>
-      <p class="sec-desc">The VDS signature color. 500 is the primary brand token. Lighter steps for backgrounds and tints, darker for text and borders.</p>
+      <p class="sec-desc">
+        The VDS signature color. <code>500</code> is the primary brand mark &amp; solid fill token.
+        For WCAG-safe small text on light backgrounds, always use <code>600</code> (<code>#a35f10</code>) or <code>700</code> (<code>#794509</code>); on dark surfaces use <code>400</code> (<code>#f9b361</code>).
+      </p>
     </div>
-    <div class="scale-strip">
+    <div class="scale-strip" aria-hidden="true">
       {orangeScale.map(s => (
-        <div class="strip-step" style={`background:${s.hex}`} title={`${s.step}: ${s.hex}`}>
-          {s.primary && <span class="strip-marker">↑ 500</span>}
-        </div>
+        <div class="strip-step" style={`background:${s.hex}`}></div>
       ))}
     </div>
     <div class="scale-grid">
       {orangeScale.map(s => (
         <div class:list={['sc', s.primary ? 'sc--primary' : '']}>
-          <div class="sc-swatch" style={`background:${s.hex}`}></div>
-          <span class="sc-step">{s.step}</span>
-          <span class="sc-hex">{s.hex}</span>
-          <span class="sc-var">{s.v}</span>
+          <button
+            type="button"
+            class="sc-swatch swatch-copy"
+            style={`background:${s.hex}`}
+            data-copy={s.hex}
+            title={`Copy ${s.hex} (${s.v})`}
+            aria-label={`Copy Luminous Orange ${s.step} hex ${s.hex}`}
+          ></button>
+          <div class="sc-meta">
+            <span class="sc-step">{s.step}</span>
+            {s.primary && <span class="sc-tag">Primary</span>}
+            {s.note && <span class="sc-tag sc-tag--muted">{s.note}</span>}
+          </div>
+          <button type="button" class="sc-hex swatch-copy" data-copy={s.hex}>{s.hex}</button>
+          <button type="button" class="sc-var swatch-copy" data-copy={`var(${s.v})`} title={`Copy var(${s.v})`}>-{s.step}</button>
         </div>
       ))}
     </div>
   </section>
 
-  <!-- ── 3. Gray scale ──────────────────────────────────────────────────── -->
+  <!-- ── 4. Gray scale ──────────────────────────────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
       <h2 class="sec-title">Gray Scale</h2>
       <p class="sec-desc">Ten-step neutral ramp used for surfaces, borders, secondary text, and disabled states.</p>
     </div>
-    <div class="scale-strip">
+    <div class="scale-strip" aria-hidden="true">
       {grayScale.map(s => (
-        <div class="strip-step" style={`background:${s.hex}`} title={`${s.step}: ${s.hex}`}></div>
+        <div class="strip-step" style={`background:${s.hex}`}></div>
       ))}
     </div>
     <div class="scale-grid">
       {grayScale.map(s => (
         <div class="sc">
-          <div class="sc-swatch" style={`background:${s.hex}`}></div>
-          <span class="sc-step">{s.step}</span>
-          <span class="sc-hex">{s.hex}</span>
-          <span class="sc-var">{s.v}</span>
+          <button
+            type="button"
+            class="sc-swatch swatch-copy"
+            style={`background:${s.hex}`}
+            data-copy={s.hex}
+            title={`Copy ${s.hex} (${s.v})`}
+            aria-label={`Copy Gray ${s.step} hex ${s.hex}`}
+          ></button>
+          <div class="sc-meta">
+            <span class="sc-step">{s.step}</span>
+          </div>
+          <button type="button" class="sc-hex swatch-copy" data-copy={s.hex}>{s.hex}</button>
+          <button type="button" class="sc-var swatch-copy" data-copy={`var(${s.v})`} title={`Copy var(${s.v})`}>-{s.step}</button>
         </div>
       ))}
     </div>
   </section>
 
-  <!-- ── 4. Extended palette ────────────────────────────────────────────── -->
+  <!-- ── 5. Extended palette ────────────────────────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
       <h2 class="sec-title">Extended Palette</h2>
@@ -170,66 +324,74 @@ const surfaces = [
     <div class="ext-grid">
       {extended.map(s => (
         <div class="ext-card">
-          <div class="ext-swatch" style={`background:${s.hex}`}>
-            <span class="ext-hex-on" style={`color:${textOn(s.hex)}`}>{s.hex}</span>
-          </div>
+          <button
+            type="button"
+            class="ext-swatch swatch-copy"
+            style={`background:${s.hex}; color:${bestTextOn(s.hex)}`}
+            data-copy={s.hex}
+            aria-label={`Copy ${s.name} hex ${s.hex}`}
+          >
+            <span class="ext-hex-on">{s.hex}</span>
+          </button>
           <div class="ext-body">
             <span class="ext-name">{s.name}</span>
-            <span class="ext-var">{s.v}</span>
+            <button type="button" class="ext-var swatch-copy" data-copy={`var(${s.v})`} title={`Copy var(${s.v})`}>{s.v}</button>
           </div>
         </div>
       ))}
     </div>
   </section>
 
-  <!-- ── 5. Color Roles (BS 5.3 tonal layers) ──────────────────────────── -->
+  <!-- ── 6. Color Roles (BS 5.3 tonal layers) ──────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
       <h2 class="sec-title">Color Roles <span class="bs-badge">Bootstrap 5.3</span></h2>
       <p class="sec-desc">Each semantic color has three tonal layers — a light background, an accessible text shade, and a dark border — enabling on-brand UI without extra CSS.</p>
     </div>
-    <div class="roles-table">
-      <div class="roles-thead">
-        <span>Color</span>
-        <span>Base</span>
-        <span>bg-subtle</span>
-        <span>text-emphasis</span>
-        <span>border-subtle</span>
-        <span>Example</span>
-      </div>
-      {colorRoles.map(c => (
-        <div class="roles-row">
-          <span class="roles-name">{c.name}</span>
-          <span class="roles-swatch-cell">
-            <span class="roles-dot" style={`background:${c.base}`}></span>
-            <span class="roles-hex">{c.base}</span>
-          </span>
-          <span class="roles-swatch-cell">
-            <span class="roles-dot" style={`background:${c.bgSubtle};border:1px solid rgba(0,0,0,.08)`}></span>
-            <span class="roles-hex">{c.bgSubtle}</span>
-          </span>
-          <span class="roles-swatch-cell">
-            <span class="roles-dot" style={`background:${c.textEmphasis}`}></span>
-            <span class="roles-hex">{c.textEmphasis}</span>
-          </span>
-          <span class="roles-swatch-cell">
-            <span class="roles-dot" style={`background:${c.borderSubtle}`}></span>
-            <span class="roles-hex">{c.borderSubtle}</span>
-          </span>
-          <span class="roles-example-cell">
-            <span
-              class={`roles-chip bg-${c.name.toLowerCase()}-subtle text-${c.name.toLowerCase()}-emphasis`}
-              style={`background:${c.bgSubtle};color:${c.textEmphasis};border:1px solid ${c.borderSubtle}30`}
-            >
-              {c.name}
-            </span>
-          </span>
+    <div class="roles-wrap">
+      <div class="roles-table">
+        <div class="roles-thead">
+          <span>Color</span>
+          <span>Base</span>
+          <span>bg-subtle</span>
+          <span>text-emphasis</span>
+          <span>border-subtle</span>
+          <span>Preview</span>
         </div>
-      ))}
+        {colorRoles.map(c => (
+          <div class="roles-row">
+            <span class="roles-name">{c.name}</span>
+            <button type="button" class="roles-swatch-cell swatch-copy" data-copy={c.base}>
+              <span class="roles-dot" style={`background:${c.base}`}></span>
+              <span class="roles-hex">{c.base}</span>
+            </button>
+            <button type="button" class="roles-swatch-cell swatch-copy" data-copy={c.bgSubtle}>
+              <span class="roles-dot" style={`background:${c.bgSubtle};border:1px solid rgba(0,0,0,.1)`}></span>
+              <span class="roles-hex">{c.bgSubtle}</span>
+            </button>
+            <button type="button" class="roles-swatch-cell swatch-copy" data-copy={c.textEmphasis}>
+              <span class="roles-dot" style={`background:${c.textEmphasis}`}></span>
+              <span class="roles-hex">{c.textEmphasis}</span>
+            </button>
+            <button type="button" class="roles-swatch-cell swatch-copy" data-copy={c.borderSubtle}>
+              <span class="roles-dot" style={`background:${c.borderSubtle}`}></span>
+              <span class="roles-hex">{c.borderSubtle}</span>
+            </button>
+            <span class="roles-example-cell">
+              <span
+                class="roles-chip"
+                style={`background:${c.bgSubtle};color:${c.textEmphasis};border:1px solid ${c.borderSubtle}38`}
+              >
+                {c.name}
+              </span>
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- ── 6. Surface & Body tokens ───────────────────────────────────────── -->
+  <!-- ── 7. Surface & Body tokens ───────────────────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
       <h2 class="sec-title">Surface &amp; Body <span class="bs-badge">Bootstrap 5.3</span></h2>
@@ -238,20 +400,26 @@ const surfaces = [
     <div class="surface-grid">
       {surfaces.map(s => (
         <div class="sf-card">
-          <div class="sf-swatch" style={`background:${s.hex};outline:1px solid rgba(0,0,0,.08);outline-offset:-1px`}>
-            <span class="sf-hex-on" style={`color:${textOn(s.hex)};mix-blend-mode:${lum(s.hex)>180 ? 'multiply' : 'normal'}`}>{s.hex}</span>
-          </div>
+          <button
+            type="button"
+            class="sf-swatch swatch-copy"
+            style={`background:${s.hex}; color:${bestTextOn(s.hex)}`}
+            data-copy={s.hex}
+            aria-label={`Copy ${s.name} hex ${s.hex}`}
+          >
+            <span class="sf-hex-on">{s.hex}</span>
+          </button>
           <div class="sf-body">
             <span class="sf-name">{s.name}</span>
             <span class="sf-desc">{s.desc}</span>
-            <span class="sf-var">{s.v}</span>
+            <button type="button" class="var-chip swatch-copy" data-copy={`var(${s.v})`}>{s.v}</button>
           </div>
         </div>
       ))}
     </div>
   </section>
 
-  <!-- ── 7. Dark Mode ───────────────────────────────────────────────────── -->
+  <!-- ── 8. Dark Mode Preview Panel ─────────────────────────────────────── -->
   <section class="sec">
     <div class="sec-hd">
       <h2 class="sec-title">Dark Mode</h2>
@@ -260,265 +428,684 @@ const surfaces = [
     <div class="dark-panel">
       <div class="dark-panel-header">
         <code class="dark-attr">data-bs-theme="dark"</code>
+        <span class="dark-hint">Click any row to copy hex</span>
       </div>
       <div class="dark-panel-body">
-
-        <!-- Semantic -->
-        <div class="dark-col">
-          <p class="dark-col-label">Semantic</p>
-          <div class="dark-tokens">
-            {[
-              { label: 'Primary',   hex: '#f9b361' },
-              { label: 'Secondary', hex: '#888888' },
-              { label: 'Success',   hex: '#16a163' },
-              { label: 'Info',      hex: '#3d8df5' },
-              { label: 'Warning',   hex: '#f5c518' },
-              { label: 'Danger',    hex: '#fa5343' },
-            ].map(t => (
-              <div class="dtk">
-                <div class="dtk-dot" style={`background:${t.hex}`}></div>
-                <div class="dtk-info">
-                  <span class="dtk-label">{t.label}</span>
-                  <span class="dtk-hex">{t.hex}</span>
-                </div>
-              </div>
-            ))}
+        {darkColumns.map(col => (
+          <div class="dark-col">
+            <p class="dark-col-label">{col.label}</p>
+            <div class="dark-tokens">
+              {col.tokens.map(t => (
+                <button type="button" class="dtk swatch-copy" data-copy={t.hex}>
+                  <span class="dtk-dot" style={`background:${t.hex}`}></span>
+                  <span class="dtk-info">
+                    <span class="dtk-label">{t.label}</span>
+                    <span class="dtk-hex">{t.hex}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-
-        <!-- Subtle backgrounds -->
-        <div class="dark-col">
-          <p class="dark-col-label">bg-subtle</p>
-          <div class="dark-tokens">
-            {[
-              { label: 'primary',   hex: '#5b3205' },
-              { label: 'secondary', hex: '#393939' },
-              { label: 'success',   hex: '#094536' },
-              { label: 'info',      hex: '#103a75' },
-              { label: 'warning',   hex: '#b3870e' },
-              { label: 'danger',    hex: '#75160c' },
-            ].map(t => (
-              <div class="dtk">
-                <div class="dtk-dot" style={`background:${t.hex};border:1px solid rgba(255,255,255,.12)`}></div>
-                <div class="dtk-info">
-                  <span class="dtk-label">{t.label}-bg-subtle</span>
-                  <span class="dtk-hex">{t.hex}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- Surfaces -->
-        <div class="dark-col">
-          <p class="dark-col-label">Surfaces</p>
-          <div class="dark-tokens">
-            {[
-              { label: 'body-bg',         hex: '#161616' },
-              { label: 'secondary-bg',    hex: '#272727' },
-              { label: 'tertiary-bg',     hex: '#393939' },
-              { label: 'border-color',    hex: '#27272a' },
-              { label: 'body-color',      hex: '#f5f5f5' },
-              { label: 'secondary-color', hex: '#d5d5d5' },
-            ].map(t => (
-              <div class="dtk">
-                <div class="dtk-dot" style={`background:${t.hex};border:1px solid rgba(255,255,255,.12)`}></div>
-                <div class="dtk-info">
-                  <span class="dtk-label">{t.label}</span>
-                  <span class="dtk-hex">{t.hex}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
+        ))}
       </div>
     </div>
   </section>
 
+  <!-- Floating copy toast -->
+  <div class="copy-toast" id="color-toast" role="status" aria-live="polite">
+    <i class="vi-regular vi-check-circle" aria-hidden="true"></i>
+    <span id="color-toast-text">Copied</span>
+  </div>
 </BaseLayout>
 
+<script is:inline>
+  (function () {
+    var toast = document.getElementById('color-toast');
+    var toastText = document.getElementById('color-toast-text');
+    var timer;
+
+    function showToast(val) {
+      if (!toast || !toastText) return;
+      toastText.textContent = 'Copied ' + val;
+      toast.classList.add('is-visible');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        toast.classList.remove('is-visible');
+      }, 1700);
+    }
+
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('.swatch-copy');
+      if (!el) return;
+      var value = el.getAttribute('data-copy');
+      if (!value) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () {
+          showToast(value);
+        }).catch(function () {
+          showToast(value);
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = value;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast(value);
+      }
+    });
+  })();
+</script>
+
 <style>
+  /* ── Copy hint ──────────────────────────────────────────────────────────── */
+  .copy-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--vds-text-muted);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-md);
+    padding: 10px 14px;
+    margin-bottom: 40px;
+  }
+  .copy-hint i { color: var(--vds-brand-text); font-size: 1rem; flex-shrink: 0; }
+  .copy-hint code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    padding: 1px 6px;
+    border-radius: var(--vds-radius-xs);
+    color: var(--vds-text-heading);
+  }
+  .copy-hint strong { color: var(--vds-text-heading); font-weight: 600; }
+
   /* ── Layout ─────────────────────────────────────────────────────────────── */
-  .sec { margin-bottom: 80px; }
-  .sec-hd { margin-bottom: 28px; }
+  .sec { margin-bottom: 64px; }
+  .sec-hd { margin-bottom: 24px; }
   .sec-title {
-    font-size: 18px; font-weight: 600; letter-spacing: -.3px;
-    color: var(--black); margin: 0 0 8px;
-    display: flex; align-items: center; gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--vds-text-heading);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
   }
   .sec-desc {
-    font-size: 13px; color: var(--g2); line-height: 1.7;
-    max-width: 600px; margin: 0;
+    font-size: 13.5px;
+    color: var(--vds-text-muted);
+    line-height: 1.65;
+    max-width: 68ch;
+    margin: 0;
   }
   .sec-desc code {
-    font-family: var(--mono); font-size: .875em;
-    background: var(--g5); padding: 1px 5px; border-radius: 3px; color: var(--g1);
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    padding: 1px 6px;
+    border-radius: var(--vds-radius-xs);
+    color: var(--vds-text-heading);
   }
 
-  /* ── Labels ─────────────────────────────────────────────────────────────── */
+  /* ── Shared clickable swatch / token buttons ────────────────────────────── */
+  .swatch-copy {
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity .15s var(--vds-ease), transform .15s var(--vds-ease), border-color .15s var(--vds-ease), background .15s var(--vds-ease);
+  }
+  .swatch-copy:focus-visible {
+    outline: 2px solid var(--vds-brand);
+    outline-offset: 2px;
+  }
+
+  .var-chip {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 2px 7px;
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xs);
+    background: var(--vds-surface-sunken);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--vds-text-muted);
+    text-align: left;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .var-chip:hover {
+    border-color: var(--vds-brand-border);
+    background: var(--vds-brand-subtle);
+    color: var(--vds-brand-text);
+  }
+
+  /* ── Chips ──────────────────────────────────────────────────────────────── */
   .bs-badge {
-    font-size: 10px; font-weight: 600; font-family: var(--mono);
-    color: #186ade; background: #d4e4fa;
-    border-radius: 100px; padding: 2px 8px; letter-spacing: .02em;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--mono);
+    color: var(--vds-info-text);
+    background: var(--vds-info-subtle);
+    border-radius: var(--vds-radius-pill);
+    padding: 2px 10px;
   }
   .primary-chip {
-    font-size: 11px; font-weight: 600; color: var(--brand);
-    background: rgba(247,146,30,.1); border: 1px solid rgba(247,146,30,.3);
-    border-radius: 100px; padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vds-brand-text);
+    background: var(--vds-brand-subtle);
+    border: 1px solid var(--vds-brand-border);
+    border-radius: var(--vds-radius-pill);
+    padding: 2px 10px;
+  }
+  .navy-chip {
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--mono);
+    color: #ffffff;
+    background: var(--vds-navy);
+    border-radius: var(--vds-radius-pill);
+    padding: 2px 10px;
   }
 
   /* ── 1. Semantic grid ───────────────────────────────────────────────────── */
-  .semantic-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-  .sem-card { border: 1px solid var(--g5); border-radius: 6px; overflow: hidden; }
+  .semantic-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+  .sem-card {
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--vds-shadow-xs);
+    transition: border-color .15s var(--vds-ease), box-shadow .15s var(--vds-ease);
+  }
+  .sem-card:hover {
+    border-color: var(--vds-border-strong);
+    box-shadow: var(--vds-shadow-sm);
+  }
   .sem-swatch {
-    height: 88px; position: relative;
-    display: flex; align-items: flex-end; padding: 8px 10px;
+    width: 100%;
+    height: 104px;
+    border: none;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    text-align: left;
   }
-  .sem-hex { font-size: 10px; font-family: var(--mono); font-weight: 500; opacity: .85; }
-  .sem-body { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 2px; }
-  .sem-name { font-size: 13px; font-weight: 600; color: var(--black); }
-  .sem-sub  { font-size: 11px; color: var(--g3); }
-  .sem-var  { font-size: 10px; font-family: var(--mono); color: var(--g3); margin-top: 2px; }
+  .sem-swatch:hover { opacity: 0.92; }
+  .wcag-pill {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: var(--vds-radius-pill);
+    backdrop-filter: blur(4px);
+  }
+  .sem-hex {
+    font-size: 11px;
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+  .sem-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sem-name { font-size: 13.5px; font-weight: 600; color: var(--vds-text-heading); }
+  .sem-sub  { font-size: 11.5px; color: var(--vds-text-subtle); }
 
-  /* ── 2 & 3. Scale strip + grid ──────────────────────────────────────────── */
-  .scale-strip {
-    display: flex; height: 12px; border-radius: 6px; overflow: hidden;
-    margin-bottom: 16px; gap: 2px;
+  /* ── 2. Brand Navy Callout ──────────────────────────────────────────────── */
+  .navy-callout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    overflow: hidden;
+    background: var(--vds-surface-raised);
+    box-shadow: var(--vds-shadow-xs);
   }
-  .strip-step {
-    flex: 1; position: relative; border-radius: 2px;
+  .navy-swatch {
+    border: none;
+    min-height: 168px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    color: #ffffff;
+    text-align: left;
   }
-  .strip-marker {
-    position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
-    font-size: 9px; font-family: var(--mono); color: var(--brand);
-    white-space: nowrap;
+  .navy-swatch:hover { opacity: 0.94; }
+  .navy-badge-top {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: var(--vds-radius-pill);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
   }
-  .scale-grid {
-    display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px;
+  .navy-swatch-bottom {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .navy-hex {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .navy-copy-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+  .navy-body {
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .navy-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .navy-title-row h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--vds-text-heading);
+    margin: 0;
+  }
+  .navy-title-row .var-chip { margin-top: 0; }
+  .navy-role {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vds-brand-text);
+    margin: 0;
+  }
+  .navy-desc {
+    font-size: 13.5px;
+    color: var(--vds-text-muted);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 60ch;
+  }
+  .navy-pairs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
     margin-top: 6px;
   }
-  .sc { display: flex; flex-direction: column; }
-  .sc--primary .sc-swatch { outline: 2px solid var(--brand); outline-offset: 2px; }
-  .sc-swatch {
-    height: 52px; border-radius: 4px; margin-bottom: 7px;
-    border: 1px solid var(--g5);
+  .pair-chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--vds-radius-pill);
   }
-  .sc-step { font-size: 11px; font-weight: 700; color: var(--black); }
-  .sc-hex  { font-size: 10px; font-family: var(--mono); color: var(--g2); }
-  .sc-var  { font-size: 9px;  font-family: var(--mono); color: var(--g4); margin-top: 1px; display: none; }
-
-  /* ── 4. Extended palette ────────────────────────────────────────────────── */
-  .ext-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
-  .ext-card { border: 1px solid var(--g5); border-radius: 6px; overflow: hidden; }
-  .ext-swatch {
-    height: 68px; display: flex; align-items: flex-end; padding: 6px 8px;
+  .pair-chip--navy {
+    background: #06476c;
+    color: #ffffff;
   }
-  .ext-hex-on { font-size: 9px; font-family: var(--mono); font-weight: 500; opacity: .8; }
-  .ext-body { padding: 8px 8px 10px; display: flex; flex-direction: column; gap: 1px; }
-  .ext-name { font-size: 12px; font-weight: 600; color: var(--black); }
-  .ext-var  { font-size: 9px;  font-family: var(--mono); color: var(--g3); }
+  .pair-chip--orange {
+    background: #f7921e;
+    color: #06476c;
+  }
 
-  /* ── 5. Color Roles table ───────────────────────────────────────────────── */
-  .roles-table { border: 1px solid var(--g5); border-radius: 6px; overflow: hidden; }
-  .roles-thead {
+  /* ── 3 & 4. Scale strip + grid ──────────────────────────────────────────── */
+  .scale-strip {
+    display: flex;
+    height: 14px;
+    border-radius: var(--vds-radius-pill);
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid var(--vds-border);
+  }
+  .strip-step { flex: 1; }
+  .scale-grid {
     display: grid;
-    grid-template-columns: 90px 1fr 1fr 1fr 1fr 100px;
-    gap: 0;
-    background: var(--g6); border-bottom: 1px solid var(--g5);
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+  }
+  .sc {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sc--primary .sc-swatch {
+    outline: 2px solid var(--vds-brand);
+    outline-offset: 2px;
+  }
+  .sc-swatch {
+    width: 100%;
+    height: 58px;
+    border-radius: var(--vds-radius-lg);
+    border: 1px solid var(--vds-border);
+    margin-bottom: 5px;
+  }
+  .sc-swatch:hover { transform: translateY(-2px); box-shadow: var(--vds-shadow-sm); }
+  .sc-meta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .sc-step { font-size: 12px; font-weight: 600; color: var(--vds-text-heading); }
+  .sc-tag {
+    font-size: 9px;
+    font-weight: 600;
+    font-family: var(--mono);
+    color: var(--vds-brand-text);
+    background: var(--vds-brand-subtle);
+    padding: 1px 5px;
+    border-radius: var(--vds-radius-pill);
+  }
+  .sc-tag--muted {
+    color: var(--vds-text-subtle);
+    background: var(--vds-surface-sunken);
+  }
+  .sc-hex,
+  .sc-var {
+    background: none;
+    border: none;
     padding: 0;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--vds-text-muted);
   }
-  .roles-thead > span {
-    font-size: 10px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .07em; color: var(--g3);
-    padding: 10px 14px;
+  .sc-hex:hover,
+  .sc-var:hover { color: var(--vds-brand-text); }
+  .sc-var { font-size: 9.5px; color: var(--vds-text-subtle); }
+
+  /* ── 5. Extended palette ────────────────────────────────────────────────── */
+  .ext-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
   }
+  .ext-card {
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--vds-shadow-xs);
+  }
+  .ext-swatch {
+    width: 100%;
+    height: 68px;
+    border: none;
+    padding: 8px 10px;
+    display: flex;
+    align-items: flex-end;
+    text-align: left;
+  }
+  .ext-swatch:hover { opacity: 0.92; }
+  .ext-hex-on { font-size: 10.5px; font-family: var(--mono); font-weight: 600; }
+  .ext-body {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ext-name { font-size: 13px; font-weight: 600; color: var(--vds-text-heading); }
+  .ext-var {
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--vds-text-subtle);
+  }
+  .ext-var:hover { color: var(--vds-brand-text); }
+
+  /* ── 6. Color Roles table ───────────────────────────────────────────────── */
+  .roles-wrap {
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-lg);
+    overflow-x: auto;
+    background: var(--vds-surface-raised);
+    box-shadow: var(--vds-shadow-xs);
+  }
+  .roles-table { min-width: 660px; }
+  .roles-thead,
   .roles-row {
     display: grid;
-    grid-template-columns: 90px 1fr 1fr 1fr 1fr 100px;
+    grid-template-columns: 100px repeat(4, 1fr) 110px;
     align-items: center;
-    border-top: 1px solid var(--g5);
-    padding: 0;
+  }
+  .roles-thead {
+    background: var(--vds-surface-sunken);
+    border-bottom: 1px solid var(--vds-border);
+  }
+  .roles-thead > span {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--vds-text-subtle);
+    padding: 11px 14px;
+  }
+  .roles-row {
+    border-top: 1px solid var(--vds-border);
   }
   .roles-row:first-of-type { border-top: none; }
   .roles-name {
-    font-size: 13px; font-weight: 600; color: var(--black);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vds-text-heading);
     padding: 12px 14px;
   }
   .roles-swatch-cell {
-    display: flex; align-items: center; gap: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     padding: 12px 14px;
+    border: none;
+    background: transparent;
+    text-align: left;
   }
+  .roles-swatch-cell:hover { background: var(--vds-surface-hovered); }
   .roles-dot {
-    width: 22px; height: 22px; border-radius: 4px; flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--vds-radius-sm);
+    flex-shrink: 0;
   }
-  .roles-hex { font-size: 11px; font-family: var(--mono); color: var(--g2); }
+  .roles-hex {
+    font-size: 11.5px;
+    font-family: var(--mono);
+    color: var(--vds-text-muted);
+  }
   .roles-example-cell { padding: 12px 14px; }
   .roles-chip {
     display: inline-block;
-    font-size: 11px; font-weight: 600; font-family: var(--mono);
-    padding: 3px 10px; border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--mono);
+    padding: 3px 10px;
+    border-radius: var(--vds-radius-pill);
   }
 
-  /* ── 6. Surface grid ────────────────────────────────────────────────────── */
-  .surface-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .sf-card { border: 1px solid var(--g5); border-radius: 6px; overflow: hidden; }
+  /* ── 7. Surface grid ────────────────────────────────────────────────────── */
+  .surface-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .sf-card {
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--vds-shadow-xs);
+  }
   .sf-swatch {
-    height: 64px; display: flex; align-items: flex-end; padding: 8px 10px;
+    width: 100%;
+    height: 68px;
+    border: none;
+    border-bottom: 1px solid var(--vds-border);
+    padding: 10px 12px;
+    display: flex;
+    align-items: flex-end;
+    text-align: left;
   }
-  .sf-hex-on { font-size: 10px; font-family: var(--mono); font-weight: 500; opacity: .8; }
-  .sf-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
-  .sf-name { font-size: 12px; font-weight: 600; color: var(--black); }
-  .sf-desc { font-size: 11px; color: var(--g3); }
-  .sf-var  { font-size: 10px; font-family: var(--mono); color: var(--g4); margin-top: 2px; }
+  .sf-swatch:hover { opacity: 0.92; }
+  .sf-hex-on { font-size: 10.5px; font-family: var(--mono); font-weight: 600; }
+  .sf-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sf-name { font-size: 13px; font-weight: 600; color: var(--vds-text-heading); }
+  .sf-desc { font-size: 11.5px; color: var(--vds-text-subtle); }
 
-  /* ── 7. Dark mode panel ─────────────────────────────────────────────────── */
-  .dark-panel { background: #111; border-radius: 8px; overflow: hidden; }
+  /* ── 8. Dark mode panel ─────────────────────────────────────────────────── */
+  .dark-panel {
+    background: #161616;
+    border: 1px solid rgba(255, 248, 240, 0.12);
+    border-radius: var(--vds-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--vds-shadow-md);
+  }
   .dark-panel-header {
-    padding: 14px 24px; border-bottom: 1px solid #222;
-    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 22px;
+    background: #121110;
+    border-bottom: 1px solid rgba(255, 248, 240, 0.1);
+    flex-wrap: wrap;
   }
   .dark-attr {
-    font-family: var(--mono); font-size: 12px; font-weight: 500;
-    color: #fcca91;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: #f9b361;
+  }
+  .dark-hint {
+    font-size: 11.5px;
+    color: #9a958e;
   }
   .dark-panel-body {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
   }
   .dark-col {
-    padding: 20px 24px; border-right: 1px solid #1e1e1e;
+    padding: 20px 22px;
+    border-right: 1px solid rgba(255, 248, 240, 0.08);
   }
   .dark-col:last-child { border-right: none; }
   .dark-col-label {
-    font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-    color: #555; margin: 0 0 14px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9a958e;
+    margin: 0 0 14px;
   }
-  .dark-tokens { display: flex; flex-direction: column; gap: 8px; }
-  .dtk { display: flex; align-items: center; gap: 10px; }
-  .dtk-dot { width: 28px; height: 28px; border-radius: 5px; flex-shrink: 0; }
+  .dark-tokens { display: flex; flex-direction: column; gap: 6px; }
+  .dtk {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid transparent;
+    border-radius: var(--vds-radius-md);
+    background: transparent;
+    text-align: left;
+  }
+  .dtk:hover {
+    background: #201f1e;
+    border-color: rgba(255, 248, 240, 0.12);
+  }
+  .dtk-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--vds-radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+  }
   .dtk-info { display: flex; flex-direction: column; gap: 1px; }
-  .dtk-label { font-size: 12px; color: #bbb; }
-  .dtk-hex   { font-size: 10px; font-family: var(--mono); color: #555; }
+  .dtk-label { font-size: 12px; color: #f5f3f0; font-weight: 500; }
+  .dtk-hex   { font-size: 10.5px; font-family: var(--mono); color: #9a958e; }
+
+  /* ── Floating Toast ─────────────────────────────────────────────────────── */
+  .copy-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--vds-text-heading);
+    color: var(--vds-surface);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: var(--vds-radius-pill);
+    box-shadow: var(--vds-shadow-overlay);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity .18s var(--vds-ease), transform .2s var(--vds-ease);
+  }
+  .copy-toast i { color: #f9b361; font-size: 1rem; }
+  .copy-toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 
   /* ── Responsive ─────────────────────────────────────────────────────────── */
   @media (max-width: 1100px) {
-    .roles-table { overflow-x: auto; }
-    .roles-thead, .roles-row { grid-template-columns: 80px 1fr 1fr 1fr 1fr 90px; min-width: 600px; }
+    .semantic-grid { grid-template-columns: repeat(3, 1fr); }
     .dark-panel-body { grid-template-columns: 1fr; }
-    .dark-col { border-right: none; border-bottom: 1px solid #1e1e1e; }
+    .dark-col { border-right: none; border-bottom: 1px solid rgba(255, 248, 240, 0.08); }
     .dark-col:last-child { border-bottom: none; }
   }
   @media (max-width: 900px) {
-    .semantic-grid { grid-template-columns: repeat(3, 1fr); }
-    .ext-grid { grid-template-columns: repeat(5, 1fr); }
+    .navy-callout { grid-template-columns: 1fr; }
     .scale-grid { grid-template-columns: repeat(5, 1fr); }
+    .ext-grid { grid-template-columns: repeat(2, 1fr); }
     .surface-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 600px) {
     .semantic-grid { grid-template-columns: repeat(2, 1fr); }
-    .ext-grid { grid-template-columns: repeat(3, 1fr); }
-    .scale-grid { grid-template-columns: repeat(4, 1fr); }
-    .surface-grid { grid-template-columns: 1fr 1fr; }
+    .scale-grid { grid-template-columns: repeat(2, 1fr); }
+    .surface-grid { grid-template-columns: 1fr; }
   }
 </style>

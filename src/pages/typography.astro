@@ -3,17 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 
 const typeScale = [
-  { label: 'Display',     size: '3rem',    weight: 700, ls: '-0.03em', sample: 'Voyadores Design System'          },
-  { label: 'Heading 1',   size: '2rem',    weight: 700, ls: '-0.02em', sample: 'Account Overview'                 },
-  { label: 'Heading 2',   size: '1.5rem',  weight: 600, ls: '-0.015em',sample: 'Inventory Management'            },
-  { label: 'Heading 3',   size: '1.25rem', weight: 600, ls: '-0.01em', sample: 'Transaction Details'              },
-  { label: 'Heading 4',   size: '1.0625rem',weight:600, ls: '0',       sample: 'Invoice Summary'                  },
-  { label: 'Body Large',  size: '1rem',    weight: 400, ls: '0',       sample: 'The quick brown fox jumps over the lazy dog.' },
-  { label: 'Body',        size: '.9375rem',weight: 400, ls: '0',       sample: 'Enterprise-grade web applications for Philippine businesses.' },
-  { label: 'Body Small',  size: '.875rem', weight: 400, ls: '0',       sample: 'Additional context and supporting text.' },
-  { label: 'Caption',     size: '.8125rem',weight: 400, ls: '0',       sample: 'Helper text and field captions.'  },
-  { label: 'Label',       size: '.75rem',  weight: 500, ls: '.02em',   sample: 'Field Label'                      },
-  { label: 'Overline',    size: '.6875rem',weight: 600, ls: '.08em',   sample: 'OVERLINE TEXT'                    },
+  { label: 'Display',     size: '3rem',      weight: 700, ls: '-0.03em',  sample: 'Voyadores Design System' },
+  { label: 'Heading 1',   size: '2rem',      weight: 700, ls: '-0.02em',  sample: 'Account Overview' },
+  { label: 'Heading 2',   size: '1.5rem',    weight: 600, ls: '-0.015em', sample: 'Inventory Management' },
+  { label: 'Heading 3',   size: '1.25rem',   weight: 600, ls: '-0.01em',  sample: 'Transaction Details' },
+  { label: 'Heading 4',   size: '1.0625rem', weight: 600, ls: '0',        sample: 'Invoice Summary' },
+  { label: 'Body Large',  size: '1rem',      weight: 400, ls: '0',        sample: 'The quick brown fox jumps over the lazy dog.' },
+  { label: 'Body',        size: '.9375rem',  weight: 400, ls: '0',        sample: 'Enterprise-grade web applications for Philippine businesses.' },
+  { label: 'Body Small',  size: '.875rem',   weight: 400, ls: '0',        sample: 'Additional context and supporting text.' },
+  { label: 'Caption',     size: '.8125rem',  weight: 400, ls: '0',        sample: 'Helper text and field captions.' },
+  { label: 'Label',       size: '.75rem',    weight: 500, ls: '.02em',    sample: 'Field Label' },
+  { label: 'Overline',    size: '.6875rem',  weight: 600, ls: '.08em',    sample: 'OVERLINE TEXT' },
 ];
 
 const lexendWeights   = [100,200,300,400,500,600,700,800,900];
@@ -29,32 +29,111 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
   <PageHeader
     eyebrow="Typography"
     title="Type System"
-    description="Lexend is the primary typeface. Urbanist is the alternative sans-serif. Chivo Mono handles all code and monospace contexts."
+    description="Lexend is the primary typeface. Urbanist is the alternative sans-serif. Chivo Mono handles all code, tokens, and monospace contexts."
   />
 
-  <!-- Tokens -->
+  <!-- Font Tokens -->
   <section class="sec">
     <h2>Font Tokens</h2>
     <div class="token-row">
-      <div class="token-card">
-        <span class="tk-label">Primary Sans-serif</span>
-        <span class="tk-var">--vds-font-sans-serif</span>
-        <span class="tk-sample" style="font-family:'Lexend',sans-serif">Lexend</span>
+      <div class="token-card token-card--primary">
+        <div class="tk-top">
+          <span class="tk-badge tk-badge--primary">Primary</span>
+          <span class="tk-var">--vds-font-sans-serif</span>
+        </div>
+        <span class="tk-sample" style="font-family:'Lexend', var(--font), sans-serif">Lexend</span>
+        <span class="tk-desc">Product UI, headings, forms, and long-form reading across Voyadores.</span>
       </div>
       <div class="token-card">
-        <span class="tk-label">Alternative Sans-serif</span>
-        <span class="tk-var">--vds-font-alt</span>
-        <span class="tk-sample tk-sample--sans">Urbanist</span>
+        <div class="tk-top">
+          <span class="tk-badge">Alternative</span>
+          <span class="tk-var">--vds-font-alt</span>
+        </div>
+        <span class="tk-sample" style="font-family:var(--font-alt), 'Urbanist', sans-serif">Urbanist</span>
+        <span class="tk-desc">Optional geometric display accent for marketing surfaces and callouts.</span>
       </div>
       <div class="token-card">
-        <span class="tk-label">Monospace</span>
-        <span class="tk-var">--mono</span>
-        <span class="tk-sample tk-sample--mono">Chivo Mono</span>
+        <div class="tk-top">
+          <span class="tk-badge">Monospace</span>
+          <span class="tk-var">--mono</span>
+        </div>
+        <span class="tk-sample" style="font-family:var(--mono), 'Chivo Mono', monospace">Chivo Mono</span>
+        <span class="tk-desc">Design tokens, numeric figures, code snippets, and keyboard shortcuts.</span>
       </div>
     </div>
   </section>
 
-  <!-- Type scale -->
+  <!-- Interactive Live Type Tester -->
+  <section class="sec">
+    <div class="sec-hd">
+      <h2>Live Type Tester</h2>
+      <button type="button" id="tt-reset" class="tt-reset-btn">Reset</button>
+    </div>
+    <div class="type-tester">
+      <div class="tt-controls">
+        <div class="tt-field tt-field--text">
+          <label for="tt-input" class="tt-label">Sample Text</label>
+          <input
+            id="tt-input"
+            type="text"
+            class="tt-input"
+            value="Simple enough for day one, powerful enough for the long run."
+            placeholder="Type anything to preview…"
+          />
+        </div>
+
+        <div class="tt-row">
+          <div class="tt-field">
+            <span class="tt-label">Font Family</span>
+            <div class="tt-seg" role="group" aria-label="Font family">
+              <button type="button" class="tt-seg-btn is-active" data-font="lexend">Lexend</button>
+              <button type="button" class="tt-seg-btn" data-font="urbanist">Urbanist</button>
+              <button type="button" class="tt-seg-btn" data-font="mono">Chivo Mono</button>
+            </div>
+          </div>
+
+          <div class="tt-field tt-field--slider">
+            <div class="tt-label-row">
+              <label for="tt-size" class="tt-label">Size</label>
+              <span id="tt-size-val" class="tt-readout">36px</span>
+            </div>
+            <input id="tt-size" type="range" min="16" max="72" value="36" step="1" class="tt-range" />
+          </div>
+
+          <div class="tt-field tt-field--weight">
+            <label for="tt-weight" class="tt-label">Weight</label>
+            <select id="tt-weight" class="tt-select">
+              <option value="300">300 — Light</option>
+              <option value="400">400 — Regular</option>
+              <option value="500">500 — Medium</option>
+              <option value="600" selected>600 — Semibold</option>
+              <option value="700">700 — Bold</option>
+              <option value="800">800 — Extrabold</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tt-presets">
+          <span class="tt-presets-label">Presets:</span>
+          <button type="button" class="tt-preset" data-preset="Simple enough for day one, powerful enough for the long run.">Mission</button>
+          <button type="button" class="tt-preset" data-preset="₱1,248,950.00 — Q1 Payroll Disbursement">Currency</button>
+          <button type="button" class="tt-preset" data-preset="AaBbCcDdEeFfGgHh 0123456789 !@#$%">Alphabet</button>
+        </div>
+      </div>
+
+      <div class="tt-canvas">
+        <div class="tt-canvas-meta">
+          <span id="tt-meta-font" class="tt-meta-pill">Lexend</span>
+          <span id="tt-meta-spec" class="tt-meta-pill">36px / 600</span>
+        </div>
+        <div id="tt-output" class="tt-output" style="font-family:'Lexend', var(--font), sans-serif; font-size:36px; font-weight:600;">
+          Simple enough for day one, powerful enough for the long run.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Type Scale -->
   <section class="sec">
     <h2>Type Scale</h2>
     <div class="scale-table">
@@ -62,9 +141,16 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
         <div class="st-row">
           <div class="st-meta">
             <span class="st-label">{t.label}</span>
-            <span class="st-props">{t.size} / {t.weight}</span>
+            <div class="st-pills">
+              <span class="st-pill">{t.size}</span>
+              <span class="st-pill">{t.weight}</span>
+              {t.ls !== '0' && <span class="st-pill">{t.ls}</span>}
+            </div>
           </div>
-          <div class="st-sample" style={`font-size:${t.size};font-weight:${t.weight};letter-spacing:${t.ls};font-family:'Lexend',sans-serif;`}>
+          <div
+            class="st-sample"
+            style={`font-size:${t.size};font-weight:${t.weight};letter-spacing:${t.ls};font-family:'Lexend', var(--font), sans-serif;`}
+          >
             {t.sample}
           </div>
         </div>
@@ -75,16 +161,16 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
   <!-- Lexend specimen -->
   <section class="sec">
     <h2>Lexend</h2>
-    <p class="sec-note">Primary sans-serif — the main typeface for all Voyadores product interfaces.</p>
+    <p class="sec-note">Primary sans-serif — designed for reading comfort across every Voyadores product interface.</p>
     <div class="specimen">
-      <div class="sp-display" style="font-family:'Lexend',sans-serif">Aa</div>
-      <p class="sp-pangram" style="font-family:'Lexend',sans-serif">The quick brown fox jumps over the lazy dog.</p>
-      <p class="sp-alpha" style="font-family:'Lexend',sans-serif">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 0123456789 !@#$%&</p>
+      <div class="sp-display" style="font-family:'Lexend', var(--font), sans-serif">Aa</div>
+      <p class="sp-pangram" style="font-family:'Lexend', var(--font), sans-serif">The quick brown fox jumps over the lazy dog.</p>
+      <p class="sp-alpha" style="font-family:'Lexend', var(--font), sans-serif">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 0123456789 !@#$%&amp;</p>
       <div class="sp-weights">
         {lexendWeights.map(w => (
           <div class="spw-row">
             <span class="spw-label">{w}</span>
-            <span class="spw-sample" style={`font-weight:${w};font-family:'Lexend',sans-serif`}>The quick brown fox — {w}</span>
+            <span class="spw-sample" style={`font-weight:${w};font-family:'Lexend', var(--font), sans-serif`}>The quick brown fox — {w}</span>
           </div>
         ))}
       </div>
@@ -96,14 +182,14 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     <h2>Urbanist</h2>
     <p class="sec-note">Alternative sans-serif — for contexts requiring a more geometric, modern feel.</p>
     <div class="specimen">
-      <div class="sp-display" style="font-family:var(--font)">Aa</div>
-      <p class="sp-pangram" style="font-family:var(--font)">The quick brown fox jumps over the lazy dog.</p>
-      <p class="sp-alpha" style="font-family:var(--font)">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 0123456789 !@#$%&</p>
+      <div class="sp-display" style="font-family:var(--font-alt), 'Urbanist', sans-serif">Aa</div>
+      <p class="sp-pangram" style="font-family:var(--font-alt), 'Urbanist', sans-serif">The quick brown fox jumps over the lazy dog.</p>
+      <p class="sp-alpha" style="font-family:var(--font-alt), 'Urbanist', sans-serif">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 0123456789 !@#$%&amp;</p>
       <div class="sp-weights">
         {urbanistWeights.map(w => (
           <div class="spw-row">
             <span class="spw-label">{w}</span>
-            <span class="spw-sample" style={`font-weight:${w};font-family:var(--font)`}>The quick brown fox — {w}</span>
+            <span class="spw-sample" style={`font-weight:${w};font-family:var(--font-alt), 'Urbanist', sans-serif`}>The quick brown fox — {w}</span>
           </div>
         ))}
       </div>
@@ -113,9 +199,10 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
   <!-- Chivo Mono specimen -->
   <section class="sec">
     <h2>Chivo Mono</h2>
+    <p class="sec-note">Monospace typeface — for CSS tokens, code examples, IDs, and tabular financial data.</p>
     <div class="specimen">
       <div class="sp-display sp-display--mono">Aa</div>
-      <p class="sp-pangram sp-pangram--mono">const voyadores = &#123; version: '1.0.0', primary: '#f7921e' &#125;;</p>
+      <p class="sp-pangram sp-pangram--mono">const voyadores = &#123; version: '1.1.0', primary: '#f7921e' &#125;;</p>
       <p class="sp-alpha sp-alpha--mono">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 0123456789</p>
       <div class="sp-weights">
         {chivoWeights.map(w => (
@@ -132,12 +219,20 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     </div>
   </section>
 
-  <!-- Code example -->
+  <!-- Usage code example -->
   <section class="sec">
     <h2>Usage</h2>
-    <div class="code-block">
-      <pre><code>.element &#123;
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-lang">CSS</span>
+        <button type="button" id="copy-usage-btn" class="code-copy-btn">
+          <i class="vi-regular vi-copy" aria-hidden="true"></i>
+          Copy
+        </button>
+      </div>
+      <pre><code id="usage-code">.element &#123;
   font-family: var(--vds-font-sans-serif);   /* "Lexend" */
+  font-family: var(--vds-font-alt);          /* "Urbanist" */
   font-family: var(--vds-font-monospace);    /* "Chivo Mono" */
   font-size:   var(--vds-body-font-size);    /* 0.875rem */
   font-weight: var(--vds-body-font-weight);  /* 400 */
@@ -147,63 +242,501 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
   </section>
 </BaseLayout>
 
+<script is:inline>
+  (function () {
+    var input = document.getElementById('tt-input');
+    var size = document.getElementById('tt-size');
+    var sizeVal = document.getElementById('tt-size-val');
+    var weight = document.getElementById('tt-weight');
+    var output = document.getElementById('tt-output');
+    var metaFont = document.getElementById('tt-meta-font');
+    var metaSpec = document.getElementById('tt-meta-spec');
+    var segBtns = document.querySelectorAll('.tt-seg-btn');
+    var presetBtns = document.querySelectorAll('.tt-preset');
+    var resetBtn = document.getElementById('tt-reset');
+
+    var fontMap = {
+      lexend:   { label: 'Lexend',     css: "'Lexend', var(--font), sans-serif" },
+      urbanist: { label: 'Urbanist',   css: "var(--font-alt), 'Urbanist', sans-serif" },
+      mono:     { label: 'Chivo Mono', css: "var(--mono), 'Chivo Mono', monospace" },
+    };
+
+    var currentFont = 'lexend';
+    var defaultText = 'Simple enough for day one, powerful enough for the long run.';
+
+    function render() {
+      if (!output) return;
+      var text = (input && input.value.trim()) ? input.value : 'Start typing to preview…';
+      var px = size ? size.value : '36';
+      var fw = weight ? weight.value : '600';
+      var fm = fontMap[currentFont] || fontMap.lexend;
+
+      output.textContent = text;
+      output.style.fontFamily = fm.css;
+      output.style.fontSize = px + 'px';
+      output.style.fontWeight = fw;
+
+      if (sizeVal) sizeVal.textContent = px + 'px';
+      if (metaFont) metaFont.textContent = fm.label;
+      if (metaSpec) metaSpec.textContent = px + 'px / ' + fw;
+    }
+
+    input && input.addEventListener('input', render);
+    size && size.addEventListener('input', render);
+    weight && weight.addEventListener('change', render);
+
+    segBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentFont = btn.getAttribute('data-font') || 'lexend';
+        segBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        render();
+      });
+    });
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!input) return;
+        input.value = btn.getAttribute('data-preset') || '';
+        render();
+      });
+    });
+
+    resetBtn && resetBtn.addEventListener('click', function () {
+      currentFont = 'lexend';
+      if (input) input.value = defaultText;
+      if (size) size.value = '36';
+      if (weight) weight.value = '600';
+      segBtns.forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-font') === 'lexend');
+      });
+      render();
+    });
+
+    var copyBtn = document.getElementById('copy-usage-btn');
+    var codeEl = document.getElementById('usage-code');
+    copyBtn && codeEl && copyBtn.addEventListener('click', function () {
+      var text = codeEl.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () {
+            copyBtn.innerHTML = '<i class="vi-regular vi-copy" aria-hidden="true"></i> Copy';
+          }, 1600);
+        });
+      }
+    });
+  })();
+</script>
+
 <style>
-  .sec { margin-bottom: 64px; }
+  .sec { margin-bottom: 60px; }
   .sec h2 {
-    font-size: 20px; font-weight: 500; letter-spacing: -.4px; color: var(--black);
-    margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--g5);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--vds-text-heading);
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--vds-border);
+  }
+  .sec-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--vds-border);
+  }
+  .sec-hd h2 { margin: 0; padding: 0; border: none; }
+  .sec-note {
+    font-size: 13.5px;
+    color: var(--vds-text-muted);
+    line-height: 1.6;
+    margin: -8px 0 18px;
   }
 
-  /* Tokens */
-  .token-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .sec-note { font-size: 13px; font-weight: 500; color: var(--g2); line-height: 1.6; margin-bottom: 20px; }
-  .token-card { padding: 24px; border: 1px solid var(--g5); border-radius: 2px; }
-  .tk-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--g2); margin-bottom: 6px; }
-  .tk-var   { display: block; font-size: 12px; font-family: var(--mono); color: var(--g2); margin-bottom: 12px; }
-  .tk-sample { display: block; font-size: 22px; font-weight: 600; color: var(--black); }
-  .tk-sample--sans { font-family: var(--font); }
-  .tk-sample--mono { font-family: var(--mono); }
+  /* Font Token cards */
+  .token-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .token-card {
+    padding: 22px;
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    box-shadow: var(--vds-shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .token-card--primary {
+    border-color: var(--vds-brand-border);
+  }
+  .tk-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tk-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: var(--vds-radius-pill);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    color: var(--vds-text-muted);
+  }
+  .tk-badge--primary {
+    background: var(--vds-brand-subtle);
+    border-color: var(--vds-brand-border);
+    color: var(--vds-brand-text);
+  }
+  .tk-var {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--vds-text-subtle);
+  }
+  .tk-sample {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--vds-text-heading);
+    line-height: 1.15;
+  }
+  .tk-desc {
+    font-size: 12.5px;
+    color: var(--vds-text-muted);
+    line-height: 1.5;
+  }
+
+  /* Interactive Live Type Tester */
+  .tt-reset-btn {
+    padding: 5px 12px;
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-pill);
+    background: var(--vds-surface-raised);
+    color: var(--vds-text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .15s var(--vds-ease), color .15s var(--vds-ease);
+  }
+  .tt-reset-btn:hover {
+    border-color: var(--vds-brand-border);
+    color: var(--vds-brand-text);
+  }
+
+  .type-tester {
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    overflow: hidden;
+    background: var(--vds-surface-raised);
+    box-shadow: var(--vds-shadow-xs);
+  }
+  .tt-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 22px;
+    background: var(--vds-surface-sunken);
+    border-bottom: 1px solid var(--vds-border);
+  }
+  .tt-row {
+    display: grid;
+    grid-template-columns: auto 1fr 180px;
+    gap: 16px;
+    align-items: end;
+  }
+  .tt-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tt-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tt-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--vds-text-subtle);
+  }
+  .tt-readout {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--vds-brand-text);
+  }
+  .tt-input,
+  .tt-select {
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--vds-text-heading);
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-md);
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color .15s var(--vds-ease);
+  }
+  .tt-input:focus,
+  .tt-select:focus {
+    border-color: var(--vds-brand);
+  }
+  .tt-seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-md);
+  }
+  .tt-seg-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: var(--vds-radius-sm);
+    background: transparent;
+    color: var(--vds-text-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s var(--vds-ease), color .15s var(--vds-ease);
+  }
+  .tt-seg-btn:hover { color: var(--vds-text-heading); }
+  .tt-seg-btn.is-active {
+    background: var(--vds-brand-subtle);
+    color: var(--vds-brand-text-strong);
+    font-weight: 600;
+  }
+  .tt-range {
+    width: 100%;
+    height: 36px;
+    accent-color: #f7921e;
+    cursor: pointer;
+  }
+  .tt-presets {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tt-presets-label {
+    font-size: 11.5px;
+    color: var(--vds-text-subtle);
+  }
+  .tt-preset {
+    padding: 3px 10px;
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-pill);
+    background: var(--vds-surface-raised);
+    color: var(--vds-text-muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .15s var(--vds-ease), color .15s var(--vds-ease);
+  }
+  .tt-preset:hover {
+    border-color: var(--vds-brand-border);
+    color: var(--vds-brand-text);
+  }
+  .tt-canvas {
+    padding: 28px 26px 34px;
+    min-height: 164px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .tt-canvas-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tt-meta-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--vds-text-subtle);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-pill);
+    padding: 2px 10px;
+  }
+  .tt-output {
+    color: var(--vds-text-heading);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    word-break: break-word;
+  }
 
   /* Scale table */
-  .scale-table { border: 1px solid var(--g5); border-radius: 2px; overflow: hidden; }
+  .scale-table {
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-lg);
+    overflow: hidden;
+    background: var(--vds-surface-raised);
+    box-shadow: var(--vds-shadow-xs);
+  }
   .st-row {
-    display: grid; grid-template-columns: 160px 1fr;
-    gap: 24px; align-items: center;
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--g5);
-    background: var(--white);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--vds-border);
+    transition: background .12s var(--vds-ease);
   }
   .st-row:last-child { border-bottom: none; }
-  .st-row:hover { background: var(--g6); }
-  .st-meta { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
-  .st-label { font-size: 12px; font-weight: 600; color: var(--black); }
-  .st-props { font-size: 11px; font-family: var(--mono); color: var(--g2); }
-  .st-sample { color: var(--black); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st-row:hover { background: var(--vds-surface-hovered); }
+  .st-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .st-label { font-size: 13px; font-weight: 600; color: var(--vds-text-heading); }
+  .st-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .st-pill {
+    font-size: 10.5px;
+    font-family: var(--mono);
+    color: var(--vds-text-subtle);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-pill);
+    padding: 1px 7px;
+  }
+  .st-sample {
+    color: var(--vds-text-heading);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   /* Specimen */
-  .specimen { border: 1px solid var(--g5); border-radius: 2px; padding: 32px; }
-  .sp-display { font-size: 80px; font-weight: 700; line-height: 1; color: var(--black); letter-spacing: -.03em; margin-bottom: 20px; font-family: var(--font); }
+  .specimen {
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    padding: 30px;
+    box-shadow: var(--vds-shadow-xs);
+  }
+  .sp-display {
+    font-size: 76px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--vds-text-heading);
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
   .sp-display--mono { font-family: var(--mono); }
-  .sp-pangram { font-size: 16px; font-weight: 400; color: var(--g1); line-height: 1.6; margin-bottom: 8px; font-family: var(--font); }
+  .sp-pangram {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--vds-text);
+    line-height: 1.6;
+    margin: 0 0 8px;
+  }
   .sp-pangram--mono { font-family: var(--mono); font-size: 14px; }
-  .sp-alpha  { font-size: 13px; color: var(--g2); margin-bottom: 28px; font-family: var(--font); word-break: break-all; }
+  .sp-alpha {
+    font-size: 13px;
+    color: var(--vds-text-muted);
+    margin: 0 0 24px;
+    word-break: break-all;
+  }
   .sp-alpha--mono { font-family: var(--mono); }
 
-  .sp-weights { border-top: 1px solid var(--g5); padding-top: 24px; display: flex; flex-direction: column; gap: 10px; }
-  .spw-row { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: baseline; }
-  .spw-label  { font-size: 11px; font-family: var(--mono); color: var(--g2); }
-  .spw-sample { font-size: 15px; color: var(--g1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  /* Code */
-  .code-block { background: #161616; border-radius: 4px; overflow: auto; }
-  .code-block pre { margin: 0; padding: 24px; }
-  .code-block code { font-family: var(--mono); font-size: 13px; color: #f5f5f5; line-height: 1.8; white-space: pre; }
-
-  @media (max-width: 767px) {
-    .token-row { grid-template-columns: repeat(2, 1fr); }
+  .sp-weights {
+    border-top: 1px solid var(--vds-border);
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  @media (max-width: 480px) {
+  .spw-row {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .spw-label {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--vds-text-subtle);
+  }
+  .spw-sample {
+    font-size: 15px;
+    color: var(--vds-text-heading);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Code card */
+  .code-card {
+    background: #161616;
+    border: 1px solid rgba(255, 248, 240, 0.12);
+    border-radius: var(--vds-radius-lg);
+    overflow: hidden;
+  }
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #121110;
+    border-bottom: 1px solid rgba(255, 248, 240, 0.1);
+  }
+  .code-lang {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: #f9b361;
+  }
+  .code-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--vds-radius-sm);
+    border: 1px solid rgba(255, 248, 240, 0.16);
+    background: #201f1e;
+    color: #f5f3f0;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .15s var(--vds-ease);
+  }
+  .code-copy-btn:hover { border-color: #f9b361; }
+  .code-card pre { margin: 0; padding: 20px 22px; overflow-x: auto; }
+  .code-card code {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #f5f3f0;
+    line-height: 1.8;
+    white-space: pre;
+  }
+
+  @media (max-width: 900px) {
     .token-row { grid-template-columns: 1fr; }
-    .st-row { grid-template-columns: 1fr; gap: 6px; }
+    .tt-row { grid-template-columns: 1fr; align-items: stretch; }
+  }
+  @media (max-width: 600px) {
+    .st-row { grid-template-columns: 1fr; gap: 8px; }
+    .specimen { padding: 22px; }
+    .sp-display { font-size: 56px; }
   }
 </style>

@@ -3,12 +3,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 
 const logos = [
-  { name: 'Horizontal — Light',   file: '/images/voyadores-logo-combination-horizontal-light.svg',  bg: '#ffffff', dark: false },
-  { name: 'Horizontal — Dark',    file: '/images/voyadores-logo-combination-horizontal-dark.svg',   bg: '#161616', dark: true  },
-  { name: 'Vertical — Light',     file: '/images/voyadores-logo-combination-vertical-light.svg',    bg: '#ffffff', dark: false, tall: true },
-  { name: 'Vertical — Dark',      file: '/images/voyadores-logo-combination-vertical-dark.svg',     bg: '#161616', dark: true,  tall: true },
-  { name: 'Icon mark — Light',    file: '/images/voyadores-logo-icon.svg',                          bg: '#ffffff', dark: false, icon: true },
-  { name: 'Icon mark — Brand',    file: '/images/voyadores-logo-icon.svg',                          bg: '#f7921e', dark: false, icon: true },
+  { name: 'Horizontal — Light', file: '/images/voyadores-logo-combination-horizontal-light.svg', filename: 'voyadores-logo-horizontal-light.svg', mode: 'light' },
+  { name: 'Horizontal — Dark',  file: '/images/voyadores-logo-combination-horizontal-dark.svg',  filename: 'voyadores-logo-horizontal-dark.svg',  mode: 'dark'  },
+  { name: 'Vertical — Light',   file: '/images/voyadores-logo-combination-vertical-light.svg',   filename: 'voyadores-logo-vertical-light.svg',   mode: 'light', tall: true },
+  { name: 'Vertical — Dark',    file: '/images/voyadores-logo-combination-vertical-dark.svg',    filename: 'voyadores-logo-vertical-dark.svg',    mode: 'dark',  tall: true },
+  { name: 'Icon Mark — Light',  file: '/images/voyadores-logo-icon.svg',                         filename: 'voyadores-logo-icon.svg',             mode: 'light', icon: true },
+  { name: 'Icon Mark — Brand',  file: '/images/voyadores-logo-icon.svg',                         filename: 'voyadores-logo-icon.svg',             mode: 'brand', icon: true },
+];
+
+const colorUsages = [
+  { bg: '#ffffff', border: true,  label: 'On white',      ok: true,  img: '/images/voyadores-logo-combination-horizontal-light.svg' },
+  { bg: '#161616', border: false, label: 'On dark',       ok: true,  img: '/images/voyadores-logo-combination-horizontal-dark.svg'  },
+  { bg: '#f7921e', border: false, label: 'On brand',      ok: true,  img: '/images/voyadores-logo-combination-horizontal-dark.svg'  },
+  { bg: '#f0f0f0', border: true,  label: 'On light gray', ok: true,  img: '/images/voyadores-logo-combination-horizontal-light.svg' },
+  { bg: '#186ade', border: false, label: 'On blue',       ok: false, img: '/images/voyadores-logo-combination-horizontal-dark.svg'  },
+  { bg: '#8f49de', border: false, label: 'On purple',     ok: false, img: '/images/voyadores-logo-combination-horizontal-dark.svg'  },
 ];
 ---
 
@@ -16,86 +25,115 @@ const logos = [
   <PageHeader
     eyebrow="Logo"
     title="Brand Mark"
-    description="The Voyadores logo system—wordmarks, icon marks, and clear space rules for every context."
+    description="The Voyadores logo system—wordmarks, icon marks, clear space guidelines, and approved color usage for every surface."
   />
 
-  <!-- Logo grid -->
+  <!-- Logo Variants -->
   <section class="sec">
     <h2>Logo Variants</h2>
     <div class="logo-grid">
       {logos.map(l => (
-        <div class="logo-card">
-          <div class="logo-canvas" style={`background:${l.bg}; border: ${l.dark ? 'none' : '1px solid var(--g5)'};`}>
+        <article class="logo-card">
+          <div class:list={['logo-canvas', `logo-canvas--${l.mode}`]}>
             <img
               src={l.file}
               alt={l.name}
               class:list={['logo-img', l.icon ? 'logo-img--icon' : l.tall ? 'logo-img--tall' : '']}
             />
           </div>
-          <p class="logo-label">{l.name}</p>
-        </div>
+          <div class="logo-meta">
+            <span class="logo-label">{l.name}</span>
+            <a href={l.file} download={l.filename} class="logo-dl" aria-label={`Download ${l.name} SVG`}>
+              <i class="vi-regular vi-download" aria-hidden="true"></i>
+              SVG
+            </a>
+          </div>
+        </article>
       ))}
     </div>
   </section>
 
-  <!-- Clear space -->
+  <!-- Clear Space Architectural Diagram -->
   <section class="sec">
     <h2>Clear Space</h2>
-    <p class="sec-body">Always maintain a minimum clear space equal to the height of the "V" letterform on all sides of the logo.</p>
+    <p class="sec-body">
+      Always maintain a minimum clear space equal to <code>1x</code> (the height of the “V” letterform)
+      on all four sides of the logo to preserve legibility and visual balance.
+    </p>
     <div class="clearspace-demo">
-      <div class="cs-inner">
-        <img src="/images/voyadores-logo-combination-horizontal-light.svg" alt="Voyadores logo" />
+      <div class="cs-blueprint">
+        <!-- Corner guide rails -->
+        <span class="cs-dim cs-dim--top">1x</span>
+        <span class="cs-dim cs-dim--bottom">1x</span>
+        <span class="cs-dim cs-dim--left">1x</span>
+        <span class="cs-dim cs-dim--right">1x</span>
+
+        <div class="cs-zone">
+          <div class="cs-mark-box">
+            <img src="/images/voyadores-logo-combination-horizontal-light.svg" alt="Voyadores logo clear space diagram" />
+          </div>
+        </div>
+      </div>
+      <div class="cs-legend">
+        <span class="cs-legend-item"><span class="cs-swatch cs-swatch--zone"></span> Minimum clear zone (1x)</span>
+        <span class="cs-legend-item"><span class="cs-swatch cs-swatch--mark"></span> Logo bounding box</span>
       </div>
     </div>
   </section>
 
-  <!-- Color usage -->
+  <!-- Color Usage -->
   <section class="sec">
     <h2>Color Usage</h2>
     <div class="usage-grid">
-      {[
-        { bg: '#ffffff', border: true,  label: 'On white',  ok: true  },
-        { bg: '#161616', border: false, label: 'On dark',   ok: true  },
-        { bg: '#f7921e', border: false, label: 'On brand',  ok: true  },
-        { bg: '#f0f0f0', border: false, label: 'On light gray', ok: true },
-        { bg: '#186ade', border: false, label: 'On color',  ok: false },
-        { bg: '#8f49de', border: false, label: 'On purple', ok: false },
-      ].map(u => (
-        <div class="usage-card">
-          <div class="uc-canvas" style={`background:${u.bg}; ${u.border ? 'border:1px solid var(--g5);' : ''}`}>
-            <img src={`/images/voyadores-logo-${u.bg === '#161616' || u.bg === '#f7921e' ? 'combination-horizontal-dark' : 'combination-horizontal-light'}.svg`} alt="" />
-            <span class:list={['uc-status', u.ok ? 'uc-status--ok' : 'uc-status--no']}>
-              {u.ok ? '✓' : '✕'}
+      {colorUsages.map(u => (
+        <article class="usage-card">
+          <div class="uc-canvas" style={`background:${u.bg}; ${u.border ? 'border-bottom:1px solid var(--vds-border);' : ''}`}>
+            <img src={u.img} alt={`${u.label} logo usage`} />
+            <span class:list={['uc-pill', u.ok ? 'uc-pill--ok' : 'uc-pill--no']}>
+              <i class={`vi-regular ${u.ok ? 'vi-check' : 'vi-times'}`} aria-hidden="true"></i>
+              {u.ok ? 'Approved' : 'Avoid'}
             </span>
           </div>
-          <p class="uc-label">{u.label}</p>
-        </div>
+          <div class="uc-footer">
+            <span class="uc-label">{u.label}</span>
+          </div>
+        </article>
       ))}
     </div>
   </section>
 
-  <!-- Don'ts -->
+  <!-- Do's and Don'ts -->
   <section class="sec">
     <h2>Do's and Don'ts</h2>
     <div class="rules-grid">
       <div class="rules-col rules-col--do">
-        <h3><span class="rule-badge rule-badge--do">Do</span></h3>
+        <div class="rules-head">
+          <span class="rule-badge rule-badge--do">
+            <i class="vi-regular vi-check-circle" aria-hidden="true"></i>
+            Do
+          </span>
+        </div>
         <ul>
-          <li>Use official SVG or PNG assets</li>
-          <li>Maintain minimum clear space</li>
-          <li>Use approved color combinations</li>
-          <li>Scale proportionally</li>
-          <li>Use on sufficient contrast backgrounds</li>
+          <li>Use official SVG or PNG assets directly from this portal</li>
+          <li>Maintain the minimum <code>1x</code> clear space on all sides</li>
+          <li>Use approved light, dark, and brand color combinations</li>
+          <li>Scale proportionally without altering aspect ratio</li>
+          <li>Place on high-contrast, uncluttered backgrounds</li>
         </ul>
       </div>
       <div class="rules-col rules-col--dont">
-        <h3><span class="rule-badge rule-badge--dont">Don't</span></h3>
+        <div class="rules-head">
+          <span class="rule-badge rule-badge--dont">
+            <i class="vi-regular vi-times-circle" aria-hidden="true"></i>
+            Don't
+          </span>
+        </div>
         <ul>
-          <li>Stretch or distort the logo</li>
-          <li>Apply drop shadows or filters</li>
-          <li>Recreate or redraw the logo</li>
-          <li>Place on low-contrast backgrounds</li>
-          <li>Use unapproved color variations</li>
+          <li>Stretch, skew, rotate, or distort the logo mark</li>
+          <li>Apply drop shadows, glows, outlines, or CSS filters</li>
+          <li>Recreate, re-typeset, or redraw the wordmark</li>
+          <li>Place on low-contrast or busy photographic surfaces</li>
+          <li>Use unapproved color fills or tinted backgrounds</li>
         </ul>
       </div>
     </div>
@@ -103,125 +141,335 @@ const logos = [
 </BaseLayout>
 
 <style>
-  .sec { margin-bottom: 64px; }
+  .sec { margin-bottom: 60px; }
 
   .sec h2 {
-    font-size: 20px; font-weight: 500;
-    letter-spacing: -.4px; color: var(--black);
-    margin-bottom: 20px; padding-bottom: 20px;
-    border-bottom: 1px solid var(--g5);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--vds-text-heading);
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--vds-border);
   }
 
   .sec-body {
-    font-size: 14px; font-weight: 500; color: var(--g2);
-    line-height: 1.7; max-width: 520px; margin-bottom: 24px;
+    font-size: 14px;
+    color: var(--vds-text-muted);
+    line-height: 1.65;
+    max-width: 60ch;
+    margin: 0 0 24px;
   }
 
-  /* Logo grid */
+  .sec-body code,
+  .rules-col code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    padding: 1px 6px;
+    border-radius: var(--vds-radius-xs);
+    color: var(--vds-text-heading);
+  }
+
+  /* Logo Variant Grid */
   .logo-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 14px;
   }
 
-  .logo-card {}
+  .logo-card {
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--vds-shadow-xs);
+    transition: border-color .18s var(--vds-ease), box-shadow .18s var(--vds-ease);
+  }
+  .logo-card:hover {
+    border-color: var(--vds-border-strong);
+    box-shadow: var(--vds-shadow-sm);
+  }
 
   .logo-canvas {
-    height: 160px;
-    display: flex; align-items: center; justify-content: center;
-    padding: 32px; border-radius: 2px;
-    overflow: hidden; position: relative;
+    height: 176px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    border-bottom: 1px solid var(--vds-border);
+  }
+  .logo-canvas--light {
+    background-color: #ffffff;
+    background-image: radial-gradient(rgba(29, 26, 22, 0.1) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+  .logo-canvas--dark {
+    background-color: #161616;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+  .logo-canvas--brand {
+    background-color: #f7921e;
+    background-image: radial-gradient(rgba(6, 71, 108, 0.12) 1px, transparent 0);
+    background-size: 16px 16px;
   }
 
-  .logo-img { max-width: 180px; max-height: 64px; object-fit: contain; }
-  .logo-img--icon { max-width: 56px; max-height: 56px; }
-  .logo-img--tall { max-height: 100px; }
+  .logo-img { max-width: 190px; max-height: 62px; object-fit: contain; }
+  .logo-img--icon { max-width: 60px; max-height: 60px; }
+  .logo-img--tall { max-height: 108px; }
+
+  .logo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+  }
 
   .logo-label {
-    font-size: 12px; font-weight: 500; color: var(--g2);
-    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vds-text-heading);
   }
 
-  /* Clear space */
+  .logo-dl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--vds-radius-pill);
+    border: 1px solid var(--vds-border);
+    background: var(--vds-surface-sunken);
+    color: var(--vds-text-muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color .15s var(--vds-ease), color .15s var(--vds-ease), background .15s var(--vds-ease);
+  }
+  .logo-dl:hover {
+    border-color: var(--vds-brand-border);
+    background: var(--vds-brand-subtle);
+    color: var(--vds-brand-text);
+  }
+
+  /* Clear Space Blueprint */
   .clearspace-demo {
-    border: 1px solid var(--g5);
-    border-radius: 2px;
-    padding: 48px;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--g6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 48px 24px 28px;
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
   }
-  .cs-inner {
-    padding: 32px;
-    border: 1.5px dashed var(--g3);
-    background: var(--white);
-  }
-  .cs-inner img { max-width: 200px; height: auto; }
 
-  /* Color usage */
+  .cs-blueprint {
+    position: relative;
+    padding: 24px;
+  }
+
+  .cs-zone {
+    padding: 34px;
+    background: #ffffff;
+    border: 1.5px dashed #f7921e;
+    border-radius: var(--vds-radius-md);
+    box-shadow: var(--vds-shadow-xs);
+    background-image:
+      linear-gradient(rgba(247, 146, 30, 0.06) 100%, transparent 0);
+  }
+
+  .cs-mark-box {
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid rgba(6, 71, 108, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cs-mark-box img {
+    max-width: 220px;
+    height: auto;
+    display: block;
+  }
+
+  .cs-dim {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vds-brand-text);
+    background: var(--vds-brand-subtle);
+    border: 1px solid var(--vds-brand-border);
+    border-radius: var(--vds-radius-pill);
+    padding: 1px 8px;
+    line-height: 1.4;
+  }
+  .cs-dim--top    { top: 0; left: 50%; transform: translateX(-50%); }
+  .cs-dim--bottom { bottom: 0; left: 50%; transform: translateX(-50%); }
+  .cs-dim--left   { left: -6px; top: 50%; transform: translateY(-50%); }
+  .cs-dim--right  { right: -6px; top: 50%; transform: translateY(-50%); }
+
+  .cs-legend {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cs-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--vds-text-muted);
+  }
+  .cs-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+  }
+  .cs-swatch--zone {
+    border: 1.5px dashed #f7921e;
+    background: rgba(247, 146, 30, 0.1);
+  }
+  .cs-swatch--mark {
+    border: 1px solid rgba(6, 71, 108, 0.65);
+    background: #ffffff;
+  }
+
+  /* Color Usage */
   .usage-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 14px;
+  }
+
+  .usage-card {
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--vds-shadow-xs);
   }
 
   .uc-canvas {
-    height: 120px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 2px; padding: 24px;
+    height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
     position: relative;
   }
-  .uc-canvas img { max-width: 140px; }
+  .uc-canvas img { max-width: 148px; }
 
-  .uc-status {
-    position: absolute; top: 8px; right: 8px;
-    width: 20px; height: 20px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 700;
+  .uc-pill {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: var(--vds-radius-pill);
+    font-size: 11px;
+    font-weight: 600;
   }
-  .uc-status--ok { background: #077d55; color: #fff; }
-  .uc-status--no { background: #d91f11; color: #fff; }
+  .uc-pill--ok {
+    background: #c7ebd1;
+    color: #075e45;
+  }
+  .uc-pill--no {
+    background: #fadcd9;
+    color: #a1160a;
+  }
 
+  .uc-footer {
+    padding: 11px 16px;
+  }
   .uc-label {
-    font-size: 12px; font-weight: 500; color: var(--g2); margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vds-text-heading);
   }
 
-  /* Rules */
+  /* Do's & Don'ts */
   .rules-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
   }
 
   .rules-col {
-    padding: 24px; border: 1px solid;
-    border-radius: 2px;
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    overflow: hidden;
+    background: var(--vds-surface-raised);
+    box-shadow: var(--vds-shadow-xs);
   }
-  .rules-col--do   { border-color: #c7ebd1; background: #f3fbf6; }
-  .rules-col--dont { border-color: #fadcd9; background: #fef2f2; }
 
-  .rules-col h3 { margin-bottom: 16px; }
+  .rules-head {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--vds-border);
+  }
+  .rules-col--do .rules-head {
+    background: var(--vds-success-subtle);
+  }
+  .rules-col--dont .rules-head {
+    background: var(--vds-danger-subtle);
+  }
 
   .rule-badge {
-    display: inline-block;
-    font-size: 11px; font-weight: 700;
-    padding: 3px 10px; border-radius: 100px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
-  .rule-badge--do   { background: #077d55; color: #fff; }
-  .rule-badge--dont { background: #d91f11; color: #fff; }
+  .rule-badge--do   { color: var(--vds-success-text); }
+  .rule-badge--dont { color: var(--vds-danger-text); }
 
   .rules-col ul {
-    list-style: none; display: flex; flex-direction: column; gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
   .rules-col li {
-    font-size: 13px; font-weight: 500; color: var(--g1);
-    padding-left: 14px; position: relative; line-height: 1.5;
+    font-size: 13.5px;
+    color: var(--vds-text);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
   }
-  .rules-col li::before {
-    content: '–'; position: absolute; left: 0; color: var(--g3);
+  .rules-col--do li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--vds-success-text);
+  }
+  .rules-col--dont li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--vds-danger-text);
   }
 
-  @media (max-width: 767px) {
-    .logo-grid, .usage-grid, .rules-grid { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 900px) {
+    .logo-grid, .usage-grid { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     .logo-grid, .usage-grid, .rules-grid { grid-template-columns: 1fr; }
+    .cs-zone { padding: 24px; }
+    .cs-mark-box img { max-width: 170px; }
   }
 </style>

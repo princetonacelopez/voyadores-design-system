@@ -1,6 +1,133 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+
+const audiences = [
+  {
+    icon: 'vi-brush',
+    title: 'Designers',
+    desc: 'Figma libraries, color tokens, spacing guidelines, and visual patterns to design with confidence.',
+  },
+  {
+    icon: 'vi-code',
+    title: 'Developers',
+    desc: 'Bootstrap 5 theme, CSS custom properties, JavaScript components, and integration guides.',
+  },
+  {
+    icon: 'vi-chart-bar',
+    title: 'System Analysts',
+    desc: 'A shared language for specifying UI behavior, writing requirements, and validating that what ships matches intent.',
+  },
+  {
+    icon: 'vi-briefcase',
+    title: 'Sales',
+    desc: 'Brand assets, visual standards, and presentation guidelines for client-facing communications and sales collateral.',
+  },
+];
+
+const contents = [
+  {
+    icon: 'vi-compass',
+    title: 'Strategy',
+    href: '/strategy',
+    desc: 'Brand attributes, voice, and values that guide every design decision.',
+    group: 'Brand',
+  },
+  {
+    icon: 'vi-badge-check',
+    title: 'Logo',
+    href: '/logo',
+    desc: 'Brand mark, wordmark, usage guidelines, clear space, and do\'s and don\'ts.',
+    group: 'Brand',
+  },
+  {
+    icon: 'vi-file-text',
+    title: 'Typography',
+    href: '/typography',
+    desc: 'Lexend (primary), Urbanist (alternative), and Chivo Mono — type scale, weights, and tokens.',
+    group: 'Foundations',
+  },
+  {
+    icon: 'vi-palette',
+    title: 'Color',
+    href: '/color',
+    desc: 'Full palette — Luminous Orange, grays, semantic, and extended colors with CSS tokens.',
+    group: 'Foundations',
+  },
+  {
+    icon: 'vi-image',
+    title: 'Images',
+    href: '/images',
+    desc: 'Logos, illustrations, module backgrounds, and image usage guidelines.',
+    group: 'Foundations',
+  },
+  {
+    icon: 'vi-star',
+    title: 'Icons',
+    href: '/iconography',
+    desc: '1,300+ icons via Voyadores-Icon font in regular and solid weights plus SVG asset sets.',
+    group: 'Foundations',
+  },
+  {
+    icon: 'vi-vector',
+    title: 'Illustrations',
+    href: '/illustrations',
+    desc: 'SVG illustration library including empty states, alert states, and onboarding sets.',
+    group: 'Foundations',
+  },
+  {
+    icon: 'vi-book-open',
+    title: 'Content',
+    href: '/language-and-grammar',
+    desc: 'Writing standards, grammar rules, tone of voice, and microcopy patterns.',
+    group: 'Content',
+  },
+  {
+    icon: 'vi-layer-group',
+    title: 'Components',
+    href: '/components',
+    desc: 'Bootstrap 5 components and Voyadores UI patterns with live demos and code.',
+    group: 'Components',
+  },
+  {
+    icon: 'vi-code-square',
+    title: 'Documentation',
+    href: '/documentation',
+    desc: 'Technical reference docs for application modules, utilities, and plugins.',
+    group: 'Engineering',
+  },
+  {
+    icon: 'vi-figma',
+    title: 'Figma Libraries',
+    href: '/figma-libraries',
+    desc: 'Shared Figma design files for the design system, social media, and helpsite.',
+    group: 'Resources',
+  },
+];
+
+const ecosystem = [
+  {
+    name: 'voyadores.com',
+    label: 'Marketing Website',
+    desc: 'Public product overview, modules, and pricing tiers.',
+    href: 'https://voyadores.com',
+    icon: 'vi-globe',
+  },
+  {
+    name: 'go.voyadores.com',
+    label: 'Application Portal',
+    desc: 'Live cloud PWA powering Philippine MSME operations.',
+    href: 'https://go.voyadores.com',
+    icon: 'vi-rocket-launch',
+  },
+  {
+    name: 'help.voyadores.com',
+    label: 'Help Center',
+    desc: 'Customer guides, onboarding docs, and product FAQs.',
+    href: 'https://help.voyadores.com',
+    icon: 'vi-book',
+  },
+];
 ---
 
 <BaseLayout title="Introduction" activeSection="introduction">
@@ -12,70 +139,108 @@ import PageHeader from '../components/PageHeader.astro';
 
   <div class="content">
 
+    <!-- What is this? Summary Callout -->
     <section class="sec">
       <h2>What is this?</h2>
-      <p>
-        The Voyadores Design System is a collection of reusable components, content guidelines,
-        and design tokens that help teams build consistent, accessible, and high-quality user
-        interfaces faster. For internal use by designers, developers, and system analysts—it removes
-        guesswork and ensures every product we ship feels cohesively Voyadores.
-      </p>
-    </section>
-
-    <section class="sec">
-      <h2>Who is it for?</h2>
-      <div class="audience-grid">
-        <div class="audience-card">
-          <div class="aud-icon"><i class="vi-regular vi-brush"></i></div>
-          <h3>Designers</h3>
-          <p>Figma libraries, color tokens, spacing guidelines, and visual patterns to design with confidence.</p>
+      <div class="intro-callout">
+        <div class="callout-icon" aria-hidden="true">
+          <i class="vi-regular vi-sparkle"></i>
         </div>
-        <div class="audience-card">
-          <div class="aud-icon"><i class="vi-regular vi-code"></i></div>
-          <h3>Developers</h3>
-          <p>Bootstrap 5 theme, CSS custom properties, JavaScript components, and integration guides.</p>
-        </div>
-        <div class="audience-card">
-          <div class="aud-icon"><i class="vi-regular vi-chart-bar"></i></div>
-          <h3>System Analysts</h3>
-          <p>A shared language for specifying UI behavior, writing requirements, and validating that what ships matches intent.</p>
-        </div>
-        <div class="audience-card">
-          <div class="aud-icon"><i class="vi-regular vi-briefcase"></i></div>
-          <h3>Sales</h3>
-          <p>Brand assets, visual standards, and presentation guidelines for client-facing communications and sales collateral.</p>
+        <div class="callout-body">
+          <p class="callout-lead">
+            The Voyadores Design System brings together reusable components, content guidelines,
+            and design tokens so teams ship consistent, accessible, high-quality interfaces faster.
+          </p>
+          <p class="callout-sub">
+            Built for internal use by designers, developers, system analysts, and sales—removing
+            guesswork so every product surface feels cohesively Voyadores.
+          </p>
         </div>
       </div>
     </section>
 
+    <!-- Who is it for? -->
     <section class="sec">
-      <h2>What's inside</h2>
-      <div class="contents-list">
-        {[
-          ['Strategy',        'Brand attributes, voice, and values that guide every design decision.'],
-          ['Logo',            'Brand mark, wordmark, usage guidelines, clear space, and do\'s and don\'ts.'],
-          ['Typography',      'Lexend (primary), Urbanist (alternative), and Chivo Mono — type scale, weights, and tokens.'],
-          ['Color',           'Full palette — Luminous Orange, grays, semantic, and extended colors with CSS tokens.'],
-          ['Images',          'Logos, illustrations, module backgrounds, and image usage guidelines.'],
-          ['Icons',           '1,300+ icons via Voyadores-Icon font in regular and solid weights.'],
-          ['Illustrations',   'SVG illustration library including empty states, alert states, and onboarding sets.'],
-          ['Content',         'Writing standards, grammar rules, tone of voice, and microcopy patterns.'],
-          ['Components',      'Bootstrap 5 components and Voyadores UI patterns with live demos and code.'],
-          ['Documentation',   'Technical reference docs for application modules, utilities, and plugins.'],
-          ['Figma Libraries', 'Shared Figma design files for the design system, social media, and helpsite.'],
-        ].map(([title, desc]) => (
-          <div class="contents-row">
-            <span class="cr-title">{title}</span>
-            <span class="cr-sep">—</span>
-            <span class="cr-desc">{desc}</span>
+      <h2>Who is it for?</h2>
+      <div class="audience-grid">
+        {audiences.map(a => (
+          <div class="audience-card">
+            <div class="aud-icon" aria-hidden="true">
+              <i class={`vi-regular ${a.icon}`}></i>
+            </div>
+            <h3>{a.title}</h3>
+            <p>{a.desc}</p>
           </div>
         ))}
       </div>
     </section>
 
+    <!-- What's inside -->
+    <section class="sec">
+      <h2>What's inside</h2>
+      <div class="contents-list">
+        {contents.map(item => (
+          <a href={item.href} class="contents-row">
+            <span class="cr-icon" aria-hidden="true">
+              <i class={`vi-regular ${item.icon}`}></i>
+            </span>
+            <span class="cr-main">
+              <span class="cr-title">{item.title}</span>
+              <span class="cr-desc">{item.desc}</span>
+            </span>
+            <span class="cr-meta">
+              <span class="cr-group">{item.group}</span>
+              <i class="vi-regular vi-arrow-right cr-arrow" aria-hidden="true"></i>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Ecosystem Quick-Links -->
+    <section class="sec">
+      <h2>Ecosystem</h2>
+      <div class="eco-grid">
+        {ecosystem.map(site => (
+          <a href={site.href} target="_blank" rel="noopener noreferrer" class="eco-card">
+            <div class="eco-top">
+              <span class="eco-icon" aria-hidden="true">
+                <i class={`vi-regular ${site.icon}`}></i>
+              </span>
+              <i class="vi-regular vi-arrow-up-right eco-ext" aria-hidden="true"></i>
+            </div>
+            <div class="eco-body">
+              <span class="eco-label">{site.label}</span>
+              <span class="eco-domain">{site.name}</span>
+              <p class="eco-desc">{site.desc}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Version -->
     <section class="sec">
       <h2>Version</h2>
-      <div class="version-badge">v1.1.0 — March 2026</div>
+      <div class="version-card">
+        <div class="ver-left">
+          <div class="ver-top">
+            <span class="version-pill">
+              <span class="ver-dot" aria-hidden="true"></span>
+              v1.1.0
+            </span>
+            <span class="ver-date">March 2026</span>
+          </div>
+          <p class="ver-desc">
+            Unified Bootstrap 5.3 theme tokens, Lexend-first typography, expanded Philippine ecosystem
+            assets, and interactive documentation foundations.
+          </p>
+        </div>
+        <a href="/components" class="ver-cta">
+          Explore components
+          <i class="vi-regular vi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
     </section>
 
   </div>
@@ -85,102 +250,400 @@ import PageHeader from '../components/PageHeader.astro';
   .content { display: flex; flex-direction: column; }
 
   .sec {
-    margin-bottom: 64px;
+    margin-bottom: 56px;
   }
 
   .sec h2 {
     font-size: 20px;
-    font-weight: 500;
-    letter-spacing: -0.4px;
-    color: var(--black);
-    margin-bottom: 20px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--g5);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--vds-text-heading);
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--vds-border);
   }
 
-  .sec > p {
-    font-size: 16px;
+  /* Summary Callout */
+  .intro-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px 26px;
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+  }
+
+  .callout-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--vds-radius-lg);
+    background: var(--vds-brand-subtle);
+    border: 1px solid var(--vds-brand-border);
+    color: var(--vds-brand-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .callout-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 68ch;
+  }
+
+  .callout-lead {
+    font-size: 15px;
     font-weight: 500;
-    color: var(--g2);
-    line-height: 1.7;
-    max-width: 600px;
+    color: var(--vds-text-heading);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .callout-sub {
+    font-size: 14px;
+    color: var(--vds-text-muted);
+    line-height: 1.65;
+    margin: 0;
   }
 
   /* Audience */
   .audience-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    gap: 12px;
   }
 
   .audience-card {
-    padding: 24px;
-    border: 1px solid var(--g5);
-    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    box-shadow: var(--vds-shadow-xs);
+    transition: border-color .18s var(--vds-ease), box-shadow .18s var(--vds-ease), transform .18s var(--vds-ease);
+  }
+
+  .audience-card:hover {
+    border-color: var(--vds-border-strong);
+    box-shadow: var(--vds-shadow-sm);
+    transform: translateY(-2px);
   }
 
   .aud-icon {
-    font-size: 1.5rem;
-    color: var(--black);
-    margin-bottom: 14px;
-    line-height: 1;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--vds-radius-md);
+    background: var(--vds-brand-subtle);
+    color: var(--vds-brand-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
   }
 
   .audience-card h3 {
     font-size: 14px;
     font-weight: 600;
-    color: var(--black);
-    margin-bottom: 8px;
+    color: var(--vds-text-heading);
+    margin: 0 0 6px;
   }
 
   .audience-card p {
     font-size: 13px;
-    font-weight: 500;
-    color: var(--g2);
+    color: var(--vds-text-muted);
     line-height: 1.6;
+    margin: 0;
   }
 
   /* Contents list */
   .contents-list {
     display: flex;
     flex-direction: column;
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    overflow: hidden;
+    background: var(--vds-surface-raised);
   }
 
   .contents-row {
     display: grid;
-    grid-template-columns: 120px 16px 1fr;
-    align-items: baseline;
-    gap: 0 8px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--g5);
-    font-size: 14px;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--vds-border);
+    text-decoration: none;
+    color: inherit;
+    transition: background .15s var(--vds-ease);
   }
-  .contents-row:first-child { border-top: 1px solid var(--g5); }
 
-  .cr-title { font-weight: 600; color: var(--black); }
-  .cr-sep   { color: var(--g3); }
-  .cr-desc  { font-weight: 500; color: var(--g2); line-height: 1.5; }
+  .contents-row:last-child { border-bottom: none; }
 
-  /* Version badge */
-  .version-badge {
-    display: inline-block;
-    font-size: 12px;
+  .contents-row:hover {
+    background: var(--vds-surface-hovered);
+  }
+
+  .contents-row:focus-visible {
+    outline: 2px solid var(--vds-brand);
+    outline-offset: -2px;
+  }
+
+  .cr-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--vds-radius-md);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    color: var(--vds-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: background .15s var(--vds-ease), color .15s var(--vds-ease), border-color .15s var(--vds-ease);
+  }
+
+  .contents-row:hover .cr-icon {
+    background: var(--vds-brand-subtle);
+    border-color: var(--vds-brand-border);
+    color: var(--vds-brand-text);
+  }
+
+  .cr-main {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: baseline;
+    gap: 6px 16px;
+    min-width: 0;
+  }
+
+  .cr-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vds-text-heading);
+    transition: color .15s var(--vds-ease);
+  }
+
+  .contents-row:hover .cr-title {
+    color: var(--vds-brand-text);
+  }
+
+  .cr-desc {
+    font-size: 13px;
+    color: var(--vds-text-muted);
+    line-height: 1.5;
+  }
+
+  .cr-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .cr-group {
+    font-size: 11px;
     font-weight: 500;
     font-family: var(--mono);
-    color: var(--g1);
-    background: var(--g6);
-    border: 1px solid var(--g5);
-    border-radius: 100px;
-    padding: 6px 16px;
+    color: var(--vds-text-subtle);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-pill);
+    padding: 3px 10px;
   }
 
-  @media (max-width: 900px) {
+  .cr-arrow {
+    font-size: 0.95rem;
+    color: var(--vds-text-subtle);
+    transition: transform .15s var(--vds-ease), color .15s var(--vds-ease);
+  }
+
+  .contents-row:hover .cr-arrow {
+    color: var(--vds-brand-text);
+    transform: translateX(3px);
+  }
+
+  /* Ecosystem */
+  .eco-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .eco-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--vds-shadow-xs);
+    transition: border-color .18s var(--vds-ease), box-shadow .18s var(--vds-ease), transform .18s var(--vds-ease);
+  }
+
+  .eco-card:hover {
+    border-color: var(--vds-brand-border);
+    box-shadow: var(--vds-shadow-sm);
+    transform: translateY(-2px);
+  }
+
+  .eco-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .eco-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--vds-radius-md);
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    color: var(--vds-brand-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+
+  .eco-ext {
+    font-size: 1rem;
+    color: var(--vds-text-subtle);
+    transition: color .15s var(--vds-ease), transform .15s var(--vds-ease);
+  }
+
+  .eco-card:hover .eco-ext {
+    color: var(--vds-brand-text);
+    transform: translate(2px, -2px);
+  }
+
+  .eco-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .eco-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vds-text-heading);
+  }
+
+  .eco-domain {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--vds-brand-text);
+    margin-bottom: 4px;
+  }
+
+  .eco-desc {
+    font-size: 12.5px;
+    color: var(--vds-text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Version Card */
+  .version-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 26px;
+    background: var(--vds-surface-sunken);
+    border: 1px solid var(--vds-border);
+    border-radius: var(--vds-radius-xl);
+  }
+
+  .ver-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 560px;
+  }
+
+  .ver-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .version-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--mono);
+    color: var(--vds-brand-text-strong);
+    background: var(--vds-brand-subtle);
+    border: 1px solid var(--vds-brand-border);
+    border-radius: var(--vds-radius-pill);
+    padding: 4px 12px;
+  }
+
+  .ver-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--vds-brand);
+  }
+
+  .ver-date {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--vds-text-muted);
+  }
+
+  .ver-desc {
+    font-size: 13px;
+    color: var(--vds-text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .ver-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--vds-radius-pill);
+    background: var(--vds-surface-raised);
+    border: 1px solid var(--vds-border-strong);
+    color: var(--vds-text-heading);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: border-color .15s var(--vds-ease), color .15s var(--vds-ease), background .15s var(--vds-ease);
+  }
+
+  .ver-cta:hover {
+    border-color: var(--vds-brand);
+    color: var(--vds-brand-text);
+    background: var(--vds-brand-subtle);
+  }
+
+  @media (max-width: 1024px) {
     .audience-grid { grid-template-columns: repeat(2, 1fr); }
+    .eco-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 767px) {
-    .audience-grid { grid-template-columns: repeat(2, 1fr); }
-    .contents-row  { grid-template-columns: 1fr; }
-    .cr-sep { display: none; }
+    .intro-callout { flex-direction: column; gap: 14px; padding: 20px; }
+    .cr-main { grid-template-columns: 1fr; gap: 2px; }
+    .cr-group { display: none; }
+    .version-card { flex-direction: column; align-items: flex-start; }
+    .eco-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 480px) {
     .audience-grid { grid-template-columns: 1fr; }
