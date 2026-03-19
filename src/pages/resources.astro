@@ -528,10 +528,10 @@ const groups = ['Foundation', 'Voyadores Components', 'Third-party', 'Utilities'
 const totalFiles = categories.reduce((n, c) => n + c.files.length, 0);
 ---
 
-<BaseLayout title="CDN Files" activeSection="resources">
+<BaseLayout title="CDN files" activeSection="resources">
   <PageHeader
     eyebrow="Get Started — Develop"
-    title="CDN Files"
+    title="CDN files"
     description={`${totalFiles} files across ${categories.length} libraries, served from the Voyadores CDN. Copy any URL to reference it directly in your project.`}
   />
 
@@ -685,8 +685,8 @@ const totalFiles = categories.reduce((n, c) => n + c.files.length, 0);
   }
   .cdn-banner-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
   .cdn-label {
-    font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--g2); white-space: nowrap;
+    font-size: 12px; font-weight: 700;
+    color: var(--vds-text-muted); white-space: nowrap;
   }
   .cdn-url {
     font-family: var(--mono); font-size: 13px; color: var(--black);
@@ -700,13 +700,13 @@ const totalFiles = categories.reduce((n, c) => n + c.files.length, 0);
     white-space: nowrap; transition: border-color .12s, background .12s;
   }
   .copy-base-btn:hover { border-color: var(--g3); background: var(--g6); }
-  .copy-base-btn.copied { color: #077d55; border-color: #077d55; }
+  .copy-base-btn.copied { color: var(--vds-success-text); border-color: #077d55; }
 
   .cdn-note {
-    margin-top: 10px; font-size: 12px; color: var(--g2); line-height: 1.6;
+    margin-top: 10px; font-size: 12px; color: var(--vds-text-muted); line-height: 1.6;
   }
   .cdn-note code { font-family: var(--mono); font-size: 12px; color: var(--g1); }
-  .cdn-note em { font-style: normal; color: var(--brand); }
+  .cdn-note em { font-style: normal; color: var(--vds-brand-text); }
 
   /* Filter bar */
   .filter-bar {
@@ -717,7 +717,7 @@ const totalFiles = categories.reduce((n, c) => n + c.files.length, 0);
   }
   .search-icon {
     position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-    color: var(--g3); pointer-events: none;
+    color: var(--vds-text-subtle); pointer-events: none;
   }
   #searchInput {
     width: 100%; padding: 9px 12px 9px 36px;
@@ -726,24 +726,24 @@ const totalFiles = categories.reduce((n, c) => n + c.files.length, 0);
     background: var(--white); outline: none; transition: border-color .12s;
   }
   #searchInput:focus { border-color: var(--brand); }
-  #searchInput::placeholder { color: var(--g3); }
+  #searchInput::placeholder { color: var(--vds-text-subtle); }
 
   .type-tabs { display: flex; gap: 4px; }
   .tt {
     padding: 7px 16px; border-radius: 4px; border: 1px solid var(--g5);
     font-family: var(--font); font-size: 12px; font-weight: 600;
-    color: var(--g2); background: var(--white); cursor: pointer;
+    color: var(--vds-text-muted); background: var(--white); cursor: pointer;
     transition: border-color .12s, color .12s, background .12s;
   }
   .tt:hover { border-color: var(--g3); color: var(--black); }
   .tt--active { border-color: var(--black); color: var(--black); background: var(--g6); }
-  .tt--css.tt--active { border-color: #186ade; color: #186ade; background: rgba(24,106,222,.06); }
-  .tt--js.tt--active  { border-color: #f5c518; color: #70491c; background: rgba(245,197,24,.1); }
+  .tt--css.tt--active { border-color: #186ade; color: var(--vds-info-text); background: rgba(24,106,222,.06); }
+  .tt--js.tt--active  { border-color: #f5c518; color: var(--vds-brand-text-strong); background: rgba(245,197,24,.1); }
 
   /* Group headings */
   .group-heading {
-    font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--g2); margin-bottom: 16px; padding-bottom: 12px;
+    font-size: 12px; font-weight: 700;
+    color: var(--vds-text-muted); margin-bottom: 16px; padding-bottom: 12px;
     border-bottom: 1px solid var(--g5);
   }
 
@@ -762,10 +762,10 @@ const totalFiles = categories.reduce((n, c) => n + c.files.length, 0);
   }
   .cat-meta { flex: 1; min-width: 0; }
   .cat-meta h3 { font-size: 13px; font-weight: 600; color: var(--black); margin-bottom: 2px; }
-  .cat-meta p  { font-size: 12px; color: var(--g2); line-height: 1.4; }
+  .cat-meta p  { font-size: 12px; color: var(--vds-text-muted); line-height: 1.4; }
   .cat-count {
     font-size: 10px; font-weight: 700; font-family: var(--mono);
-    color: var(--g2); background: var(--g6); border: 1px solid var(--g5);
+    color: var(--vds-text-muted); background: var(--g6); border: 1px solid var(--g5);
     padding: 3px 8px; border-radius: 100px; white-space: nowrap;
   }
 
@@ -781,35 +781,34 @@ const totalFiles = categories.reduce((n, c) => n + c.files.length, 0);
   .file-row:hover { background: rgba(0,0,0,.015); }
 
   .type-badge {
-    font-family: var(--mono); font-size: 9px; font-weight: 700;
-    letter-spacing: .06em; text-transform: uppercase;
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
     padding: 2px 6px; border-radius: 3px; flex-shrink: 0;
   }
-  .type-css { background: rgba(24,106,222,.1); color: #186ade; }
-  .type-js  { background: rgba(245,197,24,.15); color: #70491c; }
+  .type-css { background: rgba(24,106,222,.1); color: var(--vds-info-text); }
+  .type-js  { background: rgba(245,197,24,.15); color: var(--vds-brand-text-strong); }
 
   .file-name {
     font-family: var(--mono); font-size: 12px; font-weight: 600;
     color: var(--black); white-space: nowrap; flex-shrink: 0;
   }
   .file-dir {
-    font-family: var(--mono); font-size: 11px; color: var(--g3);
+    font-family: var(--mono); font-size: 11px; color: var(--vds-text-subtle);
     flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
 
   .copy-url-btn {
     display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
-    font-family: var(--font); font-size: 11px; font-weight: 600; color: var(--g2);
+    font-family: var(--font); font-size: 11px; font-weight: 600; color: var(--vds-text-muted);
     padding: 5px 10px; border-radius: 3px; border: 1px solid var(--g5);
     background: var(--white); cursor: pointer;
     transition: border-color .1s, color .1s, background .1s; white-space: nowrap;
   }
   .copy-url-btn:hover { border-color: var(--g3); color: var(--black); background: var(--g6); }
-  .copy-url-btn.copied { color: #077d55; border-color: #077d55; background: rgba(7,125,85,.05); }
+  .copy-url-btn.copied { color: var(--vds-success-text); border-color: #077d55; background: rgba(7,125,85,.05); }
 
   /* No results */
   .no-results {
-    text-align: center; font-size: 13px; color: var(--g2); padding: 48px 0;
+    text-align: center; font-size: 13px; color: var(--vds-text-muted); padding: 48px 0;
   }
 
   @media (max-width: 640px) {

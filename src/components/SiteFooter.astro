@@ -1,4 +1,7 @@
 ---
+import logoLight from '../assets/brand/logo-light.svg?url&no-inline';
+import logoDark from '../assets/brand/logo-dark.svg?url&no-inline';
+
 interface Props {
   variant?: 'home' | 'docs';
 }
@@ -6,7 +9,7 @@ const { variant = 'docs' } = Astro.props;
 
 const columns = [
   {
-    heading: 'Design System',
+    heading: 'Design system',
     links: [
       { label: 'Introduction', href: '/introduction' },
       { label: 'Strategy', href: '/strategy' },
@@ -20,7 +23,7 @@ const columns = [
       { label: 'Color', href: '/color' },
       { label: 'Typography', href: '/typography' },
       { label: 'Logo', href: '/logo' },
-      { label: 'Language & Grammar', href: '/language-and-grammar' },
+      { label: 'Language and grammar', href: '/language-and-grammar' },
     ],
   },
   {
@@ -35,8 +38,8 @@ const columns = [
   {
     heading: 'Resources',
     links: [
-      { label: 'Figma Libraries', href: '/figma-libraries' },
-      { label: 'Developer Setup', href: '/get-started/develop/developer-setup' },
+      { label: 'Figma libraries', href: '/figma-libraries' },
+      { label: 'Developer setup', href: '/get-started/develop/developer-setup' },
       { label: 'Accessibility', href: '/get-started/design/accessibility' },
       { label: 'Iconography', href: '/iconography' },
     ],
@@ -48,23 +51,19 @@ const columns = [
   <div class="vds-footer-inner">
     <div class="vds-footer-top">
       <div class="vds-footer-brand">
-        <a href="/" class="vds-footer-logo" aria-label="Voyadores Design System Home">
-          <img class="vds-img-light" src="/images/voyadores-logo-combination-horizontal-light.svg" alt="Voyadores" width="136" height="32" />
-          <img class="vds-img-dark" src="/images/voyadores-logo-combination-horizontal-dark.svg" alt="Voyadores" width="136" height="32" />
+        <a href="/" class="vds-footer-logo" aria-label="Voyadores Design System home">
+          <img class="vds-img-light" src={logoLight} alt="Voyadores" width="143" height="28" loading="lazy" />
+          <img class="vds-img-dark" src={logoDark} alt="Voyadores" width="143" height="28" loading="lazy" />
         </a>
         <p class="vds-footer-mission">
-          A unified design language empowering Philippine MSMEs with software that starts easy and grows with you.
+          Design guidance, components, and assets for everyone building Voyadores.
         </p>
-        <div class="vds-footer-meta-row">
-          <span class="vds-footer-pill">v1.1.0</span>
-          <span class="vds-footer-tz">UTC+8 · Manila</span>
-        </div>
       </div>
 
       <div class="vds-footer-grid">
         {columns.map((col) => (
           <div class="vds-footer-col">
-            <h3 class="vds-footer-heading">{col.heading}</h3>
+            <h2 class="vds-footer-heading">{col.heading}</h2>
             <ul class="vds-footer-list">
               {col.links.map((link) => (
                 <li class="vds-footer-item">
@@ -92,16 +91,10 @@ const columns = [
     </div>
 
     <div class="vds-footer-bottom">
-      <div class="vds-footer-legal">
-        <span>© 2026 Voyadores™ · Built by <a href="https://nesv.ph" target="_blank" rel="noopener noreferrer" class="vds-footer-inline-link">NESV</a></span>
-        <span class="vds-footer-dot" aria-hidden="true">·</span>
-        <span class="vds-footer-dpo">DPO / DPS Registered</span>
-      </div>
-      <div class="vds-footer-bottom-right">
-        <a href="/resources" class="vds-footer-bottom-link">CDN Files</a>
-        <span class="vds-footer-dot" aria-hidden="true">·</span>
-        <span class="vds-footer-version">v1.1.0</span>
-      </div>
+      <span>© 2026 Voyadores™. Built by <a href="https://nesv.ph" target="_blank" rel="noopener noreferrer" class="vds-footer-inline-link">NESV</a></span>
+      <span>DPO / DPS Registered</span>
+      <a href="/resources" class="vds-footer-bottom-link">CDN files</a>
+      <span>Version 1.0</span>
     </div>
   </div>
 </footer>
@@ -130,14 +123,13 @@ const columns = [
   }
 
   .vds-footer--home .vds-footer-inner {
-    max-width: 1280px;
-    padding: 64px 32px 36px;
+    max-width: 1264px;
+    padding: 64px 32px 32px;
   }
 
   .vds-footer--docs .vds-footer-inner {
-    max-width: 1120px;
     margin: 0;
-    padding: 56px 56px 32px;
+    padding: 48px 48px 32px;
   }
 
   .vds-footer-top {
@@ -166,7 +158,7 @@ const columns = [
   }
 
   .vds-footer-logo:focus-visible {
-    outline: 2px solid var(--vds-brand);
+    outline: 2px solid var(--vds-focus);
     outline-offset: 4px;
   }
 
@@ -180,39 +172,11 @@ const columns = [
     margin: 0;
     padding: 0;
     font-family: var(--font);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 400;
     line-height: 1.6;
     color: var(--vds-text-muted);
     max-width: 300px;
-  }
-
-  .vds-footer-meta-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 2px;
-  }
-
-  .vds-footer-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 8px;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1.4;
-    color: var(--vds-brand-text-strong);
-    background: var(--vds-brand-subtle);
-    border: 1px solid var(--vds-brand-border);
-    border-radius: var(--vds-radius-pill);
-  }
-
-  .vds-footer-tz {
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--vds-text-subtle);
-    line-height: 1.2;
   }
 
   .vds-footer-grid {
@@ -232,11 +196,9 @@ const columns = [
     margin: 0;
     padding: 0;
     font-family: var(--font);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
     color: var(--vds-text-heading);
   }
 
@@ -253,7 +215,7 @@ const columns = [
     margin: 0;
     padding: 0;
     line-height: 1.4;
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .vds-footer-link {
@@ -263,7 +225,7 @@ const columns = [
     margin: 0;
     padding: 2px 0;
     font-family: var(--font);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 400;
     line-height: 1.4;
     color: var(--vds-text-muted);
@@ -277,7 +239,7 @@ const columns = [
   }
 
   .vds-footer-link:focus-visible {
-    outline: 2px solid var(--vds-brand);
+    outline: 2px solid var(--vds-focus);
     outline-offset: 2px;
     border-radius: var(--vds-radius-xs);
   }
@@ -298,26 +260,18 @@ const columns = [
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px 24px;
+    gap: 8px 32px;
     padding-top: 24px;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.4;
-    color: var(--vds-text-subtle);
-  }
-
-  .vds-footer-legal,
-  .vds-footer-bottom-right {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    color: var(--vds-text-muted);
   }
 
   .vds-footer-inline-link,
   .vds-footer-bottom-link {
     color: var(--vds-text-muted);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     font-weight: 500;
     transition: color 0.15s var(--vds-ease);
   }
@@ -328,32 +282,14 @@ const columns = [
     text-decoration: underline;
   }
 
-  .vds-footer-dot {
-    opacity: 0.45;
-  }
-
-  .vds-footer-version {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 7px;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--vds-text-muted);
-    background: var(--vds-surface);
-    border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-pill);
-  }
-
-  @media (max-width: 1023px) {
+  @media (max-width: 1100px) {
     .vds-footer-top {
       grid-template-columns: 1fr;
       gap: 36px;
     }
 
     .vds-footer--docs .vds-footer-inner {
-      padding: 48px 32px 28px;
+      padding: 48px 24px 32px;
     }
   }
 
@@ -361,7 +297,7 @@ const columns = [
     .vds-footer-inner,
     .vds-footer--home .vds-footer-inner,
     .vds-footer--docs .vds-footer-inner {
-      padding: 40px 20px 28px;
+      padding: 40px 16px 28px;
     }
 
     .vds-footer-grid {

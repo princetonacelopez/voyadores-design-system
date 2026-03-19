@@ -2,11 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 ---
-<BaseLayout title="File Upload" activeSection="components">
+<BaseLayout title="File upload" activeSection="components">
 
   <PageHeader
     eyebrow="Components / Others"
-    title="File Upload"
+    title="File upload"
     description="jQuery File Upload plugin with chunked uploads, progress tracking, image preview, and AJAX-based multi-file handling. Supports validation, drag-and-drop, and resumable uploads."
   />
 
@@ -162,19 +162,19 @@ $(function () {
   }
   .fu-drop-zone:hover, .fu-drop-zone.fu-drag-over { border-color: var(--brand); background: rgba(247,146,30,.04); }
   .fu-drop-zone input { display: none; }
-  .fu-drop-text { font-size: 13px; color: var(--g2); }
-  .fu-hint { font-size: 11px; color: var(--g3); }
+  .fu-drop-text { font-size: 13px; color: var(--vds-text-muted); }
+  .fu-hint { font-size: 11px; color: var(--vds-text-subtle); }
 
   .fu-list { display: flex; flex-direction: column; gap: 8px; }
   .fu-file-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--g5); border-radius: 6px; background: var(--white); }
   .fu-file-icon { font-size: 20px; line-height: 1; flex-shrink: 0; }
   .fu-file-info { flex: 1; min-width: 0; }
   .fu-file-name { display: block; font-size: 12px; font-weight: 600; color: var(--black); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .fu-file-size { display: block; font-size: 11px; color: var(--g3); }
+  .fu-file-size { display: block; font-size: 11px; color: var(--vds-text-subtle); }
   .fu-file-status { flex-shrink: 0; min-width: 80px; text-align: right; }
 
   .fu-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
-  .fu-badge-pending { background: var(--g5); color: var(--g2); }
+  .fu-badge-pending { background: var(--g5); color: var(--vds-text-muted); }
   .fu-badge-done { background: #dcfce7; color: #15803d; }
 
   .fu-mini-bar { width: 80px; height: 4px; background: var(--g5); border-radius: 99px; overflow: hidden; margin-left: auto; }

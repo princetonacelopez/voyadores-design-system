@@ -3,16 +3,16 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 ---
 
-<BaseLayout title="Code Branching Guidelines">
+<BaseLayout title="Code branching guidelines">
   <PageHeader
     eyebrow="Get Started — Develop"
-    title="Code Branching Guidelines"
+    title="Code branching guidelines"
     description="Naming conventions and compliance standards for managing Git branches across all NESV repositories."
   />
 
   <!-- Compliance Status -->
   <section class="sec">
-    <h2>Repository Compliance</h2>
+    <h2>Repository compliance</h2>
     <p class="body-text">To accurately measure compliance requirements, all repositories are assigned one of three statuses.</p>
 
     <div class="status-grid">
@@ -26,7 +26,7 @@ import PageHeader from '../../../components/PageHeader.astro';
       <div class="status-card status-card--partial">
         <div class="status-dot status-dot--partial"></div>
         <div class="status-body">
-          <h3>Partially Compliant</h3>
+          <h3>Partially compliant</h3>
           <p>Existing repositories can attain Partially Compliant status after following the convention over a reasonable amount of time.</p>
         </div>
       </div>
@@ -42,7 +42,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Branch Types -->
   <section class="sec">
-    <h2>Branch Types</h2>
+    <h2>Branch types</h2>
 
     <div class="branch-list">
 
@@ -69,7 +69,7 @@ import PageHeader from '../../../components/PageHeader.astro';
           </div>
           <div>
             <div class="branch-type-label">Change Branch</div>
-            <h3>Client Change Branch</h3>
+            <h3>Client change branch</h3>
           </div>
           <code class="branch-name-chip branch-name-chip--cc">CC-*</code>
         </div>
@@ -91,7 +91,7 @@ import PageHeader from '../../../components/PageHeader.astro';
           </div>
           <div>
             <div class="branch-type-label">Change Branch</div>
-            <h3>Internal Change Branch</h3>
+            <h3>Internal change branch</h3>
           </div>
           <code class="branch-name-chip branch-name-chip--ic">IC-*</code>
         </div>
@@ -109,7 +109,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Naming Convention -->
   <section class="sec">
-    <h2>Naming Convention</h2>
+    <h2>Naming convention</h2>
 
     <div class="naming-rules">
 
@@ -187,7 +187,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Branch Rules -->
   <section class="sec">
-    <h2>Branch Rules</h2>
+    <h2>Branch rules</h2>
 
     <div class="rules-list">
       <div class="rule-item">
@@ -277,7 +277,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     font-size: 13px; font-weight: 700; color: var(--black); margin-bottom: 6px;
   }
   .status-card p {
-    font-size: 12px; font-weight: 500; color: var(--g2); line-height: 1.6;
+    font-size: 12px; font-weight: 500; color: var(--vds-text-muted); line-height: 1.6;
   }
 
   /* ── Branch cards ────────────────────────────────────────────────────── */
@@ -296,13 +296,12 @@ import PageHeader from '../../../components/PageHeader.astro';
     flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
   }
-  .branch-icon--dev      { background: rgba(84,95,232,.1);  color: #3a44c8; }
-  .branch-icon--client   { background: rgba(7,125,85,.1);   color: #077d55; }
-  .branch-icon--internal { background: rgba(247,146,30,.1); color: #b8650a; }
+  .branch-icon--dev      { background: rgba(84,95,232,.1);  color: var(--vds-indigo-text); }
+  .branch-icon--client   { background: rgba(7,125,85,.1);   color: var(--vds-success-text); }
+  .branch-icon--internal { background: rgba(247,146,30,.1); color: var(--vds-brand-text-strong); }
 
   .branch-type-label {
-    font-size: 9px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--g2); margin-bottom: 2px;
+    font-size: 12px; font-weight: 700; color: var(--vds-text-muted); margin-bottom: 2px;
   }
 
   .branch-card-header h3 {
@@ -314,8 +313,8 @@ import PageHeader from '../../../components/PageHeader.astro';
     padding: 4px 10px; border-radius: 5px;
     background: var(--g6); border: 1px solid var(--g5); color: var(--g1);
   }
-  .branch-name-chip--cc { background: rgba(7,125,85,.08);   border-color: rgba(7,125,85,.2);   color: #077d55; }
-  .branch-name-chip--ic { background: rgba(247,146,30,.08); border-color: rgba(247,146,30,.25); color: #b8650a; }
+  .branch-name-chip--cc { background: rgba(7,125,85,.08);   border-color: rgba(7,125,85,.2);   color: var(--vds-success-text); }
+  .branch-name-chip--ic { background: rgba(247,146,30,.08); border-color: rgba(247,146,30,.25); color: var(--vds-brand-text-strong); }
 
   .branch-desc {
     font-size: 13px; font-weight: 500; color: var(--g1); line-height: 1.6;
@@ -327,8 +326,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     padding: 12px 14px;
   }
   .branch-sub-label {
-    font-size: 10px; font-weight: 700; letter-spacing: .07em;
-    text-transform: uppercase; color: var(--g2); margin-bottom: 8px;
+    font-size: 12px; font-weight: 700; color: var(--vds-text-muted); margin-bottom: 8px;
   }
   .branch-sub-list {
     padding-left: 16px; display: flex; flex-direction: column; gap: 4px; list-style: disc;
@@ -374,14 +372,13 @@ import PageHeader from '../../../components/PageHeader.astro';
   }
 
   .fmt-badge {
-    flex-shrink: 0; font-size: 9px; font-weight: 700; letter-spacing: .07em;
-    text-transform: uppercase; padding: 2px 7px; border-radius: 3px;
+    flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 3px;
   }
-  .fmt-badge--format  { background: rgba(84,95,232,.1);  color: #3a44c8; }
-  .fmt-badge--example { background: rgba(7,125,85,.1);   color: #077d55; }
+  .fmt-badge--format  { background: rgba(84,95,232,.1);  color: var(--vds-indigo-text); }
+  .fmt-badge--example { background: rgba(7,125,85,.1);   color: var(--vds-success-text); }
 
   .fmt-desc {
-    font-size: 12px; font-weight: 500; color: var(--g2);
+    font-size: 12px; font-weight: 500; color: var(--vds-text-muted);
   }
 
   .example-pill {
@@ -390,17 +387,16 @@ import PageHeader from '../../../components/PageHeader.astro';
     border-radius: 5px; padding: 6px 12px; margin-top: 4px;
   }
   .example-pill-label {
-    font-size: 9px; font-weight: 700; letter-spacing: .07em;
-    text-transform: uppercase; color: var(--g3);
+    font-size: 12px; font-weight: 700; color: var(--vds-text-subtle);
   }
 
   .branch-tag {
     font-family: var(--mono); font-size: 12px; font-weight: 700;
     padding: 3px 10px; border-radius: 4px;
   }
-  .branch-tag--dev { background: rgba(84,95,232,.1);  color: #3a44c8; border: 1px solid rgba(84,95,232,.2); }
-  .branch-tag--cc  { background: rgba(7,125,85,.1);   color: #077d55; border: 1px solid rgba(7,125,85,.2); }
-  .branch-tag--ic  { background: rgba(247,146,30,.1); color: #b8650a; border: 1px solid rgba(247,146,30,.25); }
+  .branch-tag--dev { background: rgba(84,95,232,.1);  color: var(--vds-indigo-text); border: 1px solid rgba(84,95,232,.2); }
+  .branch-tag--cc  { background: rgba(7,125,85,.1);   color: var(--vds-success-text); border: 1px solid rgba(7,125,85,.2); }
+  .branch-tag--ic  { background: rgba(247,146,30,.1); color: var(--vds-brand-text-strong); border: 1px solid rgba(247,146,30,.25); }
 
   /* ── Branch rules ────────────────────────────────────────────────────── */
   .rules-list {
@@ -421,6 +417,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   }
 
   .rule-item p {
+    margin: 0;
     font-size: 13px; font-weight: 500; color: var(--g1); line-height: 1.6;
   }
 
@@ -431,8 +428,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   }
 
   .flow-label {
-    font-size: 10px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--g2); margin-bottom: 16px;
+    font-size: 12px; font-weight: 700; color: var(--vds-text-muted); margin-bottom: 16px;
   }
 
   .flow-track {
@@ -443,18 +439,17 @@ import PageHeader from '../../../components/PageHeader.astro';
     font-family: var(--mono); font-size: 11px; font-weight: 700;
     padding: 6px 12px; border-radius: 5px; white-space: nowrap;
   }
-  .flow-node--dev   { background: rgba(84,95,232,.1); color: #3a44c8; border: 1px solid rgba(84,95,232,.25); }
-  .flow-node--major { background: rgba(7,125,85,.1);  color: #077d55; border: 1px solid rgba(7,125,85,.25); }
-  .flow-node--build { background: rgba(247,146,30,.1); color: #b8650a; border: 1px solid rgba(247,146,30,.3); }
+  .flow-node--dev   { background: rgba(84,95,232,.1); color: var(--vds-indigo-text); border: 1px solid rgba(84,95,232,.25); }
+  .flow-node--major { background: rgba(7,125,85,.1);  color: var(--vds-success-text); border: 1px solid rgba(7,125,85,.25); }
+  .flow-node--build { background: rgba(247,146,30,.1); color: var(--vds-brand-text-strong); border: 1px solid rgba(247,146,30,.3); }
 
-  .flow-arrow { color: var(--g3); display: flex; align-items: center; }
+  .flow-arrow { color: var(--vds-text-subtle); display: flex; align-items: center; }
 
   .flow-arrow--back {
-    display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--g3);
+    display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--vds-text-subtle);
   }
   .flow-arrow-label {
-    font-size: 9px; font-weight: 600; letter-spacing: .05em;
-    text-transform: uppercase; color: var(--g2);
+    font-size: 12px; font-weight: 600; color: var(--vds-text-muted);
   }
 
   /* ── Responsive ──────────────────────────────────────────────────────── */

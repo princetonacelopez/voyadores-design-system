@@ -83,6 +83,7 @@ const filters = [
   </div>
 
   <!-- Directory Grid -->
+  <h2 class="vds-sr-only">All documentation</h2>
   <div id="doc-grid" class="docs-grid">
     {allDocs.map(d => (
       <a
@@ -95,7 +96,6 @@ const filters = [
           <span class="dc-icon" aria-hidden="true">
             <i class={`vi-regular ${d.icon}`}></i>
           </span>
-          <i class="vi-regular vi-arrow-right dc-arrow" aria-hidden="true"></i>
         </div>
         <h3 class="dc-title">{d.label}</h3>
         <p class="dc-desc">{d.desc}</p>
@@ -223,7 +223,6 @@ const filters = [
   .pill-n {
     font-family: var(--mono);
     font-size: 10.5px;
-    opacity: 0.75;
   }
 
   .dir-live-count {
@@ -249,21 +248,19 @@ const filters = [
     padding: 20px;
     background: var(--vds-surface-raised);
     border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-xl);
+    border-radius: var(--vds-radius-lg);
     text-decoration: none;
     color: inherit;
-    box-shadow: var(--vds-shadow-xs);
-    transition: border-color .18s var(--vds-ease), box-shadow .18s var(--vds-ease), transform .18s var(--vds-ease);
+    transition: border-color .15s var(--vds-ease), background-color .15s var(--vds-ease);
   }
 
   .doc-card:hover {
     border-color: var(--vds-brand-border);
-    box-shadow: var(--vds-shadow-md);
-    transform: translateY(-2px);
+    background: var(--vds-surface-hovered);
   }
 
   .doc-card:focus-visible {
-    outline: 2px solid var(--vds-brand);
+    outline: 2px solid var(--vds-focus);
     outline-offset: 2px;
   }
 
@@ -287,11 +284,6 @@ const filters = [
     font-size: 1.1rem;
   }
 
-  .dc-arrow {
-    font-size: 0.9rem;
-    color: var(--vds-text-subtle);
-    transition: transform .15s var(--vds-ease), color .15s var(--vds-ease);
-  }
   .doc-card:hover .dc-arrow {
     color: var(--vds-brand-text);
     transform: translateX(3px);

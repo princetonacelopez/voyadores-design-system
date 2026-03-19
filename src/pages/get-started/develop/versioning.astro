@@ -12,7 +12,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Version Anatomy -->
   <section class="sec">
-    <h2>Version Anatomy</h2>
+    <h2>Version anatomy</h2>
     <p class="body-text">A software version is an identifier of the currentness of a software. NESV follows a versioning system with four numeric parts, each representing a distinct level of change.</p>
 
     <!-- Visual version display -->
@@ -43,7 +43,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Part definitions -->
   <section class="sec">
-    <h2>Version Parts</h2>
+    <h2>Version parts</h2>
 
     <div class="parts-list">
 
@@ -59,7 +59,7 @@ import PageHeader from '../../../components/PageHeader.astro';
             <span class="part-badge part-badge--major">Major</span>
             <code class="part-format">X.0.0.0</code>
           </div>
-          <h3>Major Version</h3>
+          <h3>Major version</h3>
           <p>The first numeric part of the version. It identifies the main version of the software and is dictated by changes requested and approved by the client. It usually contains additional features and/or significant changes in an existing feature.</p>
           <div class="part-tags">
             <span class="part-tag">Client-driven</span>
@@ -81,7 +81,7 @@ import PageHeader from '../../../components/PageHeader.astro';
             <span class="part-badge part-badge--minor">Minor</span>
             <code class="part-format">0.X.0.0</code>
           </div>
-          <h3>Minor Version</h3>
+          <h3>Minor version</h3>
           <p>The second numeric part of the version. Minor versions also originate from changes requested and approved by the client. They can contain features and/or feature modifications, but these changes often stem from an existing feature.</p>
           <div class="part-tags">
             <span class="part-tag">Client-driven</span>
@@ -103,7 +103,7 @@ import PageHeader from '../../../components/PageHeader.astro';
             <span class="part-badge part-badge--release">Release</span>
             <code class="part-format">0.0.X.0</code>
           </div>
-          <h3>Release Version</h3>
+          <h3>Release version</h3>
           <p>The third numeric part of the version. Release updates originate from the development team's release cycle. It is an incremental progression.</p>
           <div class="part-tags">
             <span class="part-tag">Dev team driven</span>
@@ -124,7 +124,7 @@ import PageHeader from '../../../components/PageHeader.astro';
             <span class="part-badge part-badge--build">Build</span>
             <code class="part-format">0.0.0.X</code>
           </div>
-          <h3>Build Version</h3>
+          <h3>Build version</h3>
           <p>The last part of the version. It usually denotes that an update has been made to the build but does not contain significant additions or feature changes — rather, corrections or improvements to the build.</p>
           <div class="part-tags">
             <span class="part-tag">Corrections</span>
@@ -164,7 +164,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   }
 
   .version-sep {
-    font-size: 40px; font-weight: 300; color: var(--g3);
+    font-size: 40px; font-weight: 300; color: var(--vds-text-subtle);
     line-height: 1; margin-bottom: 22px; font-family: var(--mono);
   }
 
@@ -178,19 +178,18 @@ import PageHeader from '../../../components/PageHeader.astro';
     border: 2px solid transparent; min-width: 72px; text-align: center;
   }
 
-  .version-part--major .version-num { color: #3a44c8; background: rgba(84,95,232,.1); border-color: rgba(84,95,232,.2); }
-  .version-part--minor .version-num { color: #077d55; background: rgba(7,125,85,.1);  border-color: rgba(7,125,85,.2);  }
-  .version-part--release .version-num { color: #b8650a; background: rgba(247,146,30,.12); border-color: rgba(247,146,30,.25); }
-  .version-part--build .version-num { color: #d91f11; background: rgba(217,31,17,.08); border-color: rgba(217,31,17,.18); }
+  .version-part--major .version-num { color: var(--vds-indigo-text); background: rgba(84,95,232,.1); border-color: rgba(84,95,232,.2); }
+  .version-part--minor .version-num { color: var(--vds-success-text); background: rgba(7,125,85,.1);  border-color: rgba(7,125,85,.2);  }
+  .version-part--release .version-num { color: var(--vds-brand-text-strong); background: rgba(247,146,30,.12); border-color: rgba(247,146,30,.25); }
+  .version-part--build .version-num { color: var(--vds-danger-text); background: rgba(217,31,17,.08); border-color: rgba(217,31,17,.18); }
 
   .version-part-label {
-    font-size: 10px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase;
+    font-size: 12px; font-weight: 700;
   }
-  .version-part--major   .version-part-label { color: #3a44c8; }
-  .version-part--minor   .version-part-label { color: #077d55; }
-  .version-part--release .version-part-label { color: #b8650a; }
-  .version-part--build   .version-part-label { color: #d91f11; }
+  .version-part--major   .version-part-label { color: var(--vds-indigo-text); }
+  .version-part--minor   .version-part-label { color: var(--vds-success-text); }
+  .version-part--release .version-part-label { color: var(--vds-brand-text-strong); }
+  .version-part--build   .version-part-label { color: var(--vds-danger-text); }
 
   /* ── Parts list ──────────────────────────────────────────────────────── */
   .parts-list { display: flex; flex-direction: column; }
@@ -215,12 +214,12 @@ import PageHeader from '../../../components/PageHeader.astro';
   .part-indicator--build   { background: rgba(217,31,17,.08); border: 2px solid rgba(217,31,17,.2);  }
 
   .part-pos {
-    font-size: 8px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+    font-size: 8px; font-weight: 800;
   }
-  .part-indicator--major   .part-pos { color: #3a44c8; }
-  .part-indicator--minor   .part-pos { color: #077d55; }
-  .part-indicator--release .part-pos { color: #b8650a; }
-  .part-indicator--build   .part-pos { color: #d91f11; }
+  .part-indicator--major   .part-pos { color: var(--vds-indigo-text); }
+  .part-indicator--minor   .part-pos { color: var(--vds-success-text); }
+  .part-indicator--release .part-pos { color: var(--vds-brand-text-strong); }
+  .part-indicator--build   .part-pos { color: var(--vds-danger-text); }
 
   .part-connector {
     flex: 1; width: 2px; background: var(--g5); margin: 4px 0;
@@ -236,16 +235,15 @@ import PageHeader from '../../../components/PageHeader.astro';
   }
 
   .part-badge {
-    font-size: 10px; font-weight: 800; letter-spacing: .05em;
-    text-transform: uppercase; padding: 3px 10px; border-radius: 4px;
+    font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 4px;
   }
-  .part-badge--major   { background: rgba(84,95,232,.12);  color: #3a44c8; }
-  .part-badge--minor   { background: rgba(7,125,85,.12);   color: #077d55; }
-  .part-badge--release { background: rgba(247,146,30,.15); color: #b8650a; }
-  .part-badge--build   { background: rgba(217,31,17,.1);   color: #d91f11; }
+  .part-badge--major   { background: rgba(84,95,232,.12);  color: var(--vds-indigo-text); }
+  .part-badge--minor   { background: rgba(7,125,85,.12);   color: var(--vds-success-text); }
+  .part-badge--release { background: rgba(247,146,30,.15); color: var(--vds-brand-text-strong); }
+  .part-badge--build   { background: rgba(217,31,17,.1);   color: var(--vds-danger-text); }
 
   .part-format {
-    font-family: var(--mono); font-size: 13px; color: var(--g2);
+    font-family: var(--mono); font-size: 13px; color: var(--vds-text-muted);
     background: var(--g6); border: 1px solid var(--g5);
     padding: 2px 8px; border-radius: 4px;
   }
@@ -263,7 +261,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   .part-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 
   .part-tag {
-    font-size: 11px; font-weight: 500; color: var(--g2);
+    font-size: 11px; font-weight: 500; color: var(--vds-text-muted);
     background: var(--g6); border: 1px solid var(--g5);
     padding: 3px 10px; border-radius: 100px;
   }

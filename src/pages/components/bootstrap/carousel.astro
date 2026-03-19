@@ -26,21 +26,21 @@ import PageHeader from '../../../components/PageHeader.astro';
             <div class="carousel-item active">
               <div style="height:200px;background:linear-gradient(135deg,#f7921e,#fcca91);display:flex;align-items:center;justify-content:center">
                 <div class="carousel-caption d-block" style="position:static;padding:0;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)">
-                  <h5>Slide One</h5><p>Primary brand gradient</p>
+                  <p class="h5">Slide One</p><p>Primary brand gradient</p>
                 </div>
               </div>
             </div>
             <div class="carousel-item">
               <div style="height:200px;background:linear-gradient(135deg,#186ade,#545fe8);display:flex;align-items:center;justify-content:center">
                 <div class="carousel-caption d-block" style="position:static;padding:0;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)">
-                  <h5>Slide Two</h5><p>Info / blue gradient</p>
+                  <p class="h5">Slide Two</p><p>Info / blue gradient</p>
                 </div>
               </div>
             </div>
             <div class="carousel-item">
               <div style="height:200px;background:linear-gradient(135deg,#077d55,#16a163);display:flex;align-items:center;justify-content:center">
                 <div class="carousel-caption d-block" style="position:static;padding:0;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)">
-                  <h5>Slide Three</h5><p>Success / green gradient</p>
+                  <p class="h5">Slide Three</p><p>Success / green gradient</p>
                 </div>
               </div>
             </div>
@@ -140,7 +140,7 @@ el.addEventListener('slid.bs.carousel', event =&gt; {
   /* Sections */
   .csec { margin-bottom: 72px; scroll-margin-top: 24px; }
   .csec-desc {
-    font-size: 13px; font-weight: 400; color: var(--g2);
+    font-size: 13px; font-weight: 400; color: var(--vds-text-muted);
     line-height: 1.7; margin-bottom: 20px;
   }
   .csec-desc code {
@@ -167,14 +167,13 @@ el.addEventListener('slid.bs.carousel', event =&gt; {
     border-bottom: 1px solid #2a2a2a; padding: 0 16px;
   }
   .cb-tab {
-    font-family: var(--mono); font-size: 11px; font-weight: 500;
-    letter-spacing: .04em; text-transform: uppercase;
-    color: #666; background: none; border: none;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    color: var(--vds-text-subtle); background: none; border: none;
     padding: 10px 14px; border-bottom: 2px solid transparent;
     transition: color .12s, border-color .12s;
   }
   .cb-tab:hover  { color: #ccc; }
-  .cb-tab.is-on  { color: var(--brand); border-bottom-color: var(--brand); }
+  .cb-tab.is-on  { color: var(--vds-brand-text); border-bottom-color: var(--brand); }
   .code-block pre { margin: 0; padding: 20px 24px; overflow-x: auto; }
   .code-block code {
     font-family: var(--mono); font-size: 12.5px;

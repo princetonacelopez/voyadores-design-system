@@ -3,16 +3,16 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 ---
 
-<BaseLayout title="Changelog Guidelines">
+<BaseLayout title="Changelog guidelines">
   <PageHeader
     eyebrow="Get Started — Internal"
-    title="Changelog Guidelines"
+    title="Changelog guidelines"
     description="Standards for creating and structuring Changelogs across change request development cycles."
   />
 
   <!-- Definition and Objective -->
   <section class="sec">
-    <h2>Definition and Objective</h2>
+    <h2>Definition and objective</h2>
 
     <div class="def-cards">
       <div class="def-card def-card--def">
@@ -146,14 +146,14 @@ import PageHeader from '../../../components/PageHeader.astro';
       <div class="body-step">
         <div class="body-step-num">1</div>
         <div class="body-step-content">
-          <h4>Main Software Requirement</h4>
+          <h3>Main software requirement</h3>
           <p>Describe the main software requirement specification in a sentence. Provide a short but concise description containing the main objective and general behavior of the change.</p>
         </div>
       </div>
       <div class="body-step">
         <div class="body-step-num">2</div>
         <div class="body-step-content">
-          <h4>Breakdown</h4>
+          <h3>Breakdown</h3>
           <p>Specify the breakdown of the main requirement in the Changelog body. It should be bulleted with detailed instruction to group changes respectively and quantify them. Each item should be organized by change type:</p>
         </div>
       </div>
@@ -217,7 +217,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Status Reference -->
   <section class="sec">
-    <h2>Status Reference</h2>
+    <h2>Status reference</h2>
     <div class="status-table">
       {[
         { status: 'INC',    color: 'inc',    label: 'Incomplete',  desc: 'The changelog is still being written and is not yet ready for review or development.' },
@@ -256,15 +256,12 @@ import PageHeader from '../../../components/PageHeader.astro';
     padding: 20px 22px; border-radius: 8px; border: 1px solid var(--g5);
     background: var(--white);
   }
-  .def-card--def { border-left: 3px solid var(--brand); }
-  .def-card--obj  { border-left: 3px solid #186ade; }
 
   .def-card-label {
-    font-size: 9px; font-weight: 800; letter-spacing: .1em;
-    text-transform: uppercase; margin-bottom: 10px;
+    font-size: 12px; font-weight: 800; margin-bottom: 10px;
   }
-  .def-card--def .def-card-label { color: var(--brand); }
-  .def-card--obj  .def-card-label { color: #186ade; }
+  .def-card--def .def-card-label { color: var(--vds-brand-text); }
+  .def-card--obj  .def-card-label { color: var(--vds-info-text); }
 
   .def-card p {
     font-size: 13px; font-weight: 500; color: var(--g1); line-height: 1.7;
@@ -277,7 +274,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     padding-left: 18px; list-style: disc;
     display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px;
   }
-  .def-card li { font-size: 13px; font-weight: 500; color: var(--g2); line-height: 1.5; }
+  .def-card li { font-size: 13px; font-weight: 500; color: var(--vds-text-muted); line-height: 1.5; }
 
   /* ── Type block ──────────────────────────────────────────────────────── */
   .type-block {
@@ -294,11 +291,10 @@ import PageHeader from '../../../components/PageHeader.astro';
   }
 
   .type-badge {
-    font-size: 9px; font-weight: 800; letter-spacing: .07em;
-    text-transform: uppercase; padding: 3px 9px; border-radius: 4px;
+    font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 4px;
   }
-  .type-badge--standard   { background: rgba(7,125,85,.1);  color: #077d55; }
-  .type-badge--custom     { background: rgba(84,95,232,.1); color: #3a44c8; }
+  .type-badge--standard   { background: rgba(7,125,85,.1);  color: var(--vds-success-text); }
+  .type-badge--custom     { background: rgba(84,95,232,.1); color: var(--vds-indigo-text); }
 
   .type-desc {
     font-size: 13px; font-weight: 500; color: var(--g1); line-height: 1.6;
@@ -319,8 +315,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   .structure-item:last-child { border-bottom: none; }
 
   .structure-key {
-    font-size: 11px; font-weight: 700; color: var(--g2);
-    text-transform: uppercase; letter-spacing: .06em;
+    font-size: 12px; font-weight: 700; color: var(--vds-text-muted);
     padding-top: 2px;
   }
   .structure-val {
@@ -334,10 +329,10 @@ import PageHeader from '../../../components/PageHeader.astro';
     font-size: 9px; font-weight: 800; letter-spacing: .07em;
     padding: 2px 8px; border-radius: 3px;
   }
-  .status-pill--inc    { background: rgba(217,31,17,.1);   color: #d91f11; }
-  .status-pill--tbd    { background: rgba(127,127,127,.1); color: var(--g2); }
-  .status-pill--active { background: rgba(247,146,30,.12); color: #b8650a; }
-  .status-pill--done   { background: rgba(7,125,85,.1);    color: #077d55; }
+  .status-pill--inc    { background: rgba(217,31,17,.1);   color: var(--vds-danger-text); }
+  .status-pill--tbd    { background: rgba(127,127,127,.1); color: var(--vds-text-muted); }
+  .status-pill--active { background: rgba(247,146,30,.12); color: var(--vds-brand-text-strong); }
+  .status-pill--done   { background: rgba(7,125,85,.1);    color: var(--vds-success-text); }
 
   /* ── Format block ────────────────────────────────────────────────────── */
   .format-block {
@@ -350,12 +345,11 @@ import PageHeader from '../../../components/PageHeader.astro';
   .format-row-item--examples { align-items: flex-start; }
 
   .fmt-badge {
-    flex-shrink: 0; font-size: 9px; font-weight: 700; letter-spacing: .07em;
-    text-transform: uppercase; padding: 2px 7px; border-radius: 3px;
+    flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 3px;
     margin-top: 1px;
   }
-  .fmt-badge--format  { background: rgba(84,95,232,.1);  color: #3a44c8; }
-  .fmt-badge--example { background: rgba(7,125,85,.1);   color: #077d55; }
+  .fmt-badge--format  { background: rgba(84,95,232,.1);  color: var(--vds-indigo-text); }
+  .fmt-badge--example { background: rgba(7,125,85,.1);   color: var(--vds-success-text); }
 
   .format-block code {
     font-family: var(--mono); font-size: 12px; color: var(--g1);
@@ -377,12 +371,12 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   .body-step-num {
     flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
-    background: var(--brand); color: var(--white);
+    background: var(--brand); color: #161616;
     display: flex; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 700; margin-top: 2px;
   }
 
-  .body-step-content h4 {
+  .body-step-content h3 {
     font-size: 14px; font-weight: 700; color: var(--black); margin-bottom: 6px;
   }
   .body-step-content p {
@@ -402,21 +396,19 @@ import PageHeader from '../../../components/PageHeader.astro';
   }
 
   .change-type-badge {
-    display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .06em;
-    text-transform: uppercase; padding: 3px 9px; border-radius: 4px; margin-bottom: 8px;
+    display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 4px; margin-bottom: 8px;
   }
-  .change-type-badge--visible    { background: rgba(7,125,85,.1);   color: #077d55; }
-  .change-type-badge--nonvisible { background: rgba(84,95,232,.1);  color: #3a44c8; }
+  .change-type-badge--visible    { background: rgba(7,125,85,.1);   color: var(--vds-success-text); }
+  .change-type-badge--nonvisible { background: rgba(84,95,232,.1);  color: var(--vds-indigo-text); }
 
   .change-type-desc {
-    font-size: 12px; font-weight: 500; color: var(--g2); line-height: 1.5;
+    font-size: 12px; font-weight: 500; color: var(--vds-text-muted); line-height: 1.5;
   }
 
   .change-type-structure { padding: 14px 16px; }
 
   .structure-label {
-    font-size: 9px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--g3); margin-bottom: 10px;
+    font-size: 12px; font-weight: 700; color: var(--vds-text-subtle); margin-bottom: 10px;
   }
 
   /* ── Tree ────────────────────────────────────────────────────────────── */
@@ -427,13 +419,13 @@ import PageHeader from '../../../components/PageHeader.astro';
   .tree-row--l2 { padding-left: 16px; }
   .tree-row--l3 { padding-left: 32px; }
 
-  .tree-icon { font-size: 10px; color: var(--g3); flex-shrink: 0; margin-top: 2px; }
+  .tree-icon { font-size: 10px; color: var(--vds-text-subtle); flex-shrink: 0; margin-top: 2px; }
   .tree-label { font-size: 12px; font-weight: 600; color: var(--black); line-height: 1.5; }
   .tree-label--ui { font-weight: 400; color: var(--g1); }
-  .tree-label--ui em { font-style: italic; color: var(--g2); }
+  .tree-label--ui em { font-style: italic; color: var(--vds-text-muted); }
 
   .change-type-note {
-    font-size: 12px; font-weight: 500; color: var(--g2); line-height: 1.6;
+    font-size: 12px; font-weight: 500; color: var(--vds-text-muted); line-height: 1.6;
     padding: 10px 12px; background: var(--g6); border-radius: 4px;
     border: 1px solid var(--g5);
   }
@@ -457,7 +449,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     font-size: 13px; font-weight: 600; color: var(--black);
   }
   .status-desc {
-    font-size: 12px; font-weight: 500; color: var(--g2); line-height: 1.5;
+    font-size: 12px; font-weight: 500; color: var(--vds-text-muted); line-height: 1.5;
   }
 
   /* ── Responsive ──────────────────────────────────────────────────────── */

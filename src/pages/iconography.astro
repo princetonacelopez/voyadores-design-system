@@ -143,12 +143,12 @@ const totalSvgIcons = svgSets.reduce((n, s) => n + s.icons.length, 0);
   <PageHeader
     eyebrow="Iconography"
     title="Iconography"
-    description={`The Voyadores icon system includes a ${totalIcons}-icon font in Regular and Solid weights, plus ${totalSvgIcons} SVG and PNG asset icons for banks, agencies, locations, and file types.`}
+    description={`The Voyadores icon system includes a ${totalIcons.toLocaleString('en-PH')}-icon font in Regular and Solid weights, plus ${totalSvgIcons} SVG and PNG asset icons for banks, agencies, locations, and file types.`}
   />
 
   <!-- Stats -->
   <div class="stats-row">
-    <div class="stat"><span class="stat-n">{totalIcons}+</span><span class="stat-l">Icon Font Icons</span></div>
+    <div class="stat"><span class="stat-n">{totalIcons.toLocaleString('en-PH')}</span><span class="stat-l">Icon Font Icons</span></div>
     <div class="stat"><span class="stat-n">2</span><span class="stat-l">Weights (Regular &amp; Solid)</span></div>
     <div class="stat"><span class="stat-n">{totalSvgIcons}</span><span class="stat-l">SVG / PNG Assets</span></div>
     <div class="stat"><span class="stat-n">{svgSets.length}</span><span class="stat-l">Asset Sets</span></div>
@@ -156,7 +156,7 @@ const totalSvgIcons = svgSets.reduce((n, s) => n + s.icons.length, 0);
 
   <!-- Usage -->
   <section class="sec">
-    <h2>Icon Font — Usage</h2>
+    <h2>Icon font — Usage</h2>
     <div class="code-card">
       <div class="code-head">
         <span class="code-lang">HTML</span>
@@ -174,7 +174,7 @@ const totalSvgIcons = svgSets.reduce((n, s) => n + s.icons.length, 0);
 
   <!-- Searchable Icon Font Grid -->
   <section class="sec">
-    <h2 id="all-icons-title">All Icons — Regular</h2>
+    <h2 id="all-icons-title">All icons — Regular</h2>
 
     <div class="sticky-toolbar">
       <div class="icon-tabs" role="tablist" aria-label="Icon weight">
@@ -201,7 +201,7 @@ const totalSvgIcons = svgSets.reduce((n, s) => n + s.icons.length, 0);
 
   <!-- SVG / PNG Asset Icons -->
   <section class="sec">
-    <h2>SVG Icon Sets</h2>
+    <h2>SVG icon sets</h2>
     <p class="sec-body">
       Asset icons are served from the CDN and used directly as <code>&lt;img&gt;</code> tags or background images.
       Click <strong>Copy URL</strong> to copy the full CDN path, or <strong>Download</strong> to save the file.

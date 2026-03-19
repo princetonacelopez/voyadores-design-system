@@ -69,16 +69,16 @@ const otherTools = [
 ];
 ---
 
-<BaseLayout title="Developer Setup">
+<BaseLayout title="Developer setup">
   <PageHeader
     eyebrow="Get Started — Develop"
-    title="Developer Setup"
+    title="Developer setup"
     description="Everything you need to set up a local development environment for Voyadores projects. Install the bundled tools first, then the individual tools."
   />
 
   <!-- Setup Bundle Download -->
   <section class="sec">
-    <h2>Setup Bundle</h2>
+    <h2>Setup bundle</h2>
     <p class="body-text">The setup bundle contains the core tools required for local development. Download and run each installer in the order listed below.</p>
 
     <div class="download-banner">
@@ -117,7 +117,7 @@ const otherTools = [
 
   <!-- Other Required Tools -->
   <section class="sec">
-    <h2>Other Required Tools</h2>
+    <h2>Other required tools</h2>
     <p class="body-text">Install these tools separately. Most are available as free downloads from their official sites.</p>
 
     <div class="tools-list">
@@ -141,7 +141,7 @@ const otherTools = [
 
   <!-- Install Order -->
   <section class="sec">
-    <h2>Recommended Install Order</h2>
+    <h2>Recommended install order</h2>
     <div class="order-list">
       {[
         { n: '1', label: 'Download and extract the Setup Bundle ZIP' },
@@ -189,7 +189,7 @@ const otherTools = [
 
   .download-icon {
     flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px;
-    background: var(--brand); color: var(--white);
+    background: var(--brand); color: #161616;
     display: flex; align-items: center; justify-content: center;
   }
 
@@ -197,14 +197,14 @@ const otherTools = [
     font-size: 14px; font-weight: 700; color: var(--black); margin-bottom: 3px;
   }
   .download-meta {
-    font-size: 12px; font-weight: 500; color: var(--g2);
+    font-size: 12px; font-weight: 500; color: var(--vds-text-muted);
   }
 
   .download-btn {
     display: inline-flex; align-items: center; gap: 7px;
     font-family: var(--font); font-size: 13px; font-weight: 700;
     padding: 10px 20px; border-radius: 6px;
-    background: var(--brand); color: var(--white);
+    background: var(--brand); color: #161616;
     text-decoration: none; flex-shrink: 0;
     transition: background .15s;
   }
@@ -232,14 +232,13 @@ const otherTools = [
 
   .bundle-type {
     flex-shrink: 0; margin-top: 3px;
-    font-size: 9px; font-weight: 800; letter-spacing: .07em;
-    text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+    font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 3px;
     white-space: nowrap;
   }
-  .bundle-type--purple { background: rgba(121,82,179,.1);  color: #7952b3; }
-  .bundle-type--red    { background: rgba(217,31,17,.1);   color: #d91f11; }
-  .bundle-type--blue   { background: rgba(24,106,222,.1);  color: #186ade; }
-  .bundle-type--teal   { background: rgba(22,123,125,.1);  color: #167b7d; }
+  .bundle-type--purple { background: rgba(121,82,179,.1);  color: var(--vds-purple-text); }
+  .bundle-type--red    { background: rgba(217,31,17,.1);   color: var(--vds-danger-text); }
+  .bundle-type--blue   { background: rgba(24,106,222,.1);  color: var(--vds-info-text); }
+  .bundle-type--teal   { background: rgba(22,123,125,.1);  color: var(--vds-teal-text); }
 
   .bundle-body { flex: 1; min-width: 0; }
 
@@ -253,7 +252,7 @@ const otherTools = [
 
   .bundle-note {
     display: inline-flex; align-items: center; gap: 5px;
-    margin-top: 8px; font-size: 11px; font-weight: 600; color: #b8650a;
+    margin-top: 8px; font-size: 11px; font-weight: 600; color: var(--vds-brand-text-strong);
     background: rgba(247,146,30,.1); border: 1px solid rgba(247,146,30,.25);
     padding: 3px 10px; border-radius: 4px;
   }
@@ -271,7 +270,7 @@ const otherTools = [
     flex-shrink: 0; width: 34px; height: 34px; border-radius: 8px;
     background: var(--g6); border: 1px solid var(--g5);
     display: flex; align-items: center; justify-content: center;
-    color: var(--g2); margin-top: 2px;
+    color: var(--vds-text-muted); margin-top: 2px;
   }
 
   .tool-body { flex: 1; min-width: 0; }
@@ -286,7 +285,7 @@ const otherTools = [
 
   .tool-link {
     display: inline-flex; align-items: center; gap: 4px;
-    font-size: 11px; font-weight: 600; color: var(--brand);
+    font-size: 11px; font-weight: 600; color: var(--vds-brand-text);
     text-decoration: none;
     transition: opacity .12s;
   }
@@ -311,7 +310,7 @@ const otherTools = [
 
   .order-n {
     flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
-    background: var(--brand); color: var(--white);
+    background: var(--brand); color: #161616;
     display: flex; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 700; font-family: var(--mono);
   }

@@ -4,37 +4,31 @@ import PageHeader from '../components/PageHeader.astro';
 
 const principles = [
   {
-    n: '01',
-    icon: 'vi-sparkle',
+    icon: 'vi-check-circle',
     title: 'Simple',
     body: 'We cut complexity at every layer. Language is plain, interfaces are clean, and flows are direct. MSME owners and their teams should never need a manual to use what we build.',
   },
   {
-    n: '02',
     icon: 'vi-bolt',
     title: 'Modern',
     body: 'Voyadores looks and feels contemporary—not trendy. We adopt conventions that are proven and accessible, while staying ahead of the tools our users\' competitors are using.',
   },
   {
-    n: '03',
     icon: 'vi-rocket-launch',
     title: 'Empowering',
     body: 'Every feature is designed to give Philippine businesses more control, more confidence, and more time. We succeed when our users feel capable and unstoppable.',
   },
   {
-    n: '04',
     icon: 'vi-chat',
     title: 'Conversational yet professional',
     body: 'Our voice is warm and direct—like a knowledgeable colleague, not a corporate manual. We speak clearly, avoid jargon, and respect the intelligence of every user.',
   },
   {
-    n: '05',
     icon: 'vi-target',
     title: 'Solution-focused',
     body: 'We lead with what users can do, not what the system does. Error messages point to fixes. Empty states suggest next steps. Every touchpoint moves the user forward.',
   },
   {
-    n: '06',
     icon: 'vi-globe',
     title: 'Culturally aware',
     body: 'We design for the Philippine context—local formats for dates, currency, and addresses; inclusive language that reflects the diversity of the communities we serve.',
@@ -52,7 +46,7 @@ const values = [
 <BaseLayout title="Strategy" activeSection="strategy">
   <PageHeader
     eyebrow="Strategy"
-    title="Brand Strategy"
+    title="Brand strategy"
     description="The thinking behind Voyadores—the voice, principles, and values that inform every design and content decision we make."
   />
 
@@ -60,15 +54,11 @@ const values = [
 
     <!-- Brand Attributes -->
     <section class="sec">
-      <div class="sec-hd">
-        <h2>Brand Attributes</h2>
-        <span class="sec-pill">01 – 06</span>
-      </div>
+      <h2>Brand attributes</h2>
       <div class="principles-grid">
         {principles.map(p => (
           <article class="principle-card">
             <div class="p-top">
-              <span class="p-num">{p.n}</span>
               <span class="p-icon" aria-hidden="true">
                 <i class={`vi-regular ${p.icon}`}></i>
               </span>
@@ -82,7 +72,7 @@ const values = [
 
     <!-- Brand Values -->
     <section class="sec">
-      <h2>Brand Values</h2>
+      <h2>Brand values</h2>
       <div class="values-grid">
         {values.map(v => (
           <div class="value-card">
@@ -99,15 +89,7 @@ const values = [
     <!-- Flagship Mission Quote -->
     <section class="sec">
       <div class="mission-card">
-        <span class="crosshair ch-tl" aria-hidden="true"></span>
-        <span class="crosshair ch-tr" aria-hidden="true"></span>
-        <span class="crosshair ch-bl" aria-hidden="true"></span>
-        <span class="crosshair ch-br" aria-hidden="true"></span>
-
-        <div class="mission-eyebrow">
-          <span class="mission-dot" aria-hidden="true"></span>
-          Our Mission
-        </div>
+        <div class="mission-eyebrow">Our Mission</div>
         <blockquote class="mission-quote">
           “We empower Philippine MSMEs with the tools, language, and interfaces they need to grow—simple
           enough for day one, powerful enough for the long run.”
@@ -127,16 +109,6 @@ const values = [
 
   .sec { margin-bottom: 60px; }
 
-  .sec-hd {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 14px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid var(--vds-border);
-  }
-
   .sec h2 {
     font-size: 20px;
     font-weight: 600;
@@ -145,23 +117,6 @@ const values = [
     margin: 0 0 22px;
     padding-bottom: 14px;
     border-bottom: 1px solid var(--vds-border);
-  }
-
-  .sec-hd h2 {
-    margin: 0;
-    padding: 0;
-    border: none;
-  }
-
-  .sec-pill {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--vds-brand-text);
-    background: var(--vds-brand-subtle);
-    border: 1px solid var(--vds-brand-border);
-    border-radius: var(--vds-radius-pill);
-    padding: 3px 10px;
   }
 
   /* Principles 2-column grid */
@@ -177,15 +132,7 @@ const values = [
     padding: 24px;
     background: var(--vds-surface-raised);
     border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-xl);
-    box-shadow: var(--vds-shadow-xs);
-    transition: border-color .18s var(--vds-ease), box-shadow .18s var(--vds-ease), transform .18s var(--vds-ease);
-  }
-
-  .principle-card:hover {
-    border-color: var(--vds-border-strong);
-    box-shadow: var(--vds-shadow-sm);
-    transform: translateY(-2px);
+    border-radius: var(--vds-radius-lg);
   }
 
   .p-top {
@@ -195,20 +142,6 @@ const values = [
     margin-bottom: 16px;
   }
 
-  .p-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 24px;
-    padding: 0 10px;
-    border-radius: var(--vds-radius-pill);
-    background: var(--vds-brand-subtle);
-    border: 1px solid var(--vds-brand-border);
-    color: var(--vds-brand-text);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-  }
 
   .p-icon {
     font-size: 1.15rem;
@@ -241,14 +174,7 @@ const values = [
     padding: 22px;
     background: var(--vds-surface-raised);
     border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-xl);
-    box-shadow: var(--vds-shadow-xs);
-    transition: border-color .18s var(--vds-ease), box-shadow .18s var(--vds-ease);
-  }
-
-  .value-card:hover {
-    border-color: var(--vds-border-strong);
-    box-shadow: var(--vds-shadow-sm);
+    border-radius: var(--vds-radius-lg);
   }
 
   .val-icon {
@@ -278,69 +204,23 @@ const values = [
     margin: 0;
   }
 
-  /* Flagship Mission Quote — Deep Marine Navy Blueprint Card */
+  /* Flagship Mission Quote — Solid Brand Navy Card */
   .mission-card {
     position: relative;
-    padding: 44px 48px;
-    background:
-      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1px, transparent 0),
-      linear-gradient(135deg, #06476c 0%, #04324d 100%);
-    background-size: 22px 22px, 100% 100%;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: var(--vds-radius-2xl);
-    box-shadow: var(--vds-shadow-md);
+    padding: 40px 44px;
+    background: #06476c;
+    border: 1px solid #06476c;
+    border-radius: var(--vds-radius-lg);
     overflow: hidden;
   }
 
-  .mission-card::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 5px;
-    background: #f7921e;
-  }
-
-  /* Architectural corner crosshairs */
-  .crosshair {
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    pointer-events: none;
-    opacity: 0.45;
-  }
-  .crosshair::before,
-  .crosshair::after {
-    content: '';
-    position: absolute;
-    background: #fcca91;
-  }
-  .crosshair::before { left: 6px; top: 0; width: 1px; height: 14px; }
-  .crosshair::after  { top: 6px; left: 0; height: 1px; width: 14px; }
-  .ch-tl { top: 16px; left: 20px; }
-  .ch-tr { top: 16px; right: 20px; }
-  .ch-bl { bottom: 16px; left: 20px; }
-  .ch-br { bottom: 16px; right: 20px; }
 
   .mission-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: #fcca91;
-    margin-bottom: 18px;
-  }
-
-  .mission-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #f7921e;
+    margin-bottom: 16px;
   }
 
   .mission-quote {

@@ -69,7 +69,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Colored rows / active state -->
   <div class="csec">
-    <h2 class="csec-heading">Colored Rows &amp; Active State</h2>
+    <h2 class="csec-heading">Colored rows &amp; active state</h2>
     <p class="csec-desc">Apply contextual color classes to <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code>, or <code>&lt;th&gt;</code> via <code>.table-{'{color}'}</code>. Use <code>.table-active</code> for a selected highlight.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="flex-direction:column;align-items:stretch">
@@ -138,7 +138,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Striped columns (BS 5.2+) -->
   <div class="csec">
-    <h2 class="csec-heading">Striped Columns</h2>
+    <h2 class="csec-heading">Striped columns</h2>
     <p class="csec-desc">New in Bootstrap 5.2 — <code>.table-striped-columns</code> stripes alternating <em>columns</em> instead of rows.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="flex-direction:column;align-items:stretch">
@@ -167,7 +167,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Frozen / Sticky header -->
   <div class="csec">
-    <h2 class="csec-heading">Frozen Header</h2>
+    <h2 class="csec-heading">Frozen header</h2>
     <p class="csec-desc">Add <code>.table-freeze</code> to the table and <code>.row-freeze</code> to the <code>thead tr</code> to freeze the header row while the body scrolls. Wrap in a height-limited <code>.table-responsive</code>.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="flex-direction:column;align-items:stretch;padding:0">
@@ -233,7 +233,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Frozen first column -->
   <div class="csec">
-    <h2 class="csec-heading">Frozen Column</h2>
+    <h2 class="csec-heading">Frozen column</h2>
     <p class="csec-desc">Add <code>.table-freeze</code> to the table and <code>.col-freeze</code> to each <code>th</code> / <code>td</code> in the first column to lock it while scrolling horizontally.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="flex-direction:column;align-items:stretch;padding:0">
@@ -304,7 +304,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Frozen header + frozen column -->
   <div class="csec">
-    <h2 class="csec-heading">Frozen Header + Column</h2>
+    <h2 class="csec-heading">Frozen header + column</h2>
     <p class="csec-desc">Combine <code>.row-freeze</code> on the header row and <code>.col-freeze</code> on the first column for a fully locked corner. The corner cell needs no extra class — the theme handles stacking order automatically.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="flex-direction:column;align-items:stretch;padding:0">
@@ -381,7 +381,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     margin: 0 0 8px; letter-spacing: -.01em;
   }
   .csec-desc {
-    font-size: 13px; font-weight: 400; color: var(--g2);
+    font-size: 13px; font-weight: 400; color: var(--vds-text-muted);
     line-height: 1.7; margin-bottom: 20px;
   }
   .csec-desc code {
@@ -426,14 +426,13 @@ import PageHeader from '../../../components/PageHeader.astro';
     border-bottom: 1px solid #2a2a2a; padding: 0 16px;
   }
   .cb-tab {
-    font-family: var(--mono); font-size: 11px; font-weight: 500;
-    letter-spacing: .04em; text-transform: uppercase;
-    color: #666; background: none; border: none;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    color: var(--vds-text-subtle); background: none; border: none;
     padding: 10px 14px; border-bottom: 2px solid transparent;
     transition: color .12s, border-color .12s;
   }
   .cb-tab:hover  { color: #ccc; }
-  .cb-tab.is-on  { color: var(--brand); border-bottom-color: var(--brand); }
+  .cb-tab.is-on  { color: var(--vds-brand-text); border-bottom-color: var(--brand); }
   .code-block pre { margin: 0; padding: 20px 24px; overflow-x: auto; }
   .code-block code {
     font-family: var(--mono); font-size: 12.5px;

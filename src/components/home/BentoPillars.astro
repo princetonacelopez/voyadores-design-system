@@ -1,706 +1,231 @@
 ---
-const orangeSwatches = ['#fcf3e8', '#fae1c5', '#fcca91', '#f9b361', '#f7921e', '#a35f10', '#794509', '#432403'];
-const neutralSwatches = ['#f5f5f5', '#e4e4e7', '#c4c4c8', '#888888', '#52504c', '#393939', '#272727', '#161616'];
+import ShellIcon from '../ShellIcon.astro';
 
-const sampleIcons = [
-  'vi-home',
-  'vi-users',
-  'vi-wallet',
-  'vi-chart-bar',
-  'vi-receipt',
-  'vi-calendar',
-  'vi-settings',
-  'vi-shield-check',
-  'vi-bell',
-  'vi-search',
+const ramps = [
+  ['#fcf3e8', '#fae1c5', '#fcca91', '#f9b361', '#f7921e', '#a35f10', '#794509', '#432403'],
 ];
+const accents = [
+  { name: 'Navy', hex: '#06476c' },
+  { name: 'Success', hex: '#077d55' },
+  { name: 'Info', hex: '#186ade' },
+  { name: 'Danger', hex: '#d91f11' },
+];
+const icons = [
+  'home', 'users', 'wallet', 'chart-bar', 'receipt', 'calendar',
+  'settings', 'shield-check', 'bell', 'search', 'truck', 'credit-card',
+  'briefcase', 'clock', 'map-pin', 'chat', 'package', 'megaphone',
+] as const;
 ---
 
-<section id="system" class="vh-band vh-band--surface">
+<section class="vh-band" aria-labelledby="system-title">
   <div class="vh-container">
-    <div class="vh-section-head vh-section-head--center">
-      <p class="vh-section-eyebrow">Core Architecture</p>
-      <h2 class="vh-section-title">Discover the system powering Voyadores</h2>
-      <p class="vh-section-desc">
-        Foundations, components, icons, and writing standards engineered together as one cohesive
-        toolkit for product teams.
-      </p>
-    </div>
+    <h2 id="system-title" class="vh-h2">Explore the system</h2>
 
-    <div class="vh-bento">
-      <!-- Row 1: Color (5) + Typography (3) + Brand Blueprint Navy Anchor (4) -->
-      <a href="/color" class="vh-tile vh-tile--color">
-        <div class="vh-tile-head">
-          <span class="vh-icon-chip" aria-hidden="true">
-            <i class="vi-regular vi-palette"></i>
-          </span>
-          <span class="vh-tile-arrow" aria-hidden="true">
-            <i class="vi-regular vi-arrow-up-right"></i>
-          </span>
+    <div class="tiles">
+      <a href="/color" class="tile tile--wide">
+        <div class="art art--color" aria-hidden="true">
+          <div class="ramp">{ramps[0].map((hex) => <span style={`background:${hex}`} />)}</div>
+          <div class="accents">{accents.map((a) => <span style={`background:${a.hex}`} />)}</div>
         </div>
-        <h3 class="vh-tile-title">Color &amp; Tokens</h3>
-        <p class="vh-tile-desc">Luminous Orange, warm neutrals, and WCAG-verified semantic roles for light and dark themes.</p>
-        <div class="vh-swatch-panel">
-          <div class="vh-swatch-bar">
-            {orangeSwatches.map((hex) => <span style={`background:${hex}`}></span>)}
-          </div>
-          <div class="vh-swatch-bar">
-            {neutralSwatches.map((hex) => <span style={`background:${hex}`}></span>)}
-          </div>
-          <div class="vh-role-chips">
-            <span class="vh-role-chip vh-role-chip--brand">Brand</span>
-            <span class="vh-role-chip vh-role-chip--success">Success</span>
-            <span class="vh-role-chip vh-role-chip--info">Info</span>
-            <span class="vh-role-chip vh-role-chip--danger">Danger</span>
-          </div>
-        </div>
+        <h3>Color</h3>
+        <p>Luminous Orange, Brand Navy, neutrals, and status colors, each with its CSS token.</p>
       </a>
 
-      <a href="/typography" class="vh-tile vh-tile--type">
-        <div class="vh-tile-head">
-          <span class="vh-icon-chip" aria-hidden="true">
-            <i class="vi-regular vi-book"></i>
-          </span>
-          <span class="vh-tile-arrow" aria-hidden="true">
-            <i class="vi-regular vi-arrow-up-right"></i>
-          </span>
-        </div>
-        <h3 class="vh-tile-title">Typography</h3>
-        <div class="vh-type-specimen">Aa</div>
-        <div class="vh-type-list">
-          <span><strong>Lexend</strong> · Primary UI</span>
-          <span><strong>Urbanist</strong> · Alt sans</span>
-          <span><code>Chivo Mono</code> · Tokens</span>
-        </div>
+      <a href="/typography" class="tile">
+        <div class="art art--type" aria-hidden="true">Aa</div>
+        <h3>Typography</h3>
+        <p>Lexend for the interface, Chivo Mono for code, with sizes and weights.</p>
       </a>
 
-      <div class="vh-tile vh-tile--blueprint">
-        <span class="vh-tick vh-tick--tl" aria-hidden="true">+</span>
-        <span class="vh-tick vh-tick--tr" aria-hidden="true">+</span>
-        <span class="vh-tick vh-tick--bl" aria-hidden="true">+</span>
-        <span class="vh-tick vh-tick--br" aria-hidden="true">+</span>
-
-        <div class="vh-blueprint-top">
-          <span class="vh-blueprint-label">Official Brand Blueprint</span>
-          <img
-            src="/images/voyadores-logo-combination-horizontal-dark.svg"
-            alt="Voyadores logo"
-            class="vh-blueprint-logo"
-          />
-        </div>
-
-        <p class="vh-blueprint-quote">
-          Simple enough for day one, powerful enough for the long run.
-        </p>
-
-        <div class="vh-blueprint-links">
-          <a href="/logo" class="vh-blueprint-link">
-            <span>Logo assets</span>
-            <i class="vi-regular vi-arrow-right" aria-hidden="true"></i>
-          </a>
-          <a href="/strategy" class="vh-blueprint-link vh-blueprint-link--ghost">
-            <span>Strategy</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Row 2: Components (4) + Iconography (4) + Content & Illustrations (4) -->
-      <a href="/components" class="vh-tile vh-tile--components">
-        <div class="vh-tile-head">
-          <span class="vh-icon-chip" aria-hidden="true">
-            <i class="vi-regular vi-puzzle"></i>
-          </span>
-          <span class="vh-tile-arrow" aria-hidden="true">
-            <i class="vi-regular vi-arrow-up-right"></i>
-          </span>
-        </div>
-        <h3 class="vh-tile-title">Components</h3>
-        <p class="vh-tile-desc">46 Bootstrap&nbsp;5.3 and custom UI component guides with live demos.</p>
-        <div class="vh-wireframe" aria-hidden="true">
-          <div class="vh-wf-row">
-            <span class="vh-wf-btn vh-wf-btn--solid">Save changes</span>
-            <span class="vh-wf-btn">Cancel</span>
-            <span class="vh-wf-badge">Stable</span>
-          </div>
-          <div class="vh-wf-row">
-            <div class="vh-wf-input">juan@voyadores.com</div>
-            <div class="vh-wf-toggle"><span></span></div>
-          </div>
-        </div>
-      </a>
-
-      <a href="/iconography" class="vh-tile vh-tile--icons">
-        <div class="vh-tile-head">
-          <span class="vh-icon-chip" aria-hidden="true">
-            <i class="vi-regular vi-grid-2"></i>
-          </span>
-          <span class="vh-tile-arrow" aria-hidden="true">
-            <i class="vi-regular vi-arrow-up-right"></i>
-          </span>
-        </div>
-        <h3 class="vh-tile-title">Iconography</h3>
-        <p class="vh-tile-desc">1,361 glyphs in regular and solid styles via Voyadores-Icon font.</p>
-        <div class="vh-icon-grid" aria-hidden="true">
-          {sampleIcons.map((cls) => (
-            <span class="vh-icon-cell">
-              <i class={`vi-regular ${cls}`}></i>
+      <a href="/components" class="tile">
+        <div class="art art--parts" aria-hidden="true">
+          <div class="part-card">
+            <span class="part-label">Employee email</span>
+            <span class="part-input">juan@voyadores.com</span>
+            <span class="part-row">
+              <span class="part-switch"></span>
+              <span class="part-text">Send payslips by email</span>
             </span>
-          ))}
-        </div>
-      </a>
-
-      <div class="vh-tile vh-tile--content">
-        <div class="vh-tile-head">
-          <span class="vh-icon-chip" aria-hidden="true">
-            <i class="vi-regular vi-edit"></i>
-          </span>
-          <div class="vh-dual-links">
-            <a href="/language-and-grammar">Voice</a>
-            <a href="/illustrations">Art</a>
+            <span class="part-row part-row--end">
+              <span class="part-btn">Cancel</span>
+              <span class="part-btn part-btn--main">Save changes</span>
+            </span>
           </div>
         </div>
-        <h3 class="vh-tile-title">Content &amp; Illustrations</h3>
-        <div class="vh-content-preview">
-          <div class="vh-content-rules">
-            <span class="vh-rule-pill">Clear &amp; direct</span>
-            <div class="vh-rule-lines">
-              <span style="width:94%"></span>
-              <span style="width:72%"></span>
-              <span style="width:84%"></span>
-            </div>
-          </div>
-          <img
-            src="/images/illustrations/inventory.svg"
-            alt="Voyadores isometric inventory illustration"
-            class="vh-content-art"
-            loading="lazy"
-          />
-        </div>
-      </div>
-    </div>
-
-    <div class="vh-bento-cta">
-      <a href="/color" class="vh-btn vh-btn--primary">
-        <span>Explore Foundations</span>
-        <i class="vi-regular vi-arrow-right" aria-hidden="true"></i>
+        <h3>Components</h3>
+        <p>46 guides to Bootstrap 5.3 components and plugins, with live demos and code.</p>
       </a>
-      <a href="/documentation" class="vh-btn vh-btn--outline">
-        <span>View Documentation</span>
+
+      <a href="/iconography" class="tile tile--wide">
+        <div class="art art--icons" aria-hidden="true">
+          {icons.map((name) => <ShellIcon name={name} size={32} />)}
+        </div>
+        <h3>Iconography</h3>
+        <p>The Voyadores icon font in regular and solid styles. Search it and copy the class.</p>
+      </a>
+
+      <a href="/language-and-grammar" class="tile tile--wide">
+        <div class="art art--words" aria-hidden="true">
+          <span class="word word--no"><b>Don’t</b>Invalid input. Error 422.</span>
+          <span class="word word--yes"><b>Do</b>Enter a 12-digit TIN, like 123-456-789-000.</span>
+        </div>
+        <h3>Language and grammar</h3>
+        <p>Voice, capitalization, and local formats for names, dates, addresses, and pesos.</p>
+      </a>
+
+      <a href="/illustrations" class="tile">
+        <div class="art art--illustration">
+          <img src="/images/illustrations/inventory.svg" alt="" width="320" height="220" loading="lazy" decoding="async" />
+        </div>
+        <h3>Illustrations</h3>
+        <p>Isometric artwork for modules, empty states, and onboarding.</p>
       </a>
     </div>
   </div>
 </section>
 
 <style>
-  .vh-bento {
+  .tiles {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 48px 24px;
   }
 
-  .vh-tile {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 26px;
-    border-radius: 22px;
-    background: var(--vds-surface-raised, #ffffff);
-    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.12));
-    text-decoration: none;
-    overflow: hidden;
-    transition: border-color 180ms ease,
-      transform 200ms var(--vds-ease, cubic-bezier(0.25, 1, 0.5, 1)),
-      box-shadow 200ms ease;
-  }
-
-  a.vh-tile:hover {
-    border-color: var(--vds-border-strong, rgba(29, 26, 22, 0.28));
-    transform: translateY(-2px);
-    box-shadow: var(--vds-shadow-sm, 0 8px 22px rgba(24, 18, 10, 0.06));
-  }
-
-  .vh-tile--color      { grid-column: span 5; }
-  .vh-tile--type       { grid-column: span 3; }
-  .vh-tile--blueprint  { grid-column: span 4; }
-  .vh-tile--components { grid-column: span 4; }
-  .vh-tile--icons      { grid-column: span 4; }
-  .vh-tile--content    { grid-column: span 4; }
-
-  .vh-tile-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-    gap: 10px;
-  }
-
-  .vh-icon-chip {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: #23211e;
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-
-  :global([data-theme='dark']) .vh-icon-chip {
-    background: #35322e;
-    color: #f9b361;
-  }
-
-  .vh-tile-arrow {
-    color: var(--vds-text-subtle, #6e6a65);
-    font-size: 16px;
-    transition: transform 160ms var(--vds-ease, cubic-bezier(0.25, 1, 0.5, 1)), color 160ms ease;
-  }
-
-  a.vh-tile:hover .vh-tile-arrow {
-    color: var(--vds-brand-text, #a35f10);
-    transform: translate(2px, -2px);
-  }
-
-  .vh-tile-title {
-    margin: 0 0 8px;
-    font-family: var(--font, 'Lexend', sans-serif);
-    font-size: 1.2rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--vds-text-heading, #181614);
-    line-height: 1.25;
-  }
-
-  .vh-tile-desc {
-    margin: 0 0 20px;
-    font-size: 0.875rem;
-    line-height: 1.55;
-    color: var(--vds-text-muted, #52504c);
-  }
-
-  /* ── Color Tile ── */
-  .vh-swatch-panel {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 14px;
-    border-radius: 14px;
-    background: var(--vds-surface-sunken, #f6f5f3);
-    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
-  }
-
-  .vh-swatch-bar {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 4px;
-    height: 28px;
-  }
-
-  .vh-swatch-bar span {
-    border-radius: 5px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-  }
-
-  .vh-role-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 2px;
-  }
-
-  .vh-role-chip {
-    padding: 3px 9px;
-    border-radius: var(--vds-radius-pill, 9999px);
-    font-size: 11px;
-    font-weight: 600;
-  }
-
-  .vh-role-chip--brand   { background: var(--vds-brand-subtle, #fcf3e8); color: var(--vds-brand-text, #a35f10); }
-  .vh-role-chip--success { background: var(--vds-success-subtle, #c7ebd1); color: var(--vds-success-text, #075e45); }
-  .vh-role-chip--info    { background: var(--vds-info-subtle, #d4e4fa); color: var(--vds-info-text, #0d4ea6); }
-  .vh-role-chip--danger  { background: var(--vds-danger-subtle, #fadcd9); color: var(--vds-danger-text, #a1160a); }
-
-  /* ── Typography Tile ── */
-  .vh-type-specimen {
-    font-family: var(--font, 'Lexend', sans-serif);
-    font-size: 4.5rem;
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -0.05em;
-    color: var(--vds-text-heading, #181614);
-    margin: 4px 0 18px;
-  }
-
-  .vh-type-list {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 12.5px;
-    color: var(--vds-text-muted, #52504c);
-    padding-top: 12px;
-    border-top: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
-  }
-
-  .vh-type-list strong {
-    color: var(--vds-text-heading, #181614);
-    font-weight: 600;
-  }
-
-  .vh-type-list code {
-    font-family: var(--mono, 'Chivo Mono', monospace);
-    font-size: 11.5px;
-    color: var(--vds-brand-text, #a35f10);
-  }
-
-  /* ── Brand Blueprint Navy Anchor ── */
-  .vh-tile--blueprint {
-    background-color: #06476c;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
-    background-size: 28px 28px;
-    border-color: rgba(6, 71, 108, 0.9);
-    color: #ffffff;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .vh-tick {
-    position: absolute;
-    font-family: var(--mono, 'Chivo Mono', monospace);
-    font-size: 13px;
-    line-height: 1;
-    color: rgba(249, 179, 97, 0.55);
-    pointer-events: none;
-  }
-  .vh-tick--tl { top: 12px; left: 14px; }
-  .vh-tick--tr { top: 12px; right: 14px; }
-  .vh-tick--bl { bottom: 12px; left: 14px; }
-  .vh-tick--br { bottom: 12px; right: 14px; }
-
-  .vh-blueprint-top {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding-top: 8px;
-  }
-
-  .vh-blueprint-label {
-    font-family: var(--mono, 'Chivo Mono', monospace);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #f9b361;
-  }
-
-  .vh-blueprint-logo {
-    max-width: 196px;
-    height: auto;
+  .tile {
+    grid-column: span 2;
     display: block;
+    border-radius: var(--vds-radius-lg);
+    text-decoration: none;
+  }
+  .tile--wide { grid-column: span 3; }
+
+  .tile:focus-visible { outline-offset: 6px; }
+
+  .tile h3 {
+    margin: 20px 0 4px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.01em;
+    color: var(--vds-text-heading);
   }
 
-  .vh-blueprint-quote {
+  .tile p {
     margin: 0;
-    font-size: 1.05rem;
-    font-weight: 500;
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.92);
-    max-width: 24ch;
+    max-width: 52ch;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--vds-text-muted);
   }
 
-  .vh-blueprint-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+  @media (hover: hover) {
+    .tile:hover h3 {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
   }
 
-  .vh-blueprint-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 14px;
-    border-radius: var(--vds-radius-pill, 9999px);
-    background: #f7921e;
-    color: #18120a;
-    font-size: 12.5px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 150ms ease, transform 150ms ease;
-  }
-
-  .vh-blueprint-link:hover {
-    background: #f9b361;
-    transform: translateY(-1px);
-  }
-
-  .vh-blueprint-link--ghost {
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-  }
-
-  .vh-blueprint-link--ghost:hover {
-    background: rgba(255, 255, 255, 0.18);
-  }
-
-  /* ── Components Wireframe Tile ── */
-  .vh-wireframe {
-    margin-top: auto;
-    padding: 16px;
-    border-radius: 14px;
-    background: var(--vds-surface-sunken, #f6f5f3);
-    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .vh-wf-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .vh-wf-btn {
-    height: 30px;
-    padding: 0 12px;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
-    font-size: 11.5px;
-    font-weight: 600;
-    border: 1px solid var(--vds-border-strong, rgba(29, 26, 22, 0.18));
-    background: var(--vds-surface-raised, #fff);
-    color: var(--vds-text, #272727);
-  }
-
-  .vh-wf-btn--solid {
-    background: var(--vds-text-heading, #181614);
-    border-color: var(--vds-text-heading, #181614);
-    color: var(--vds-surface, #ffffff);
-  }
-
-  .vh-wf-badge {
-    margin-left: auto;
-    padding: 3px 8px;
-    border-radius: 9999px;
-    font-size: 10.5px;
-    font-weight: 600;
-    background: var(--vds-success-subtle, #c7ebd1);
-    color: var(--vds-success-text, #075e45);
-  }
-
-  .vh-wf-input {
-    flex: 1;
-    height: 32px;
-    padding: 0 10px;
-    border-radius: 6px;
-    border: 1px solid var(--vds-border-strong, rgba(29, 26, 22, 0.16));
-    background: var(--vds-surface-raised, #fff);
-    display: flex;
-    align-items: center;
-    font-size: 11.5px;
-    color: var(--vds-text-subtle, #6e6a65);
-    white-space: nowrap;
+  .art {
+    box-sizing: border-box;
+    height: 288px;
     overflow: hidden;
-    text-overflow: ellipsis;
+    border-radius: var(--vds-radius-lg);
+    background: var(--vds-surface-sunken);
   }
+  :global([data-theme='dark']) .art { background-color: var(--vds-surface-raised); }
 
-  .vh-wf-toggle {
-    width: 38px;
-    height: 22px;
-    border-radius: 9999px;
+  .art--color { display: grid; grid-template-rows: 3fr 1fr; }
+  .ramp, .accents { display: flex; }
+  .ramp span, .accents span { flex: 1; }
+
+  .art--type,
+  :global([data-theme='dark']) .art--type {
+    display: grid;
+    place-items: center;
     background: #f7921e;
-    padding: 3px;
-    display: flex;
-    justify-content: flex-end;
-    flex-shrink: 0;
+    font-size: 176px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #161616;
   }
 
-  .vh-wf-toggle span {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #ffffff;
-  }
-
-  /* ── Icons Tile ── */
-  .vh-icon-grid {
-    margin-top: auto;
+  .art--parts { display: grid; place-items: center; padding: 24px; }
+  .part-card {
+    box-sizing: border-box;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
     gap: 8px;
-    padding: 14px;
-    border-radius: 14px;
-    background: var(--vds-surface-sunken, #f6f5f3);
-    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
-  }
-
-  .vh-icon-cell {
-    aspect-ratio: 1;
-    border-radius: 9px;
-    background: var(--vds-surface-raised, #ffffff);
-    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    color: var(--vds-text-heading, #181614);
-    transition: border-color 150ms ease, color 150ms ease;
-  }
-
-  a.vh-tile:hover .vh-icon-cell:nth-child(3n+1) {
-    border-color: var(--vds-brand, #f7921e);
-    color: var(--vds-brand-text, #a35f10);
-  }
-
-  /* ── Content & Illustrations Tile ── */
-  .vh-dual-links {
-    display: flex;
-    gap: 6px;
-  }
-
-  .vh-dual-links a {
-    padding: 4px 10px;
-    border-radius: var(--vds-radius-pill, 9999px);
-    background: var(--vds-surface-sunken, #f6f5f3);
-    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.1));
-    color: var(--vds-text-muted, #52504c);
-    font-size: 11.5px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 150ms ease, border-color 150ms ease;
-  }
-
-  .vh-dual-links a:hover {
-    color: var(--vds-brand-text, #a35f10);
-    border-color: var(--vds-brand, #f7921e);
-  }
-
-  .vh-content-preview {
-    margin-top: auto;
-    display: grid;
-    grid-template-columns: 1fr 112px;
-    align-items: center;
-    gap: 12px;
-    padding: 14px;
-    border-radius: 14px;
-    background: var(--vds-surface-sunken, #f6f5f3);
-    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
-  }
-
-  .vh-content-rules {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .vh-rule-pill {
-    align-self: flex-start;
-    padding: 3px 9px;
-    border-radius: 9999px;
-    background: var(--vds-brand-subtle, #fcf3e8);
-    color: var(--vds-brand-text, #a35f10);
-    font-size: 11px;
-    font-weight: 600;
-  }
-
-  .vh-rule-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .vh-rule-lines span {
-    display: block;
-    height: 6px;
-    border-radius: 9999px;
-    background: var(--vds-border-strong, rgba(29, 26, 22, 0.16));
-  }
-
-  .vh-content-art {
-    width: 112px;
-    height: 98px;
-    object-fit: contain;
-    display: block;
-  }
-
-  /* ── Dual CTAs Below Bento ── */
-  .vh-bento-cta {
-    margin-top: 36px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  /* Reuse primary/outline pill styles via global or shared rules in index.astro */
-  .vh-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 22px;
-    border-radius: var(--vds-radius-pill, 9999px);
-    font-family: var(--font, 'Lexend', sans-serif);
+    width: 100%;
+    max-width: 320px;
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--vds-surface);
+    box-shadow: var(--vds-shadow-md);
     font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 160ms ease, border-color 160ms ease,
-      transform 160ms var(--vds-ease, cubic-bezier(0.25, 1, 0.5, 1));
+    line-height: 20px;
+    color: var(--vds-text);
+  }
+  .part-label { font-weight: 600; }
+  .part-input { padding: 8px 12px; border: 1px solid var(--vds-border-strong); border-radius: 4px; }
+  .part-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .part-row--end { justify-content: flex-end; }
+  .part-switch {
+    flex-shrink: 0;
+    width: 32px;
+    height: 18px;
+    border-radius: 9px;
+    background: radial-gradient(circle at 23px 9px, #fff 6px, transparent 6.5px) #f7921e;
+  }
+  .part-btn { padding: 8px 12px; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+  .part-btn--main { background: #f7921e; color: #161616; }
+
+  .art--icons,
+  :global([data-theme='dark']) .art--icons {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    place-items: center;
+    padding: 24px;
+    background: #06476c;
+    color: #fff;
   }
 
-  .vh-btn:hover { transform: translateY(-1px); }
+  .art--words {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 40px;
+  }
+  .word {
+    padding: 16px 20px;
+    border-radius: 8px;
+    background: var(--vds-surface);
+    font-size: 18px;
+    line-height: 26px;
+    color: var(--vds-text-heading);
+  }
+  .word b { display: block; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .word--no b { color: var(--vds-danger-text); }
+  .word--yes b { color: var(--vds-success-text); }
 
-  .vh-btn--primary {
-    background: #f7921e;
-    color: #18120a;
-    border: 1px solid #e07e0f;
+  .art--illustration { display: grid; place-items: center; }
+  .art--illustration img { width: auto; height: 232px; }
+
+  @media (max-width: 860px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; }
+    .tile, .tile--wide { grid-column: span 1; }
+    .art { height: 240px; }
+    .art--type { font-size: 136px; }
+    .art--words { padding: 16px; }
+    .word { padding: 12px 16px; font-size: 15px; line-height: 22px; }
   }
 
-  .vh-btn--primary:hover { background: #ea8512; }
-
-  :global([data-theme='dark']) .vh-btn--primary {
-    background: var(--vds-brand, #f9b361);
-    border-color: var(--vds-brand, #f9b361);
-    color: #1a1106;
-  }
-
-  .vh-btn--outline {
-    background: var(--vds-surface-raised, #ffffff);
-    color: var(--vds-text-heading, #181614);
-    border: 1px solid var(--vds-border-strong, rgba(29, 26, 22, 0.2));
-  }
-
-  .vh-btn--outline:hover {
-    background: var(--vds-surface-hovered, #f2f0ed);
-  }
-
-  /* ── Responsive ── */
-  @media (max-width: 1024px) {
-    .vh-tile--color      { grid-column: span 6; }
-    .vh-tile--type       { grid-column: span 6; }
-    .vh-tile--blueprint  { grid-column: span 12; }
-    .vh-tile--components { grid-column: span 6; }
-    .vh-tile--icons      { grid-column: span 6; }
-    .vh-tile--content    { grid-column: span 12; }
-  }
-
-  @media (max-width: 680px) {
-    .vh-bento { grid-template-columns: 1fr; }
-    .vh-tile--color,
-    .vh-tile--type,
-    .vh-tile--blueprint,
-    .vh-tile--components,
-    .vh-tile--icons,
-    .vh-tile--content { grid-column: auto; }
-    .vh-content-preview { grid-template-columns: 1fr 90px; }
-    .vh-content-art { width: 90px; height: 80px; }
+  @media (max-width: 600px) {
+    .art--parts { padding: 8px 16px; }
+    .part-card { padding: 12px 16px; }
+    .tiles { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .art { height: 224px; }
+    .art--illustration img { height: 192px; }
   }
 </style>

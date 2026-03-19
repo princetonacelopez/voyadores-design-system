@@ -2,14 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 ---
-<BaseLayout title="Wizard Form" activeSection="components">
+<BaseLayout title="Wizard form" activeSection="components">
   <Fragment slot="head">
     <link rel="stylesheet" href="/css/bootstrap/bootstrap.voyadores.theme.min.css" />
   </Fragment>
 
   <PageHeader
     eyebrow="Components / Others"
-    title="Wizard Form"
+    title="Wizard form"
     description="Multi-step form wizard with step validation, progress tracking, and per-step lifecycle callbacks. Designed to run inside a Bootstrap modal."
   />
 
@@ -192,9 +192,9 @@ document.getElementById('wizardModal').addEventListener('shown.bs.modal', functi
   .progress-bar::-webkit-progress-value { background: var(--brand); border-radius: 99px; transition: width .3s; }
   .progress-bar::-moz-progress-bar { background: var(--brand); border-radius: 99px; }
   .progress-indicator { display: flex; gap: 12px; list-style: none; padding: 0; margin: 0; }
-  .progress-indicator .progress-step { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: var(--g3); }
-  .progress-indicator .progress-step.active { color: var(--brand); font-weight: 600; }
-  .progress-indicator .progress-step.completed { color: var(--g2); }
+  .progress-indicator .progress-step { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: var(--vds-text-subtle); }
+  .progress-indicator .progress-step.active { color: var(--vds-brand-text); font-weight: 600; }
+  .progress-indicator .progress-step.completed { color: var(--vds-text-muted); }
 
   /* Wizard step */
   .wizard-step { display: none; }
@@ -204,6 +204,6 @@ document.getElementById('wizardModal').addEventListener('shown.bs.modal', functi
   /* Summary */
   .wz-summary { background: var(--g6); border-radius: 4px; padding: 16px; }
   .wz-dl { display: grid; grid-template-columns: 120px 1fr; gap: 8px 12px; margin: 0; }
-  .wz-dl dt { font-size: 11px; font-weight: 600; color: var(--g2); text-transform: uppercase; letter-spacing: .05em; }
+  .wz-dl dt { font-size: 12px; font-weight: 600; color: var(--vds-text-muted); }
   .wz-dl dd { font-size: 13px; color: var(--black); margin: 0; }
 </style>

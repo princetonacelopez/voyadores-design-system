@@ -2,13 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="404 — Page Not Found">
+<BaseLayout title="Page not found">
   <div class="nf-wrap">
 
     <div class="nf-illustration">
       <img
         src="/images/states/error/voyadores-404.svg"
-        alt="404 — Page not found illustration"
+        alt=""
         class="nf-img"
         width="480"
         height="360"
@@ -16,21 +16,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
 
     <div class="nf-content">
-      <span class="nf-eyebrow">Error 404</span>
       <h1 class="nf-h1">Page not found</h1>
       <p class="nf-body">
-        The page you're looking for doesn't exist, has been moved, or the URL may be incorrect.
-        Let's get you back on track.
+        The page you're looking for may have moved, or the address may be mistyped.
       </p>
 
       <div class="nf-actions">
-        <a href="/" class="nf-btn nf-btn--primary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
-          </svg>
-          Back to Home
-        </a>
-        <a href="/introduction" class="nf-btn nf-btn--secondary">View Introduction</a>
+        <a href="/" class="nf-btn nf-btn--primary">Go to home page</a>
+        <a href="/introduction" class="nf-btn nf-btn--secondary">Read the introduction</a>
       </div>
 
       <div class="nf-suggestions">
@@ -38,9 +31,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="nf-links">
           <a href="/color">Color</a>
           <a href="/typography">Typography</a>
-          <a href="/icons">Icons</a>
+          <a href="/iconography">Iconography</a>
           <a href="/components">Components</a>
-          <a href="/resources">Resources</a>
+          <a href="/resources">CDN files</a>
         </div>
       </div>
     </div>
@@ -79,27 +72,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     align-items: flex-start;
   }
 
-  .nf-eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--brand);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
 
-  .nf-eyebrow::before {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--brand);
-    border-radius: 1px;
-  }
 
   .nf-h1 {
     font-size: 40px;
@@ -113,7 +86,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .nf-body {
     font-size: 15px;
     font-weight: 500;
-    color: var(--g2);
+    color: var(--vds-text-muted);
     line-height: 1.7;
     max-width: 420px;
     margin-bottom: 36px;
@@ -140,13 +113,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .nf-btn--primary {
-    background: var(--black);
-    color: var(--white);
-    border: 1px solid var(--black);
+    background: var(--vds-luminous-orange-500, #f7921e);
+    color: #161616;
+    border: 1px solid transparent;
   }
   .nf-btn--primary:hover {
-    background: var(--brand);
-    border-color: var(--brand);
+    background: #f9b361;
   }
 
   .nf-btn--secondary {
@@ -168,11 +140,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .nf-suggest-label {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--g3);
+    color: var(--vds-text-subtle);
     margin-bottom: 12px;
   }
 
@@ -185,7 +155,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .nf-links a {
     font-size: 12px;
     font-weight: 600;
-    color: var(--g2);
+    color: var(--vds-text-muted);
     background: var(--g6);
     border: 1px solid var(--g5);
     padding: 5px 12px;
@@ -194,7 +164,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     transition: color .12s, background .12s, border-color .12s;
   }
   .nf-links a:hover {
-    color: var(--brand);
+    color: var(--vds-brand-text);
     background: rgba(247,146,30,.06);
     border-color: rgba(247,146,30,.3);
   }

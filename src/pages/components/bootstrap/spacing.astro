@@ -16,7 +16,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Scale reference -->
   <div class="csec">
-    <h2 class="csec-heading">Spacing Scale</h2>
+    <h2 class="csec-heading">Spacing scale</h2>
     <p class="csec-desc">The VDS spacing scale extends Bootstrap's default 0–5 to <strong>0–10</strong>, giving finer control at small sizes and larger steps for page-level layout. All values use rem units at a 16px base.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="display:block;padding:0">
@@ -45,12 +45,12 @@ import PageHeader from '../../../components/PageHeader.astro';
                 <td>
                   {px > 0
                     ? <div style={`height:8px;background:var(--brand);border-radius:2px;width:${Math.min(px * 2, 200)}px`}></div>
-                    : <span style="color:#aaa;font-size:11px">—</span>
+                    : <span style="color:var(--vds-text-subtle);font-size:11px">—</span>
                   }
                 </td>
               </tr>
             ))}
-            <tr><td><code>-auto</code></td><td><code>auto</code></td><td>auto</td><td><span style="color:#aaa;font-size:11px">—</span></td></tr>
+            <tr><td><code>-auto</code></td><td><code>auto</code></td><td>auto</td><td><span style="color:var(--vds-text-subtle);font-size:11px">—</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -79,7 +79,7 @@ import PageHeader from '../../../components/PageHeader.astro';
         ].map(([cls, desc]) => (
           <div class="mb-2" style="font-size:13px;display:flex;align-items:center;gap:12px">
             <code style="min-width:100px">.{cls}</code>
-            <span style="color:#666">{desc}</span>
+            <span style="color:var(--vds-text-subtle)">{desc}</span>
           </div>
         ))}
       </div>
@@ -113,7 +113,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     <div class="demo">
       <div class="demo-preview bs-scope" style="gap:10px;flex-wrap:wrap;align-items:flex-end">
         {['p-2','p-3','p-4','p-5','p-6','p-7','p-8','p-9','p-10'].map(cls => (
-          <div class={`bg-primary text-white rounded ${cls}`} style="font-size:10px;font-family:monospace;white-space:nowrap">.{cls}</div>
+          <div class={`text-bg-primary rounded ${cls}`} style="font-size:10px;font-family:monospace;white-space:nowrap">.{cls}</div>
         ))}
       </div>
     </div>
@@ -180,7 +180,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Responsive spacing -->
   <div class="csec">
-    <h2 class="csec-heading">Responsive Spacing</h2>
+    <h2 class="csec-heading">Responsive spacing</h2>
     <p class="csec-desc">Add a breakpoint infix to apply spacing only at that viewport size and above.</p>
     <div class="code-block">
       <div class="cb-tabs">
@@ -224,16 +224,16 @@ import PageHeader from '../../../components/PageHeader.astro';
 <style>
   .csec { margin-bottom: 56px; }
   .csec-heading { font-size: 16px; font-weight: 700; color: var(--black); margin: 0 0 8px; letter-spacing: -.01em; }
-  .csec-desc { font-size: 13px; font-weight: 400; color: var(--g2); line-height: 1.7; margin-bottom: 16px; }
+  .csec-desc { font-size: 13px; font-weight: 400; color: var(--vds-text-muted); line-height: 1.7; margin-bottom: 16px; }
   .csec-desc code { font-family: var(--mono); font-size: .875em; background: var(--g5); padding: 1px 5px; border-radius: 3px; color: var(--g1); }
   .csec-desc strong { color: var(--black); }
   .demo { margin-bottom: 16px; }
   .demo-preview { display: flex; flex-wrap: wrap; gap: 8px; padding: 28px; border: 1px solid var(--g5); border-radius: 4px; background: var(--white); align-items: center; }
   .code-block { background: #111; border-radius: 4px; overflow: hidden; }
   .cb-tabs { display: flex; border-bottom: 1px solid #2a2a2a; padding: 0 16px; }
-  .cb-tab { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #666; background: none; border: none; padding: 10px 14px; border-bottom: 2px solid transparent; transition: color .12s, border-color .12s; }
+  .cb-tab { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--vds-text-subtle); background: none; border: none; padding: 10px 14px; border-bottom: 2px solid transparent; transition: color .12s, border-color .12s; }
   .cb-tab:hover { color: #ccc; }
-  .cb-tab.is-on { color: var(--brand); border-bottom-color: var(--brand); }
+  .cb-tab.is-on { color: var(--vds-brand-text); border-bottom-color: var(--brand); }
   .code-block pre { margin: 0; padding: 20px 24px; overflow-x: auto; }
   .code-block code { font-family: var(--mono); font-size: 12.5px; color: #e8e8e8; line-height: 1.85; white-space: pre; }
   .bs-scope * { cursor: auto !important; }

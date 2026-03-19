@@ -23,9 +23,9 @@ import PageHeader from '../../components/PageHeader.astro';
     <h2>Demo</h2>
     <div class="demo-area bs-scope">
       <div class="add-row">
-        <input type="text"  id="inp-name"  class="form-control form-control-sm" placeholder="Full name" />
-        <input type="email" id="inp-email" class="form-control form-control-sm" placeholder="Email" />
-        <select id="inp-role" class="form-select form-select-sm">
+        <input type="text"  id="inp-name" aria-label="Full name"  class="form-control form-control-sm" placeholder="Full name" />
+        <input type="email" id="inp-email" aria-label="Email" class="form-control form-control-sm" placeholder="Email" />
+        <select id="inp-role" aria-label="Role" class="form-select form-select-sm">
           <option value="">Role&hellip;</option>
           <option>Admin</option>
           <option>Editor</option>
@@ -81,9 +81,9 @@ $(function () {
   ];
 
   var roleBadge = {
-    'Admin':  '<span class="badge bg-danger">Admin</span>',
-    'Editor': '<span class="badge bg-primary">Editor</span>',
-    'Viewer': '<span class="badge bg-secondary">Viewer</span>',
+    'Admin':  '<span class="badge text-bg-danger">Admin</span>',
+    'Editor': '<span class="badge text-bg-primary">Editor</span>',
+    'Viewer': '<span class="badge text-bg-secondary">Viewer</span>',
   };
 
   function mapContacts(data) {
@@ -133,8 +133,8 @@ $(function () {
   .rp-row:last-child { margin-bottom: 0; }
   .rp-info { flex: 1; min-width: 0; }
   .rp-name { display: block; font-size: 13px; font-weight: 600; color: var(--black); }
-  .rp-email { display: block; font-size: 11px; color: var(--g2); margin-top: 1px; }
+  .rp-email { display: block; font-size: 11px; color: var(--vds-text-muted); margin-top: 1px; }
   .rp-meta { flex-shrink: 0; }
-  .rp-remove { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; background: none; border: 1px solid var(--g5); border-radius: 4px; color: var(--g2); cursor: pointer; transition: border-color .12s, color .12s; }
-  .rp-remove:hover { border-color: #d91f11; color: #d91f11; }
+  .rp-remove { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; background: none; border: 1px solid var(--g5); border-radius: 4px; color: var(--vds-text-muted); cursor: pointer; transition: border-color .12s, color .12s; }
+  .rp-remove:hover { border-color: #d91f11; color: var(--vds-danger-text); }
 </style>

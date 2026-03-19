@@ -18,16 +18,17 @@ const figmaFiles = [
 ];
 ---
 
-<BaseLayout title="Figma Files">
+<BaseLayout title="Figma files">
   <PageHeader
     eyebrow="Get Started — Design"
-    title="Figma Files"
+    title="Figma files"
     description="Access the official Voyadores Figma files. You'll need a Figma account and the appropriate team permissions to view and edit."
   />
 
   <div class="content">
 
     <section class="sec">
+      <h2>Files</h2>
       <div class="file-grid">
         {figmaFiles.map(file => (
           <a class="file-card" href={file.url} target="_blank" rel="noopener noreferrer">
@@ -58,7 +59,7 @@ const figmaFiles = [
     </section>
 
     <section class="sec">
-      <h2>Access & Permissions</h2>
+      <h2>Access & permissions</h2>
       <div class="info-grid">
         <div class="info-card">
           <div class="info-icon">
@@ -70,7 +71,7 @@ const figmaFiles = [
             </svg>
           </div>
           <div>
-            <h4>Figma Account Required</h4>
+            <h3>Figma account required</h3>
             <p>You must have a Figma account to view these files. <a href="https://figma.com" target="_blank" rel="noopener">Sign up at figma.com</a> if you don't have one.</p>
           </div>
         </div>
@@ -82,7 +83,7 @@ const figmaFiles = [
             </svg>
           </div>
           <div>
-            <h4>Team Permissions</h4>
+            <h3>Team permissions</h3>
             <p>Editing rights are limited to the design team. Request access from your team lead or the design system owner.</p>
           </div>
         </div>
@@ -95,7 +96,7 @@ const figmaFiles = [
             </svg>
           </div>
           <div>
-            <h4>Always Use the Latest Version</h4>
+            <h3>Always use the latest version</h3>
             <p>Do not duplicate files into your personal drafts for production work. Always reference the shared team files to stay in sync.</p>
           </div>
         </div>
@@ -143,8 +144,7 @@ const figmaFiles = [
   .file-card-body { flex: 1; min-width: 0; }
 
   .file-card-type {
-    font-size: 10px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--g3);
+    font-size: 12px; font-weight: 700; color: var(--vds-text-subtle);
     margin-bottom: 4px;
   }
 
@@ -154,13 +154,13 @@ const figmaFiles = [
   }
 
   .file-card-desc {
-    font-size: 12px; color: var(--g2); line-height: 1.5; margin: 0;
+    font-size: 12px; color: var(--vds-text-muted); line-height: 1.5; margin: 0;
   }
 
   .file-card-action {
     flex-shrink: 0;
     display: flex; align-items: center; gap: 5px;
-    font-size: 12px; font-weight: 600; color: var(--g2);
+    font-size: 12px; font-weight: 600; color: var(--vds-text-muted);
     transition: color .12s;
   }
   .file-card:hover .file-card-action { color: var(--black); }
@@ -185,20 +185,20 @@ const figmaFiles = [
     width: 34px; height: 34px;
     display: flex; align-items: center; justify-content: center;
     background: var(--g6); border-radius: 6px;
-    color: var(--g2);
+    color: var(--vds-text-muted);
   }
 
-  .info-card h4 {
+  .info-card h3 {
     font-size: 13px; font-weight: 700; color: var(--black);
     margin: 0 0 3px;
   }
 
   .info-card p {
-    font-size: 12px; color: var(--g2); line-height: 1.6; margin: 0;
+    font-size: 12px; color: var(--vds-text-muted); line-height: 1.6; margin: 0;
   }
 
   .info-card a {
-    color: var(--brand); text-decoration: none;
+    color: var(--vds-brand-text); text-decoration: underline; text-underline-offset: 3px;
   }
   .info-card a:hover { text-decoration: underline; }
 </style>

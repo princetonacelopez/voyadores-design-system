@@ -3,10 +3,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 ---
 
-<BaseLayout title="Build Categorization Process">
+<BaseLayout title="Build categorization process">
   <PageHeader
     eyebrow="Get Started — Develop"
-    title="Build Categorization Process"
+    title="Build categorization process"
     description="A structured sub-process of the SDLC that manages software releases, controls quality, and establishes a clear standard for build classification."
   />
 
@@ -20,7 +20,7 @@ import PageHeader from '../../../components/PageHeader.astro';
           <div class="overview-icon overview-icon--red">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           </div>
-          <h3>SDLC Issues Addressed</h3>
+          <h3>SDLC issues addressed</h3>
         </div>
         <ul class="overview-list">
           <li>Build credibility issue</li>
@@ -50,7 +50,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- SDLC Integration -->
   <section class="sec">
-    <h2>SDLC Integration</h2>
+    <h2>SDLC integration</h2>
     <p class="body-text">The Build Categorization Process is a sub-process of the NESV SDLC process. It is realized during the <strong>Business Analysis</strong> phase, specifically within the Validation (Requirements Review) stage.</p>
 
     <div class="sdlc-phases">
@@ -91,9 +91,9 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Process Steps -->
   <section class="sec">
-    <h2>Process Steps</h2>
+    <h2>Process steps</h2>
 
-    <h3 class="process-cat-title">Standard Change Request</h3>
+    <h3 class="process-cat-title">Standard change request</h3>
     <div class="process-steps">
       {[
         {
@@ -139,7 +139,7 @@ import PageHeader from '../../../components/PageHeader.astro';
       ))}
     </div>
 
-    <h3 class="process-cat-title">Ad-hoc Change Request</h3>
+    <h3 class="process-cat-title">Ad-hoc change request</h3>
     <div class="process-steps">
       <div class="process-step">
         <div class="step-letter">a</div>
@@ -168,7 +168,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Build Types -->
   <section class="sec">
-    <h2>Build Types</h2>
+    <h2>Build types</h2>
 
     <div class="build-grid">
 
@@ -315,8 +315,8 @@ import PageHeader from '../../../components/PageHeader.astro';
     flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
   }
-  .overview-icon--red   { background: rgba(217,31,17,.1);  color: #d91f11; }
-  .overview-icon--green { background: rgba(7,125,85,.1);   color: #077d55; }
+  .overview-icon--red   { background: rgba(217,31,17,.1);  color: var(--vds-danger-text); }
+  .overview-icon--green { background: rgba(7,125,85,.1);   color: var(--vds-success-text); }
 
   .overview-card h3 {
     font-size: 13px; font-weight: 700; color: var(--black);
@@ -346,9 +346,9 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   .phase-n {
     font-size: 10px; font-weight: 700; font-family: var(--mono);
-    color: var(--g2);
+    color: var(--vds-text-muted);
   }
-  .phase-chip--active .phase-n { color: var(--brand); }
+  .phase-chip--active .phase-n { color: var(--vds-brand-text); }
 
   .phase-label {
     font-size: 12px; font-weight: 600; color: var(--g1);
@@ -356,8 +356,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   .phase-chip--active .phase-label { color: var(--black); }
 
   .phase-badge {
-    font-size: 9px; font-weight: 700; letter-spacing: .06em;
-    text-transform: uppercase; color: var(--brand);
+    font-size: 12px; font-weight: 700; color: var(--vds-brand-text-strong);
     background: rgba(247,146,30,.12); padding: 2px 7px; border-radius: 100px;
   }
 
@@ -367,8 +366,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   }
 
   .ba-title {
-    font-size: 10px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--g2);
+    font-size: 12px; font-weight: 700; color: var(--vds-text-muted);
     padding: 10px 18px; background: var(--g6); border-bottom: 1px solid var(--g5);
   }
 
@@ -388,7 +386,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     font-size: 10px; font-weight: 700; font-family: var(--mono);
   }
   .ba-step--highlight .ba-step-n {
-    background: var(--brand); color: var(--white);
+    background: var(--brand); color: #161616;
   }
 
   .ba-step-body { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -399,15 +397,13 @@ import PageHeader from '../../../components/PageHeader.astro';
   .ba-step--highlight .ba-step-label { font-weight: 600; color: var(--black); }
 
   .ba-step-sub {
-    font-size: 10px; font-weight: 700; letter-spacing: .06em;
-    text-transform: uppercase; color: var(--brand);
+    font-size: 12px; font-weight: 700; color: var(--vds-brand-text-strong);
     background: rgba(247,146,30,.12); padding: 3px 9px; border-radius: 100px;
   }
 
   /* ── Process Steps ───────────────────────────────────────────────────── */
   .process-cat-title {
-    font-size: 11px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--g2);
+    font-size: 12px; font-weight: 700; color: var(--vds-text-muted);
     margin: 0 0 12px;
   }
 
@@ -427,7 +423,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     flex-shrink: 0; width: 26px; height: 26px; border-radius: 6px;
     background: var(--g5); color: var(--g1);
     display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    font-size: 12px; font-weight: 700;
     margin-top: 2px;
   }
 
@@ -444,7 +440,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   }
   .step-notes:last-child { margin-bottom: 0; }
   .step-notes li {
-    font-size: 12px; font-weight: 500; color: var(--g2); line-height: 1.5;
+    font-size: 12px; font-weight: 500; color: var(--vds-text-muted); line-height: 1.5;
   }
 
   .format-pill {
@@ -453,8 +449,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     border-radius: 5px; padding: 6px 12px; margin-top: 4px;
   }
   .format-pill-label {
-    font-size: 9px; font-weight: 700; letter-spacing: .07em;
-    text-transform: uppercase; color: var(--g3);
+    font-size: 12px; font-weight: 700; color: var(--vds-text-subtle);
   }
   .format-pill code {
     font-family: var(--mono); font-size: 12px; color: var(--g1);
@@ -482,16 +477,15 @@ import PageHeader from '../../../components/PageHeader.astro';
     font-size: 11px; font-weight: 800; letter-spacing: .04em;
     padding: 4px 10px; border-radius: 4px;
   }
-  .build-badge--major   { background: rgba(84,95,232,.15);  color: #3a44c8; }
-  .build-badge--minor   { background: rgba(7,125,85,.15);   color: #077d55; }
-  .build-badge--release { background: rgba(247,146,30,.2);  color: #b8650a; }
-  .build-badge--hotfix  { background: rgba(217,31,17,.12);  color: #d91f11; }
+  .build-badge--major   { background: rgba(84,95,232,.15);  color: var(--vds-indigo-text); }
+  .build-badge--minor   { background: rgba(7,125,85,.15);   color: var(--vds-success-text); }
+  .build-badge--release { background: rgba(247,146,30,.2);  color: var(--vds-brand-text-strong); }
+  .build-badge--hotfix  { background: rgba(217,31,17,.12);  color: var(--vds-danger-text); }
 
   .build-card-body { padding: 16px 18px; }
 
   .build-req-label {
-    font-size: 10px; font-weight: 700; letter-spacing: .07em;
-    text-transform: uppercase; color: var(--g2);
+    font-size: 12px; font-weight: 700; color: var(--vds-text-muted);
     margin-bottom: 12px;
   }
 
@@ -506,7 +500,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     padding-left: 16px; margin-top: 4px;
     list-style: circle; display: flex; flex-direction: column; gap: 3px;
   }
-  .build-list ul li { font-size: 12px; color: var(--g2); }
+  .build-list ul li { font-size: 12px; color: var(--vds-text-muted); }
   .build-list ul ul { list-style: square; }
 
   /* ── Responsive ──────────────────────────────────────────────────────── */

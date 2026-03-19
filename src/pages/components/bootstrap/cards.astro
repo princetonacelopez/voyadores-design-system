@@ -19,7 +19,7 @@ import PageHeader from '../../../components/PageHeader.astro';
         <!-- Basic card -->
         <div class="card" style="width:220px">
           <div class="card-body">
-            <h5 class="card-title">Card Title</h5>
+            <p class="h5 card-title">Card Title</p>
             <p class="card-text">Quick example text to build on the card title.</p>
             <a href="#" class="btn btn-primary btn-sm">Go somewhere</a>
           </div>
@@ -28,7 +28,7 @@ import PageHeader from '../../../components/PageHeader.astro';
         <div class="card" style="width:220px">
           <div class="card-header">Featured</div>
           <div class="card-body">
-            <h5 class="card-title">Special title treatment</h5>
+            <p class="h5 card-title">Special title treatment</p>
             <p class="card-text">With supporting text below as a natural lead-in.</p>
           </div>
           <div class="card-footer text-body-secondary">2 days ago</div>
@@ -101,7 +101,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   /* Sections */
   .csec { margin-bottom: 72px; scroll-margin-top: 24px; }
   .csec-desc {
-    font-size: 13px; font-weight: 400; color: var(--g2);
+    font-size: 13px; font-weight: 400; color: var(--vds-text-muted);
     line-height: 1.7; margin-bottom: 20px;
   }
   .csec-desc code {
@@ -128,14 +128,13 @@ import PageHeader from '../../../components/PageHeader.astro';
     border-bottom: 1px solid #2a2a2a; padding: 0 16px;
   }
   .cb-tab {
-    font-family: var(--mono); font-size: 11px; font-weight: 500;
-    letter-spacing: .04em; text-transform: uppercase;
-    color: #666; background: none; border: none;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    color: var(--vds-text-subtle); background: none; border: none;
     padding: 10px 14px; border-bottom: 2px solid transparent;
     transition: color .12s, border-color .12s;
   }
   .cb-tab:hover  { color: #ccc; }
-  .cb-tab.is-on  { color: var(--brand); border-bottom-color: var(--brand); }
+  .cb-tab.is-on  { color: var(--vds-brand-text); border-bottom-color: var(--brand); }
   .code-block pre { margin: 0; padding: 20px 24px; overflow-x: auto; }
   .code-block code {
     font-family: var(--mono); font-size: 12.5px;

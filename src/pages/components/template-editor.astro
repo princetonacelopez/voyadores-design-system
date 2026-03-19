@@ -2,14 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 ---
-<BaseLayout title="Template Editor" activeSection="components">
+<BaseLayout title="Template editor" activeSection="components">
   <Fragment slot="head">
     <link rel="stylesheet" href="/css/template-editor/template-editor.css" />
   </Fragment>
 
   <PageHeader
     eyebrow="Components / Others"
-    title="Template Editor"
+    title="Template editor"
     description="Dual-mode WYSIWYG/code editor that preserves Razor template syntax. Supports image insert/resize, rich formatting toolbar, and round-trip Razor tag extraction via Map-based substitution."
   />
 
@@ -52,7 +52,7 @@ editor.setContent('&lt;p&gt;New content with @Model.Name&lt;/p&gt;');
 // Destroy
 editor.destroy();</code></pre></div>
 
-    <h3 class="sub-h3">JSON Template Editor</h3>
+    <h3 class="sub-h3">JSON template editor</h3>
     <div class="code-block"><pre is:raw><code>import { JSONEditor } from 'https://cdn.voyadores.com/content/js/file-template-editor/json-template-editor.js';
 
 const jsonEditor = new JSONEditor('my-json-editor');
@@ -77,6 +77,13 @@ const editor = new FileTemplateEditor('demo-template-editor', {
   initialContent: '<p>Dear <strong>@Model.FirstName @Model.LastName</strong>,</p><p>Your account balance as of <em>@Model.Date</em> is <strong>@Model.Balance</strong>.</p><p>Thank you for banking with Voyadores.</p>',
   height: 280,
 });
+
+// Name the controls for screen readers; the plugin only sets visual tooltips.
+const root = document.getElementById('demo-template-editor');
+root.querySelectorAll('[data-tooltip]').forEach((el) => el.setAttribute('aria-label', el.dataset.tooltip));
+root.querySelector('.file-template-image-input')?.setAttribute('aria-label', 'Choose an image');
+root.querySelector('.file-template-code-view')?.setAttribute('aria-label', 'Template code');
+root.querySelector('.file-template-iframe')?.setAttribute('title', 'Template preview');
 </script>
 
 <style>

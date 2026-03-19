@@ -1,0 +1,74 @@
+---
+/**
+ * Flat brand graphics for page headers, one per section. Drawn from the
+ * lighthouse: Luminous Orange steps, Brand Navy, hard edges, no gradients.
+ */
+interface Props {
+  section: string;
+}
+const { section } = Astro.props;
+---
+
+<svg class="vds-art" viewBox="0 0 240 160" width="240" height="160" fill="none" aria-hidden="true">
+  {section === 'foundations' && (
+    <g>
+      <rect x="0" y="0" width="48" height="160" fill="#fcca91" />
+      <rect x="48" y="0" width="48" height="160" fill="#f9b361" />
+      <rect x="96" y="0" width="48" height="160" fill="#f7921e" />
+      <rect x="144" y="0" width="48" height="160" fill="#a35f10" />
+      <rect x="192" y="0" width="48" height="160" fill="#06476c" />
+      <path d="M0 160 240 40v120z" fill="#fff" fill-opacity=".22" />
+    </g>
+  )}
+  {section === 'content' && (
+    <g>
+      <path d="M0 0h152v96H44l-28 28V96H0z" fill="#06476c" />
+      <rect x="20" y="24" width="112" height="12" fill="#fff" />
+      <rect x="20" y="48" width="72" height="12" fill="#f9b361" />
+      <path d="M104 72h136v88H104z" fill="#f7921e" />
+      <path d="m138 142 27-52h14l27 52h-15l-5-10h-28l-5 10zm26-22h16l-8-16z" fill="#161616" />
+    </g>
+  )}
+  {section === 'components' && (
+    <g>
+      <rect x="0" y="0" width="112" height="48" rx="8" fill="#f7921e" />
+      <rect x="28" y="18" width="56" height="12" fill="#161616" />
+      <rect x="128" y="0" width="112" height="48" rx="24" fill="#06476c" />
+      <circle cx="216" cy="24" r="16" fill="#fff" />
+      <rect x="0" y="64" width="160" height="96" rx="8" fill="#fcca91" />
+      <rect x="20" y="88" width="88" height="12" fill="#06476c" />
+      <rect x="20" y="112" width="120" height="8" fill="#a35f10" />
+      <rect x="20" y="128" width="96" height="8" fill="#a35f10" />
+      <rect x="176" y="64" width="64" height="96" rx="8" fill="#f9b361" />
+      <path d="m192 112 12 12 22-24" stroke="#161616" stroke-width="8" />
+    </g>
+  )}
+  {section === 'docs' && (
+    <g>
+      <path d="M88 0h112l40 40v96H88z" fill="#fcca91" />
+      <path d="M200 0v40h40z" fill="#a35f10" />
+      <path d="M0 24h152v136H0z" fill="#06476c" />
+      <path d="m52 68-24 24 24 24M100 68l24 24-24 24" stroke="#f7921e" stroke-width="10" />
+    </g>
+  )}
+  {section === 'get-started' && (
+    <g>
+      <path d="M64 46 240 0v104L64 62z" fill="#f7921e" />
+      <path d="M64 46 240 34v36L64 62z" fill="#fcca91" />
+      <path d="M36 72h32l10 88H26z" fill="#06476c" />
+      <path d="m33 100 38-10 2 16-42 11zM29 134l46-12 2 16-50 13z" fill="#fff" />
+      <path d="M30 64h44v8H30zM36 40h32v24H36z" fill="#06476c" />
+      <path d="M44 46h16v16H44z" fill="#f9b361" />
+      <path d="M34 40a18 18 0 0 1 36 0z" fill="#06476c" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .vds-art {
+    display: block;
+    width: 240px;
+    height: 160px;
+    border-radius: 4px;
+  }
+</style>

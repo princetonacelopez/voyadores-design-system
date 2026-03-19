@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { findPageByPath } from '../../data/navigation';
 
 export async function getStaticPaths() {
   const allDocs = import.meta.glob('../../../docs/*.md');
@@ -16,6 +18,7 @@ const mod       = await loader();
 const Content   = mod.Content;
 const fm        = mod.frontmatter ?? {};
 
+const navEntry = findPageByPath(`/docs/${slug}`);
 const pageTitle = fm.title ?? slug
   .replace(/-/g, ' ')
   .replace(/\b\w/g, (c: string) => c.toUpperCase());
@@ -35,23 +38,15 @@ const meta = [
   { key: 'Version',      val: fm.version     },
   { key: 'Files',        val: fm.files       },
   { key: 'Author',       val: fm.author      },
-  { key: 'Last Updated', val: fm.lastUpdated },
+  { key: 'Last updated', val: fm.lastUpdated },
 ].filter(m => m.val).map(m => ({ ...m, parts: parseMetaParts(m.val) }));
 ---
 
-<BaseLayout title={pageTitle} activeSection="documentation">
+<BaseLayout title={pageTitle} description={navEntry?.description} activeSection="documentation">
+  <PageHeader title={pageTitle} description={navEntry?.description} />
+
   <div class="doc-page">
 
-    <!-- Back link -->
-    <a href="/documentation" class="doc-back">
-      <i class="vi-regular vi-arrow-left" aria-hidden="true"></i>
-      Documentation
-    </a>
-
-    <!-- Page header -->
-    <header class="doc-header">
-      <p class="doc-eyebrow">Reference</p>
-      <h1>{pageTitle}</h1>
       {meta.length > 0 && (
         <dl class="doc-meta">
           {meta.map(m => (
@@ -68,7 +63,6 @@ const meta = [
           ))}
         </dl>
       )}
-    </header>
 
     <!-- Markdown body -->
     <article class="doc-body">
@@ -82,48 +76,6 @@ const meta = [
   /* ── Shell ───────────────────────────────────────────────────────────── */
   .doc-page {
     max-width: 860px;
-    padding: 0 0 88px;
-  }
-
-  .doc-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--vds-text-muted);
-    text-decoration: none;
-    margin-bottom: 18px;
-    transition: color .15s var(--vds-ease);
-  }
-  .doc-back:hover {
-    color: var(--vds-brand-text);
-  }
-
-  /* ── Page header ─────────────────────────────────────────────────────── */
-  .doc-header {
-    padding-bottom: 28px;
-    margin-bottom: 40px;
-    border-bottom: 1px solid var(--vds-border);
-  }
-
-  .doc-eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--vds-brand-text);
-    margin: 0 0 10px;
-  }
-
-  .doc-header h1 {
-    font-size: 38px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    color: var(--vds-text-heading);
-    margin: 0 0 22px;
   }
 
   /* ── Meta definition list ────────────────────────────────────────────── */
@@ -132,20 +84,17 @@ const meta = [
     grid-template-columns: 136px 1fr;
     margin: 0;
     border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-lg);
+    border-radius: var(--vds-radius-md);
     overflow: hidden;
     background: var(--vds-surface-raised);
-    box-shadow: var(--vds-shadow-xs);
     max-width: 680px;
+    margin-bottom: 32px;
   }
 
   .doc-meta dt {
-    font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--vds-text-subtle);
+    color: var(--vds-text-muted);
     padding: 11px 16px;
     background: var(--vds-surface-sunken);
     border-bottom: 1px solid var(--vds-border);
@@ -192,7 +141,7 @@ const meta = [
   /* ── Markdown body ───────────────────────────────────────────────────── */
   .doc-body {
     color: var(--vds-text);
-    font-size: 14.5px;
+    font-size: 16px;
     line-height: 1.72;
   }
 
@@ -200,29 +149,24 @@ const meta = [
   .doc-body :global(h1) { display: none; }
 
   .doc-body :global(h2) {
-    font-size: 21px;
+    font-size: 24px;
     font-weight: 600;
     letter-spacing: -0.02em;
-    margin: 44px 0 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--vds-border);
+    margin: 48px 0 12px;
     color: var(--vds-text-heading);
   }
 
   .doc-body :global(h3) {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     margin: 30px 0 10px;
     color: var(--vds-text-heading);
   }
 
   .doc-body :global(h4) {
-    font-family: var(--mono);
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--vds-text-subtle);
+    color: var(--vds-text-heading);
     margin: 24px 0 8px;
   }
 
@@ -233,7 +177,7 @@ const meta = [
   }
 
   .doc-body :global(p) {
-    font-size: 14.5px;
+    font-size: 16px;
     line-height: 1.75;
     color: var(--vds-text);
     margin: 0 0 14px;
@@ -260,7 +204,7 @@ const meta = [
   }
 
   .doc-body :global(pre) {
-    background: #161616;
+    background: #161616 !important;
     border: 1px solid rgba(255, 248, 240, 0.12);
     border-radius: var(--vds-radius-lg);
     padding: 18px 20px;
@@ -278,31 +222,28 @@ const meta = [
     padding: 0;
   }
 
-  .doc-body :global(table) {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    border-collapse: collapse;
-    font-size: 13px;
-    margin: 16px 0 26px;
+  .doc-body :global(.vds-table-wrap) {
+    margin: 16px 0 24px;
     border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-lg);
+    border-radius: var(--vds-radius-md);
     background: var(--vds-surface-raised);
+  }
+  .doc-body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
   }
 
   .doc-body :global(th) {
     background: var(--vds-surface-sunken);
-    font-family: var(--mono);
     font-weight: 600;
     text-align: left;
     padding: 10px 14px;
     border-bottom: 1px solid var(--vds-border);
     border-right: 1px solid var(--vds-border);
     white-space: nowrap;
-    color: var(--vds-text-subtle);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    color: var(--vds-text-heading);
+    font-size: 13px;
   }
   .doc-body :global(th:last-child) { border-right: none; }
 
@@ -329,24 +270,23 @@ const meta = [
   }
 
   .doc-body :global(li) {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.7;
     color: var(--vds-text);
     margin-bottom: 4px;
   }
 
   .doc-body :global(blockquote) {
-    border-left: 3px solid var(--vds-brand);
     margin: 16px 0 20px;
     padding: 12px 18px;
     background: var(--vds-brand-subtle);
-    border-radius: 0 var(--vds-radius-md) var(--vds-radius-md) 0;
+    border-radius: var(--vds-radius-md);
     max-width: 72ch;
   }
 
   .doc-body :global(blockquote p) {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 15px;
     color: var(--vds-text-heading);
   }
 
@@ -360,7 +300,6 @@ const meta = [
 
   /* ── Responsive ──────────────────────────────────────────────────────── */
   @media (max-width: 640px) {
-    .doc-header h1 { font-size: 30px; }
     .doc-meta { grid-template-columns: 108px 1fr; }
   }
 </style>

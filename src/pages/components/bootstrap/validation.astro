@@ -3,32 +3,32 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 ---
 
-<BaseLayout title="Form Validation" activeSection="components">
+<BaseLayout title="Form validation" activeSection="components">
   <Fragment slot="head">
     <link rel="stylesheet" href="/css/bootstrap/bootstrap.voyadores.theme.min.css" />
   </Fragment>
 
   <PageHeader
     eyebrow="Components / Bootstrap"
-    title="Form Validation"
+    title="Form validation"
     description="Use .is-valid / .is-invalid on inputs, or add .was-validated to the form for browser-based validation. Pair with .valid-feedback / .invalid-feedback."
   />
 
   <div class="demo">
       <div class="demo-preview bs-scope" style="flex-direction:column;gap:12px;align-items:stretch;max-width:480px">
         <div class="mb-0">
-          <label class="form-label">Valid input</label>
-          <input type="text" class="form-control is-valid" value="Juan dela Cruz" />
+          <label class="form-label" for="v-ok">Valid input</label>
+          <input type="text" class="form-control is-valid" id="v-ok" value="Juan dela Cruz" />
           <div class="valid-feedback">Looks good!</div>
         </div>
         <div class="mb-0">
-          <label class="form-label">Invalid input</label>
-          <input type="text" class="form-control is-invalid" value="bad@" />
+          <label class="form-label" for="v-bad">Invalid input</label>
+          <input type="text" class="form-control is-invalid" id="v-bad" value="bad@" />
           <div class="invalid-feedback">Please enter a valid email address.</div>
         </div>
         <div class="mb-0">
-          <label class="form-label">Invalid select</label>
-          <select class="form-select is-invalid">
+          <label class="form-label" for="v-sel">Invalid select</label>
+          <select class="form-select is-invalid" id="v-sel">
             <option value="">Choose…</option>
           </select>
           <div class="invalid-feedback">Please select an option.</div>
@@ -101,7 +101,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   /* Sections */
   .csec { margin-bottom: 72px; scroll-margin-top: 24px; }
   .csec-desc {
-    font-size: 13px; font-weight: 400; color: var(--g2);
+    font-size: 13px; font-weight: 400; color: var(--vds-text-muted);
     line-height: 1.7; margin-bottom: 20px;
   }
   .csec-desc code {
@@ -128,14 +128,13 @@ import PageHeader from '../../../components/PageHeader.astro';
     border-bottom: 1px solid #2a2a2a; padding: 0 16px;
   }
   .cb-tab {
-    font-family: var(--mono); font-size: 11px; font-weight: 500;
-    letter-spacing: .04em; text-transform: uppercase;
-    color: #666; background: none; border: none;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    color: var(--vds-text-subtle); background: none; border: none;
     padding: 10px 14px; border-bottom: 2px solid transparent;
     transition: color .12s, border-color .12s;
   }
   .cb-tab:hover  { color: #ccc; }
-  .cb-tab.is-on  { color: var(--brand); border-bottom-color: var(--brand); }
+  .cb-tab.is-on  { color: var(--vds-brand-text); border-bottom-color: var(--brand); }
   .code-block pre { margin: 0; padding: 20px 24px; overflow-x: auto; }
   .code-block code {
     font-family: var(--mono); font-size: 12.5px;

@@ -16,7 +16,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Semantic variants (most common) -->
   <div class="csec">
-    <h2 class="csec-heading">Semantic Variants</h2>
+    <h2 class="csec-heading">Semantic variants</h2>
     <p class="csec-desc">The most commonly used status colors mapped to semantic meanings. Each renders as a 0.875rem filled circle inline.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="flex-direction:column;align-items:flex-start;gap:12px">
@@ -31,8 +31,8 @@ import PageHeader from '../../../components/PageHeader.astro';
           <div style="display:flex;align-items:center;gap:10px">
             <span class={cls}></span>
             <span style="font-size:13px;min-width:160px"><code>.{cls}</code></span>
-            <span style="font-size:13px;color:#555">{label}</span>
-            <span style="font-size:12px;color:#aaa">— {note}</span>
+            <span style="font-size:13px;color:var(--vds-text-subtle)">{label}</span>
+            <span style="font-size:12px;color:var(--vds-text-subtle)">— {note}</span>
           </div>
         ))}
       </div>
@@ -52,7 +52,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Full color palette -->
   <div class="csec">
-    <h2 class="csec-heading">All Color Variants</h2>
+    <h2 class="csec-heading">All color variants</h2>
     <p class="csec-desc">Every VDS color token has a corresponding <code>.status-{'{color}'}</code> class. These map directly to VDS brand color values.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="flex-wrap:wrap;gap:16px 24px">
@@ -102,7 +102,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Inline with text -->
   <div class="csec">
-    <h2 class="csec-heading">Inline with Labels</h2>
+    <h2 class="csec-heading">Inline with labels</h2>
     <p class="csec-desc">Use status indicators inline alongside text labels for status columns or lists.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="flex-direction:column;align-items:flex-start;gap:10px">
@@ -138,7 +138,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- In a table -->
   <div class="csec">
-    <h2 class="csec-heading">In a Table</h2>
+    <h2 class="csec-heading">In a table</h2>
     <p class="csec-desc">Status indicators in a data table alongside user rows.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="display:block;padding:0">
@@ -185,7 +185,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Badge-style status -->
   <div class="csec">
-    <h2 class="csec-heading">Badge Chips</h2>
+    <h2 class="csec-heading">Badge chips</h2>
     <p class="csec-desc">Combine with Bootstrap badges for pill-style status chips. Use Bootstrap's <code>bg-{'{color}'}-subtle</code> and <code>text-{'{color}'}-emphasis</code> utilities.</p>
     <div class="demo">
       <div class="demo-preview bs-scope">
@@ -232,7 +232,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 
   <!-- Custom sizes -->
   <div class="csec">
-    <h2 class="csec-heading">Custom Sizes</h2>
+    <h2 class="csec-heading">Custom sizes</h2>
     <p class="csec-desc">Override the default 0.875rem size using inline <code>width</code> and <code>height</code> styles.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="align-items:center;gap:16px">
@@ -245,7 +245,7 @@ import PageHeader from '../../../components/PageHeader.astro';
         ].map(([sz, label]) => (
           <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
             <span class="status-green" style={`width:${sz};height:${sz}`}></span>
-            <span style="font-size:10px;color:#888;font-family:monospace">{label}</span>
+            <span style="font-size:10px;color:var(--vds-text-subtle);font-family:monospace">{label}</span>
           </div>
         ))}
       </div>
@@ -283,15 +283,15 @@ import PageHeader from '../../../components/PageHeader.astro';
     font-size: 16px; font-weight: 700; color: var(--black);
     margin: 0 0 8px; letter-spacing: -.01em;
   }
-  .csec-desc { font-size: 13px; font-weight: 400; color: var(--g2); line-height: 1.7; margin-bottom: 16px; }
+  .csec-desc { font-size: 13px; font-weight: 400; color: var(--vds-text-muted); line-height: 1.7; margin-bottom: 16px; }
   .csec-desc code { font-family: var(--mono); font-size: .875em; background: var(--g5); padding: 1px 5px; border-radius: 3px; color: var(--g1); }
   .demo { margin-bottom: 16px; }
   .demo-preview { display: flex; flex-wrap: wrap; gap: 8px; padding: 28px; border: 1px solid var(--g5); border-radius: 4px; background: var(--white); align-items: center; }
   .code-block { background: #111; border-radius: 4px; overflow: hidden; }
   .cb-tabs { display: flex; border-bottom: 1px solid #2a2a2a; padding: 0 16px; }
-  .cb-tab { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #666; background: none; border: none; padding: 10px 14px; border-bottom: 2px solid transparent; transition: color .12s, border-color .12s; }
+  .cb-tab { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--vds-text-subtle); background: none; border: none; padding: 10px 14px; border-bottom: 2px solid transparent; transition: color .12s, border-color .12s; }
   .cb-tab:hover { color: #ccc; }
-  .cb-tab.is-on { color: var(--brand); border-bottom-color: var(--brand); }
+  .cb-tab.is-on { color: var(--vds-brand-text); border-bottom-color: var(--brand); }
   .code-block pre { margin: 0; padding: 20px 24px; overflow-x: auto; }
   .code-block code { font-family: var(--mono); font-size: 12.5px; color: #e8e8e8; line-height: 1.85; white-space: pre; }
   .bs-scope * { cursor: auto !important; }

@@ -5,7 +5,7 @@ const { prev, next } = getPrevNext(Astro.url.pathname);
 ---
 
 {(prev || next) && (
-  <nav class="vds-prevnext" aria-label="Pagination">
+  <nav class="vds-prevnext" aria-label="Previous and next page">
     {prev ? (
       <a href={prev.href} class="vds-pn-card vds-pn-card--prev">
         <span class="vds-pn-kicker">
@@ -65,7 +65,7 @@ const { prev, next } = getPrevNext(Astro.url.pathname);
     margin: 0;
     background: var(--vds-surface-raised);
     border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-lg);
+    border-radius: var(--vds-radius-md);
     text-decoration: none;
     color: var(--vds-text);
     transition:
@@ -78,13 +78,11 @@ const { prev, next } = getPrevNext(Astro.url.pathname);
   .vds-pn-card:hover {
     border-color: var(--vds-brand-border);
     background: var(--vds-surface-hovered);
-    box-shadow: var(--vds-shadow-xs);
-    transform: translateY(-1px);
     text-decoration: none;
   }
 
   .vds-pn-card:focus-visible {
-    outline: 2px solid var(--vds-brand);
+    outline: 2px solid var(--vds-focus);
     outline-offset: 2px;
   }
 
@@ -97,11 +95,9 @@ const { prev, next } = getPrevNext(Astro.url.pathname);
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
     color: var(--vds-text-subtle);
     transition: color 0.18s var(--vds-ease);
   }
@@ -125,7 +121,7 @@ const { prev, next } = getPrevNext(Astro.url.pathname);
   }
 
   .vds-pn-title {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     line-height: 1.35;
     letter-spacing: -0.01em;
@@ -138,7 +134,7 @@ const { prev, next } = getPrevNext(Astro.url.pathname);
   }
 
   .vds-pn-meta {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 1.3;
     color: var(--vds-text-subtle);

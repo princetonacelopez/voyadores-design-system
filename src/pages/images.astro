@@ -27,7 +27,7 @@ const logos = [
 <BaseLayout title="Images" activeSection="images">
   <PageHeader
     eyebrow="Images"
-    title="Image Library"
+    title="Image library"
     description="Voyadores brand logos, product illustrations, and module background images used across the platform."
   />
 
@@ -64,13 +64,13 @@ const logos = [
 
   <!-- Module images -->
   <section class="sec">
-    <h2>Module Images</h2>
+    <h2>Module images</h2>
     <p class="sec-body">Photographic backgrounds used across application modules and landing screens.</p>
     <div class="login-grid">
       {[0,1,2,3,4].map(n => (
         <div class="login-item">
           <div class="login-canvas">
-            <img src={`/images/login/background-login-${n}.jpg`} alt={`Module background ${n}`} loading="lazy" />
+            <img src={`/images/login/background-login-${n}.${n > 1 ? 'JPG' : 'jpg'}`} alt={`Module background ${n}`} loading="lazy" />
           </div>
           <span class="img-label">Background {n}</span>
         </div>
@@ -104,9 +104,9 @@ const logos = [
     font-size: 20px; font-weight: 500; letter-spacing: -.4px; color: var(--black);
     margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--g5);
   }
-  .sec-body { font-size: 14px; font-weight: 500; color: var(--g2); line-height: 1.7; margin-bottom: 24px; }
+  .sec-body { font-size: 14px; font-weight: 500; color: var(--vds-text-muted); line-height: 1.7; margin-bottom: 24px; }
 
-  .img-label { display: block; font-size: 12px; font-weight: 500; color: var(--g2); margin-top: 8px; }
+  .img-label { display: block; font-size: 12px; font-weight: 500; color: var(--vds-text-muted); margin-top: 8px; }
 
   /* Logos */
   .logo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -144,7 +144,7 @@ const logos = [
   .gl-row:last-child { border-bottom: none; }
   .gl-row:hover { background: var(--g6); }
   .gl-title { font-weight: 600; color: var(--black); }
-  .gl-desc  { font-weight: 500; color: var(--g2); line-height: 1.5; }
+  .gl-desc  { font-weight: 500; color: var(--vds-text-muted); line-height: 1.5; }
 
   @media (max-width: 900px) {
     .illus-grid { grid-template-columns: repeat(3, 1fr); }

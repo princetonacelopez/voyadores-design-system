@@ -155,7 +155,7 @@ function schematicSvg(id: string): string {
 <BaseLayout title="Components" activeSection="components">
   <PageHeader
     eyebrow="Components"
-    title="Component Library"
+    title="Component library"
     description="Bootstrap 5.3 components themed for Voyadores, plus third-party integrations. Every component links to live demos and code reference."
   />
 
@@ -200,7 +200,6 @@ function schematicSvg(id: string): string {
         <div class="hub-body">
           <div class="hub-head">
             <span class="hub-title">{c.label}</span>
-            <i class="vi-regular vi-arrow-right hub-arrow" aria-hidden="true"></i>
           </div>
           <p class="hub-desc">{c.desc}</p>
           <span class="hub-chip">{c.categoryLabel}</span>
@@ -329,7 +328,6 @@ function schematicSvg(id: string): string {
   .pill-n {
     font-family: var(--mono);
     font-size: 11px;
-    opacity: 0.75;
   }
 
   .dir-live-count {
@@ -354,22 +352,20 @@ function schematicSvg(id: string): string {
     flex-direction: column;
     background: var(--vds-surface-raised);
     border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-xl);
+    border-radius: var(--vds-radius-lg);
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    box-shadow: var(--vds-shadow-xs);
-    transition: border-color .18s var(--vds-ease), box-shadow .18s var(--vds-ease), transform .18s var(--vds-ease);
+    transition: border-color .15s var(--vds-ease), background-color .15s var(--vds-ease);
   }
 
   .hub-card:hover {
     border-color: var(--vds-brand-border);
-    box-shadow: var(--vds-shadow-md);
-    transform: translateY(-2px);
+    background: var(--vds-surface-hovered);
   }
 
   .hub-card:focus-visible {
-    outline: 2px solid var(--vds-brand);
+    outline: 2px solid var(--vds-focus);
     outline-offset: 2px;
   }
 
@@ -419,11 +415,6 @@ function schematicSvg(id: string): string {
     color: var(--vds-brand-text);
   }
 
-  .hub-arrow {
-    font-size: 0.9rem;
-    color: var(--vds-text-subtle);
-    transition: transform .15s var(--vds-ease), color .15s var(--vds-ease);
-  }
   .hub-card:hover .hub-arrow {
     color: var(--vds-brand-text);
     transform: translateX(3px);

@@ -23,18 +23,18 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
 
 <BaseLayout title="Typography" activeSection="typography">
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </Fragment>
 
   <PageHeader
     eyebrow="Typography"
-    title="Type System"
+    title="Type system"
     description="Lexend is the primary typeface. Urbanist is the alternative sans-serif. Chivo Mono handles all code, tokens, and monospace contexts."
   />
 
   <!-- Font Tokens -->
   <section class="sec">
-    <h2>Font Tokens</h2>
+    <h2>Font tokens</h2>
     <div class="token-row">
       <div class="token-card token-card--primary">
         <div class="tk-top">
@@ -66,7 +66,7 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
   <!-- Interactive Live Type Tester -->
   <section class="sec">
     <div class="sec-hd">
-      <h2>Live Type Tester</h2>
+      <h2>Live type tester</h2>
       <button type="button" id="tt-reset" class="tt-reset-btn">Reset</button>
     </div>
     <div class="type-tester">
@@ -135,7 +135,7 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
 
   <!-- Type Scale -->
   <section class="sec">
-    <h2>Type Scale</h2>
+    <h2>Type scale</h2>
     <div class="scale-table">
       {typeScale.map(t => (
         <div class="st-row">
@@ -202,7 +202,7 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     <p class="sec-note">Monospace typeface — for CSS tokens, code examples, IDs, and tabular financial data.</p>
     <div class="specimen">
       <div class="sp-display sp-display--mono">Aa</div>
-      <p class="sp-pangram sp-pangram--mono">const voyadores = &#123; version: '1.1.0', primary: '#f7921e' &#125;;</p>
+      <p class="sp-pangram sp-pangram--mono">const voyadores = &#123; version: '1.0', primary: '#f7921e' &#125;;</p>
       <p class="sp-alpha sp-alpha--mono">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 0123456789</p>
       <div class="sp-weights">
         {chivoWeights.map(w => (
@@ -383,10 +383,8 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     flex-wrap: wrap;
   }
   .tk-badge {
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     padding: 2px 9px;
     border-radius: var(--vds-radius-pill);
     background: var(--vds-surface-sunken);
@@ -466,10 +464,8 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     justify-content: space-between;
   }
   .tt-label {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     color: var(--vds-text-subtle);
   }
   .tt-readout {

@@ -4,6 +4,9 @@ import {
   ECOSYSTEM_LINKS,
   resolveActiveTopTab,
 } from '../data/navigation';
+import logoLight from '../assets/brand/logo-light.svg?url&no-inline';
+import logoDark from '../assets/brand/logo-dark.svg?url&no-inline';
+import mark from '../assets/brand/mark.svg?url&no-inline';
 
 interface Props {
   activeSection?: string;
@@ -17,7 +20,6 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
 <header
   class:list={['vds-topbar', `vds-topbar--${layout}`]}
   id="vds-topbar"
-  role="banner"
 >
   <div class="vds-topbar-inner">
     <!-- Left: Mobile menu + Brand Lockup -->
@@ -26,7 +28,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
         type="button"
         class:list={['vds-icon-btn', 'vds-ham', { 'vds-ham--home': layout === 'home' }]}
         id="menu-toggle"
-        aria-label={layout === 'docs' ? 'Open navigation sidebar' : 'Open navigation menu'}
+        aria-label="Navigation menu"
         aria-expanded="false"
         aria-controls={layout === 'docs' ? 'sidebar' : 'vds-mobile-nav'}
       >
@@ -37,26 +39,26 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
         </span>
       </button>
 
-      <a href="/" class="vds-brand-link" aria-label="Voyadores Design System Home">
+      <a href="/" class="vds-brand-link" aria-label="Voyadores Design System home">
         <span class="vds-logo-desktop">
           <img
             class="vds-img-light"
-            src="/images/voyadores-logo-combination-horizontal-light.svg"
+            src={logoLight}
             alt="Voyadores"
-            width="124"
-            height="28"
+            width="133"
+            height="26"
           />
           <img
             class="vds-img-dark"
-            src="/images/voyadores-logo-combination-horizontal-dark.svg"
+            src={logoDark}
             alt="Voyadores"
-            width="124"
-            height="28"
+            width="133"
+            height="26"
           />
         </span>
         <span class="vds-logo-mobile">
           <img
-            src="/images/voyadores-logo-icon.svg"
+            src={mark}
             alt="Voyadores"
             width="30"
             height="30"
@@ -89,14 +91,13 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
         type="button"
         class="vds-search-trigger"
         id="vds-search-trigger"
-        aria-label="Search design system"
       >
         <svg class="vds-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
         <span class="vds-search-label">Search</span>
-        <kbd class="vds-kbd">⌘K</kbd>
+        <kbd class="vds-kbd" data-shortcut aria-hidden="true">⌘K</kbd>
       </button>
 
       <!-- Theme Toggle (Light / Dark / System) -->
@@ -104,8 +105,6 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
         type="button"
         class="vds-theme-toggle theme-toggle"
         id="theme-toggle-topbar"
-        aria-label="Toggle color theme"
-        title="Switch theme (Light / Dark / System)"
       >
         <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="5" />
@@ -127,6 +126,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
           <line x1="12" y1="17" x2="12" y2="21" />
         </svg>
         <span class="vds-theme-text">
+          <span class="vds-sr-only">Theme: </span>
           <span class="label-light">Light</span>
           <span class="label-dark">Dark</span>
           <span class="label-system">System</span>
@@ -138,42 +138,21 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
         <button
           type="button"
           class="vds-icon-btn vds-eco-btn"
-          id="vds-eco-trigger"
-          aria-label="Voyadores ecosystem apps"
-          aria-expanded="false"
-          aria-controls="vds-eco-popover"
-          title="Voyadores ecosystem"
+          popovertarget="vds-eco-popover"
+          aria-label="Voyadores sites"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <circle cx="3" cy="3" r="1.35" />
-            <circle cx="8" cy="3" r="1.35" />
-            <circle cx="13" cy="3" r="1.35" />
-            <circle cx="3" cy="8" r="1.35" />
-            <circle cx="8" cy="8" r="1.35" />
-            <circle cx="13" cy="8" r="1.35" />
-            <circle cx="3" cy="13" r="1.35" />
-            <circle cx="8" cy="13" r="1.35" />
-            <circle cx="13" cy="13" r="1.35" />
+            {[3, 8, 13].map((y) => [3, 8, 13].map((x) => <circle cx={x} cy={y} r="1.35" />))}
           </svg>
         </button>
 
-        <div
-          class="vds-eco-popover"
-          id="vds-eco-popover"
-          role="menu"
-          aria-label="Voyadores ecosystem"
-          hidden
-        >
-          <div class="vds-eco-header">
-            <span class="vds-eco-title">Voyadores Ecosystem</span>
-            <span class="vds-eco-sub">Switch destination</span>
-          </div>
+        <div class="vds-eco-popover" id="vds-eco-popover" popover>
+          <p class="vds-eco-title">Voyadores sites</p>
           <div class="vds-eco-list">
-            {ECOSYSTEM_LINKS.map((item) => (
+            {ECOSYSTEM_LINKS.filter((item) => item.icon !== 'layers').map((item) => (
               <a
                 href={item.href}
                 class="vds-eco-item"
-                role="menuitem"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -200,18 +179,10 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
                       <line x1="12" y1="17" x2="12.01" y2="17" />
                     </svg>
                   )}
-                  {item.icon === 'layers' && (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                      <polyline points="2 17 12 22 22 17" />
-                      <polyline points="2 12 12 17 22 12" />
-                    </svg>
-                  )}
                 </span>
                 <span class="vds-eco-copy">
                   <span class="vds-eco-item-top">
                     <span class="vds-eco-item-label">{item.label}</span>
-                    {item.badge && <span class="vds-eco-badge">{item.badge}</span>}
                   </span>
                   <span class="vds-eco-item-desc">{item.description}</span>
                 </span>
@@ -264,34 +235,6 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     background: var(--vds-surface);
     border: 0;
     border-bottom: 1px solid var(--vds-border);
-    transition:
-      background-color 0.22s var(--vds-ease),
-      border-color 0.22s var(--vds-ease),
-      box-shadow 0.22s var(--vds-ease),
-      backdrop-filter 0.22s var(--vds-ease);
-  }
-
-  /* Translucent frosted glass on homepage until scrolled */
-  .vds-topbar--home {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom-color: transparent;
-  }
-
-  :global([data-theme="dark"]) .vds-topbar--home {
-    background: rgba(22, 22, 22, 0.78);
-  }
-
-  .vds-topbar--home.is-scrolled {
-    background: rgba(255, 255, 255, 0.94);
-    border-bottom-color: var(--vds-border);
-    box-shadow: 0 1px 0 rgba(29, 26, 22, 0.04);
-  }
-
-  :global([data-theme="dark"]) .vds-topbar--home.is-scrolled {
-    background: rgba(22, 22, 22, 0.94);
-    box-shadow: 0 1px 0 rgba(255, 248, 240, 0.05);
   }
 
   .vds-topbar-inner {
@@ -303,12 +246,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     height: 100%;
     width: 100%;
     margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  .vds-topbar--home .vds-topbar-inner {
-    max-width: 1440px;
-    padding: 0 28px;
+    padding: 0 24px;
   }
 
   /* ── Left Cluster ────────────────────────────────────────────────────── */
@@ -337,7 +275,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
   }
 
   .vds-brand-link:focus-visible {
-    outline: 2px solid var(--vds-brand);
+    outline: 2px solid var(--vds-focus);
     outline-offset: 2px;
   }
 
@@ -366,16 +304,13 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
   .vds-brand-badge {
     display: inline-flex;
     align-items: center;
-    padding: 2px 8px;
+    padding-left: 10px;
+    border-left: 1px solid var(--vds-border);
     font-family: var(--font);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: 0.01em;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
     color: var(--vds-text-muted);
-    background: var(--vds-surface-sunken);
-    border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-pill);
     white-space: nowrap;
   }
 
@@ -398,7 +333,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     margin: 0;
     height: 100%;
     font-family: var(--font);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1;
     color: var(--vds-text-muted);
@@ -441,7 +376,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
   }
 
   .vds-topnav-tab:focus-visible {
-    outline: 2px solid var(--vds-brand);
+    outline: 2px solid var(--vds-focus);
     outline-offset: -4px;
     border-radius: var(--vds-radius-sm);
   }
@@ -461,7 +396,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     box-sizing: border-box;
     margin: 0;
     font-family: var(--font);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1;
     cursor: pointer;
@@ -477,7 +412,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
   .vds-icon-btn:focus-visible,
   .vds-search-trigger:focus-visible,
   .vds-theme-toggle:focus-visible {
-    outline: 2px solid var(--vds-brand);
+    outline: 2px solid var(--vds-focus);
     outline-offset: 2px;
   }
 
@@ -486,10 +421,10 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    height: 34px;
+    height: 36px;
     padding: 0 8px 0 11px;
     color: var(--vds-text-muted);
-    background: var(--vds-surface-sunken);
+    background: var(--vds-surface);
     border: 1px solid var(--vds-border);
     border-radius: var(--vds-radius-md);
   }
@@ -507,7 +442,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
   }
 
   .vds-search-label {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     padding-right: 12px;
   }
@@ -518,16 +453,16 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     align-items: center;
     justify-content: center;
     height: 20px;
+    min-width: 46px;
     padding: 0 6px;
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 500;
     line-height: 1;
     color: var(--vds-text-subtle);
     background: var(--vds-surface);
     border: 1px solid var(--vds-border);
     border-radius: var(--vds-radius-xs);
-    box-shadow: 0 1px 0 rgba(29, 26, 22, 0.06);
   }
 
   /* Theme Toggle */
@@ -536,7 +471,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 34px;
+    height: 36px;
     padding: 0 11px;
     color: var(--vds-text-muted);
     background: var(--vds-surface);
@@ -552,7 +487,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
   }
 
   .vds-theme-text {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1;
   }
@@ -568,8 +503,8 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     padding: 0;
     color: var(--vds-text-muted);
     background: transparent;
@@ -586,49 +521,28 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
 
   .vds-eco-popover {
     box-sizing: border-box;
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    width: 304px;
-    padding: 8px;
+    position: fixed;
+    inset: calc(var(--vds-topbar-h) + 4px) 16px auto auto;
+    width: 344px;
+    max-width: calc(100vw - 24px);
     margin: 0;
+    padding: 8px;
+    color: var(--vds-text);
     background: var(--vds-surface-overlay);
     border: 1px solid var(--vds-border-strong);
     border-radius: var(--vds-radius-lg);
     box-shadow: var(--vds-shadow-overlay);
-    z-index: 250;
-    transform-origin: top right;
-    animation: vdsPopIn 0.16s var(--vds-ease);
   }
 
-  .vds-eco-popover[hidden] {
-    display: none;
-  }
-
-  @keyframes vdsPopIn {
-    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  .vds-eco-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 8px 10px 10px;
-    margin-bottom: 4px;
-    border-bottom: 1px solid var(--vds-border);
+  @supports not selector(:popover-open) {
+    .vds-eco-wrap { display: none; }
   }
 
   .vds-eco-title {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--vds-text-heading);
-  }
-
-  .vds-eco-sub {
-    font-size: 11px;
-    font-weight: 400;
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 600;
     color: var(--vds-text-subtle);
   }
 
@@ -657,7 +571,7 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
   }
 
   .vds-eco-item:focus-visible {
-    outline: 2px solid var(--vds-brand);
+    outline: 2px solid var(--vds-focus);
     outline-offset: -2px;
   }
 
@@ -665,31 +579,13 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     flex-shrink: 0;
     border-radius: var(--vds-radius-md);
     border: 1px solid var(--vds-border);
     background: var(--vds-surface-sunken);
     color: var(--vds-text-heading);
-  }
-
-  .vds-eco-icon--app {
-    background: var(--vds-brand-subtle);
-    border-color: var(--vds-brand-border);
-    color: var(--vds-brand-text);
-  }
-
-  .vds-eco-icon--layers {
-    background: var(--vds-info-subtle);
-    border-color: transparent;
-    color: var(--vds-info-text);
-  }
-
-  .vds-eco-icon--help {
-    background: var(--vds-success-subtle);
-    border-color: transparent;
-    color: var(--vds-success-text);
   }
 
   .vds-eco-copy {
@@ -707,34 +603,17 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
   }
 
   .vds-eco-item-label {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 20px;
     color: var(--vds-text-heading);
   }
 
-  .vds-eco-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 1px 6px;
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    line-height: 1.35;
-    color: var(--vds-brand-text-strong);
-    background: var(--vds-brand-subtle);
-    border: 1px solid var(--vds-brand-border);
-    border-radius: var(--vds-radius-pill);
-  }
-
   .vds-eco-item-desc {
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 400;
-    line-height: 1.35;
-    color: var(--vds-text-subtle);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 18px;
+    color: var(--vds-text-muted);
   }
 
   .vds-eco-arrow {
@@ -773,15 +652,15 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     transform-origin: center;
   }
 
-  .vds-ham.open .vds-ham-lines span:nth-child(1) {
+  .vds-ham[aria-expanded="true"] .vds-ham-lines span:nth-child(1) {
     transform: translateY(6.1px) rotate(45deg);
   }
 
-  .vds-ham.open .vds-ham-lines span:nth-child(2) {
+  .vds-ham[aria-expanded="true"] .vds-ham-lines span:nth-child(2) {
     opacity: 0;
   }
 
-  .vds-ham.open .vds-ham-lines span:nth-child(3) {
+  .vds-ham[aria-expanded="true"] .vds-ham-lines span:nth-child(3) {
     transform: translateY(-6.1px) rotate(-45deg);
   }
 
@@ -852,23 +731,33 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
       display: inline-flex;
     }
 
-    .vds-search-label,
-    .vds-kbd,
-    .vds-theme-text {
+    .vds-kbd {
       display: none;
+    }
+
+    /* Icon-only, but still named for assistive tech */
+    .vds-search-label,
+    .vds-theme-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     .vds-search-trigger,
     .vds-theme-toggle {
-      width: 34px;
+      width: 40px;
+      height: 40px;
       padding: 0;
       justify-content: center;
     }
   }
 
   @media (max-width: 767px) {
-    .vds-topbar-inner,
-    .vds-topbar--home .vds-topbar-inner {
+    .vds-topbar-inner {
       padding: 0 12px;
       gap: 8px;
     }
@@ -886,93 +775,8 @@ const activeTab = resolveActiveTopTab(Astro.url.pathname, activeSection);
     }
 
     .vds-eco-popover {
-      position: fixed;
-      top: calc(var(--vds-topbar-h) + 6px);
-      right: 12px;
-      left: 12px;
+      inset: calc(var(--vds-topbar-h) + 4px) 12px auto 12px;
       width: auto;
     }
   }
 </style>
-
-<script is:inline>
-  (function () {
-    var topbar = document.getElementById('vds-topbar');
-    var searchBtn = document.getElementById('vds-search-trigger');
-    var ecoTrigger = document.getElementById('vds-eco-trigger');
-    var ecoPopover = document.getElementById('vds-eco-popover');
-    var mobileNav = document.getElementById('vds-mobile-nav');
-    var menuToggle = document.getElementById('menu-toggle');
-
-    // Scroll hairline shadow for home frosted topbar
-    if (topbar && topbar.classList.contains('vds-topbar--home')) {
-      var onScroll = function () {
-        topbar.classList.toggle('is-scrolled', window.scrollY > 12);
-      };
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-    }
-
-    // Open global search modal via custom event
-    if (searchBtn) {
-      searchBtn.addEventListener('click', function () {
-        document.dispatchEvent(new CustomEvent('vds:open-search'));
-      });
-    }
-
-    // Ecosystem popover toggle
-    function closeEco() {
-      if (!ecoPopover || !ecoTrigger) return;
-      ecoPopover.hidden = true;
-      ecoTrigger.setAttribute('aria-expanded', 'false');
-    }
-
-    if (ecoTrigger && ecoPopover) {
-      ecoTrigger.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var willOpen = ecoPopover.hidden;
-        ecoPopover.hidden = !willOpen;
-        ecoTrigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        if (mobileNav && !mobileNav.hidden) {
-          mobileNav.hidden = true;
-          if (menuToggle) {
-            menuToggle.classList.remove('open');
-            menuToggle.setAttribute('aria-expanded', 'false');
-          }
-        }
-      });
-
-      document.addEventListener('click', function (e) {
-        if (!ecoPopover.hidden && !ecoPopover.contains(e.target) && !ecoTrigger.contains(e.target)) {
-          closeEco();
-        }
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !ecoPopover.hidden) {
-          closeEco();
-          ecoTrigger.focus();
-        }
-      });
-    }
-
-    // Mobile dropdown toggle on home layout (docs layout handled in BaseLayout for Sidebar)
-    if (mobileNav && menuToggle) {
-      menuToggle.addEventListener('click', function () {
-        var willOpen = mobileNav.hidden;
-        mobileNav.hidden = !willOpen;
-        menuToggle.classList.toggle('open', willOpen);
-        menuToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        if (willOpen) closeEco();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !mobileNav.hidden) {
-          mobileNav.hidden = true;
-          menuToggle.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
-  })();
-</script>

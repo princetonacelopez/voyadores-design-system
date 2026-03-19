@@ -48,16 +48,16 @@ const tags = [
 ];
 ---
 
-<BaseLayout title="X (Twitter) Cards" activeSection="docs">
+<BaseLayout title="X (Twitter) cards" activeSection="docs">
   <PageHeader
     eyebrow="Documentation / SEO"
-    title="X (Twitter) Cards"
+    title="X (Twitter) cards"
     description="Twitter Cards (now X Cards) let you attach rich media previews to tweets. When someone shares a URL on X, the platform reads twitter: meta tags to build the card shown beneath the tweet."
   />
 
   <!-- How it works -->
   <div class="csec">
-    <h2 class="csec-heading">How X Cards Work</h2>
+    <h2 class="csec-heading">How X cards work</h2>
     <p class="csec-desc">When a URL is posted to X, the platform's crawler visits the page and reads <code>&lt;meta name="twitter:*"&gt;</code> tags from the <code>&lt;head&gt;</code>. If twitter: tags are missing, X automatically falls back to the page's Open Graph (<code>og:*</code>) tags. This means a well-implemented OG setup works on X with minimal extra work — you only need to add <code>twitter:card</code> to select the card layout.</p>
     <div class="info-box">
       <span class="info-icon">💡</span>
@@ -67,7 +67,7 @@ const tags = [
 
   <!-- Card types -->
   <div class="csec">
-    <h2 class="csec-heading">Card Types</h2>
+    <h2 class="csec-heading">Card types</h2>
     <p class="csec-desc">X supports four card types. <code>summary_large_image</code> is the most widely used for marketing and content pages.</p>
     <div class="card-types-grid">
       {cardTypes.map(c => (
@@ -98,7 +98,7 @@ const tags = [
 
   <!-- Tag reference -->
   <div class="csec">
-    <h2 class="csec-heading">Tag Reference</h2>
+    <h2 class="csec-heading">Tag reference</h2>
     <div class="tag-table">
       <div class="tag-thead">
         <span>Tag</span>
@@ -217,7 +217,7 @@ export const metadata: Metadata = {
 
   <!-- Image specs -->
   <div class="csec">
-    <h2 class="csec-heading">Image Specifications</h2>
+    <h2 class="csec-heading">Image specifications</h2>
     <div class="tips-grid">
       {[
         { label: 'summary_large_image', body: '1200×628 px (2:1 ratio). Minimum 300×157 px. Max 5 MB. JPEG or PNG. Displayed full-width above title.' },
@@ -237,7 +237,7 @@ export const metadata: Metadata = {
 
   <!-- Testing -->
   <div class="csec">
-    <h2 class="csec-heading">Testing &amp; Validation</h2>
+    <h2 class="csec-heading">Testing &amp; validation</h2>
     <p class="csec-desc">X caches card previews. After updating tags, use the Card Validator to force a re-fetch.</p>
     <div class="tools-list">
       {[
@@ -272,7 +272,7 @@ export const metadata: Metadata = {
 <style>
   .csec { margin-bottom: 56px; }
   .csec-heading { font-size: 16px; font-weight: 700; color: var(--black); margin: 0 0 8px; letter-spacing: -.01em; }
-  .csec-desc { font-size: 13px; color: var(--g2); line-height: 1.7; margin-bottom: 12px; max-width: 680px; }
+  .csec-desc { font-size: 13px; color: var(--vds-text-muted); line-height: 1.7; margin-bottom: 12px; max-width: 680px; }
   .csec-desc code { font-family: var(--mono); font-size: .875em; background: var(--g5); padding: 1px 5px; border-radius: 3px; color: var(--g1); }
 
   /* Info box */
@@ -289,48 +289,48 @@ export const metadata: Metadata = {
   .card-types-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .ct-card { border: 1px solid var(--g5); border-radius: 6px; overflow: hidden; }
   .ct-header { padding: 12px 16px; background: var(--g6); border-bottom: 1px solid var(--g5); display: flex; flex-direction: column; gap: 4px; }
-  .ct-type { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--brand); background: rgba(247,146,30,.1); padding: 2px 8px; border-radius: 4px; display: inline-block; width: fit-content; }
+  .ct-type { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--vds-brand-text-strong); background: rgba(247,146,30,.1); padding: 2px 8px; border-radius: 4px; display: inline-block; width: fit-content; }
   .ct-label { font-size: 13px; font-weight: 600; color: var(--black); }
-  .ct-desc { font-size: 13px; color: var(--g2); line-height: 1.6; padding: 12px 16px 0; margin: 0; }
+  .ct-desc { font-size: 13px; color: var(--vds-text-muted); line-height: 1.6; padding: 12px 16px 0; margin: 0; }
   .ct-meta { padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
-  .ct-meta-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--g3); }
+  .ct-meta-label { font-size: 12px; font-weight: 700; color: var(--vds-text-subtle); }
   .ct-tags { display: flex; flex-wrap: wrap; gap: 4px; }
   .ct-tag { font-family: var(--mono); font-size: 10px; padding: 2px 6px; border-radius: 3px; }
   .ct-tag.req { background: #fadcd9; color: #a1160a; }
-  .ct-tag.opt { background: var(--g5); color: var(--g2); }
-  .ct-img-spec { font-size: 12px; color: var(--g2); }
+  .ct-tag.opt { background: var(--g5); color: var(--vds-text-muted); }
+  .ct-img-spec { font-size: 12px; color: var(--vds-text-muted); }
 
   /* Tag table */
   .tag-table { border: 1px solid var(--g5); border-radius: 6px; overflow: hidden; }
   .tag-thead { display: grid; grid-template-columns: 210px 90px 1fr; background: var(--g6); border-bottom: 1px solid var(--g5); }
-  .tag-thead > span { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--g3); padding: 10px 14px; }
+  .tag-thead > span { font-size: 12px; font-weight: 700; color: var(--vds-text-subtle); padding: 10px 14px; }
   .tag-row { display: grid; grid-template-columns: 210px 90px 1fr; border-top: 1px solid var(--g5); align-items: start; }
   .tag-name { padding: 12px 14px; }
   .tag-name code { font-family: var(--mono); font-size: 12px; color: var(--g1); background: var(--g5); padding: 2px 6px; border-radius: 3px; }
   .tag-req  { padding: 12px 14px; }
-  .tag-desc { padding: 12px 14px 12px 0; font-size: 13px; color: var(--g2); line-height: 1.6; }
+  .tag-desc { padding: 12px 14px 12px 0; font-size: 13px; color: var(--vds-text-muted); line-height: 1.6; }
   .badge-req { display: inline-block; font-size: 10px; font-weight: 700; font-family: var(--mono); background: #fadcd9; color: #a1160a; padding: 2px 7px; border-radius: 100px; }
-  .badge-opt { display: inline-block; font-size: 10px; font-weight: 700; font-family: var(--mono); background: var(--g5); color: var(--g3); padding: 2px 7px; border-radius: 100px; }
+  .badge-opt { display: inline-block; font-size: 10px; font-weight: 700; font-family: var(--mono); background: var(--g5); color: var(--vds-text-muted); padding: 2px 7px; border-radius: 100px; }
 
   /* Tips grid */
   .tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .tip-card { border: 1px solid var(--g5); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
   .tip-title { font-size: 13px; font-weight: 700; color: var(--black); }
-  .tip-body  { font-size: 12px; color: var(--g2); line-height: 1.6; }
+  .tip-body  { font-size: 12px; color: var(--vds-text-muted); line-height: 1.6; }
 
   /* Tools list */
   .tools-list { display: flex; flex-direction: column; border: 1px solid var(--g5); border-radius: 6px; overflow: hidden; }
   .tool-row { display: grid; grid-template-columns: 240px 1fr; align-items: baseline; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--g5); }
   .tool-row:first-child { border-top: none; }
   .tool-name { font-size: 13px; font-weight: 600; color: var(--black); }
-  .tool-note { font-size: 13px; color: var(--g2); line-height: 1.5; }
+  .tool-note { font-size: 13px; color: var(--vds-text-muted); line-height: 1.5; }
 
   /* Code block */
   .code-block { background: #111; border-radius: 6px; overflow: hidden; }
   .cb-tabs { display: flex; border-bottom: 1px solid #2a2a2a; padding: 0 16px; }
-  .cb-tab { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #666; background: none; border: none; padding: 10px 14px; border-bottom: 2px solid transparent; transition: color .12s, border-color .12s; cursor: pointer; }
+  .cb-tab { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--vds-text-subtle); background: none; border: none; padding: 10px 14px; border-bottom: 2px solid transparent; transition: color .12s, border-color .12s; cursor: pointer; }
   .cb-tab:hover { color: #ccc; }
-  .cb-tab.is-on { color: var(--brand); border-bottom-color: var(--brand); }
+  .cb-tab.is-on { color: var(--vds-brand-text); border-bottom-color: var(--brand); }
   .code-block pre { margin: 0; padding: 20px 24px; overflow-x: auto; }
   .code-block code { font-family: var(--mono); font-size: 12.5px; color: #e8e8e8; line-height: 1.85; white-space: pre; }
 

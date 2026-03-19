@@ -143,9 +143,6 @@ const ecosystem = [
     <section class="sec">
       <h2>What is this?</h2>
       <div class="intro-callout">
-        <div class="callout-icon" aria-hidden="true">
-          <i class="vi-regular vi-sparkle"></i>
-        </div>
         <div class="callout-body">
           <p class="callout-lead">
             The Voyadores Design System brings together reusable components, content guidelines,
@@ -190,7 +187,6 @@ const ecosystem = [
             </span>
             <span class="cr-meta">
               <span class="cr-group">{item.group}</span>
-              <i class="vi-regular vi-arrow-right cr-arrow" aria-hidden="true"></i>
             </span>
           </a>
         ))}
@@ -225,20 +221,16 @@ const ecosystem = [
       <div class="version-card">
         <div class="ver-left">
           <div class="ver-top">
-            <span class="version-pill">
-              <span class="ver-dot" aria-hidden="true"></span>
-              v1.1.0
-            </span>
+            <span class="version-pill">v1.0</span>
             <span class="ver-date">March 2026</span>
           </div>
           <p class="ver-desc">
-            Unified Bootstrap 5.3 theme tokens, Lexend-first typography, expanded Philippine ecosystem
-            assets, and interactive documentation foundations.
+            Unified Bootstrap 5.3 theme tokens, Lexend-first typography, and interactive
+            documentation foundations.
           </p>
         </div>
         <a href="/components" class="ver-cta">
           Explore components
-          <i class="vi-regular vi-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
     </section>
@@ -265,27 +257,10 @@ const ecosystem = [
 
   /* Summary Callout */
   .intro-callout {
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    padding: 24px 26px;
+    padding: 20px 24px;
     background: var(--vds-surface-sunken);
     border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-xl);
-  }
-
-  .callout-icon {
-    width: 44px;
-    height: 44px;
     border-radius: var(--vds-radius-lg);
-    background: var(--vds-brand-subtle);
-    border: 1px solid var(--vds-brand-border);
-    color: var(--vds-brand-text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    flex-shrink: 0;
   }
 
   .callout-body {
@@ -323,15 +298,7 @@ const ecosystem = [
     padding: 22px;
     background: var(--vds-surface-raised);
     border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-xl);
-    box-shadow: var(--vds-shadow-xs);
-    transition: border-color .18s var(--vds-ease), box-shadow .18s var(--vds-ease), transform .18s var(--vds-ease);
-  }
-
-  .audience-card:hover {
-    border-color: var(--vds-border-strong);
-    box-shadow: var(--vds-shadow-sm);
-    transform: translateY(-2px);
+    border-radius: var(--vds-radius-lg);
   }
 
   .aud-icon {
@@ -390,7 +357,7 @@ const ecosystem = [
   }
 
   .contents-row:focus-visible {
-    outline: 2px solid var(--vds-brand);
+    outline: 2px solid var(--vds-focus);
     outline-offset: -2px;
   }
 
@@ -457,16 +424,7 @@ const ecosystem = [
     padding: 3px 10px;
   }
 
-  .cr-arrow {
-    font-size: 0.95rem;
-    color: var(--vds-text-subtle);
-    transition: transform .15s var(--vds-ease), color .15s var(--vds-ease);
-  }
 
-  .contents-row:hover .cr-arrow {
-    color: var(--vds-brand-text);
-    transform: translateX(3px);
-  }
 
   /* Ecosystem */
   .eco-grid {
@@ -482,17 +440,14 @@ const ecosystem = [
     padding: 20px;
     background: var(--vds-surface-raised);
     border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-xl);
+    border-radius: var(--vds-radius-lg);
     text-decoration: none;
     color: inherit;
-    box-shadow: var(--vds-shadow-xs);
-    transition: border-color .18s var(--vds-ease), box-shadow .18s var(--vds-ease), transform .18s var(--vds-ease);
+    transition: border-color .15s var(--vds-ease);
   }
 
   .eco-card:hover {
     border-color: var(--vds-brand-border);
-    box-shadow: var(--vds-shadow-sm);
-    transform: translateY(-2px);
   }
 
   .eco-top {
@@ -580,7 +535,6 @@ const ecosystem = [
   .version-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
     font-size: 12px;
     font-weight: 600;
     font-family: var(--mono);
@@ -588,14 +542,7 @@ const ecosystem = [
     background: var(--vds-brand-subtle);
     border: 1px solid var(--vds-brand-border);
     border-radius: var(--vds-radius-pill);
-    padding: 4px 12px;
-  }
-
-  .ver-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--vds-brand);
+    padding: 3px 10px;
   }
 
   .ver-date {
@@ -639,7 +586,7 @@ const ecosystem = [
     .eco-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 767px) {
-    .intro-callout { flex-direction: column; gap: 14px; padding: 20px; }
+    .intro-callout { padding: 18px 20px; }
     .cr-main { grid-template-columns: 1fr; gap: 2px; }
     .cr-group { display: none; }
     .version-card { flex-direction: column; align-items: flex-start; }

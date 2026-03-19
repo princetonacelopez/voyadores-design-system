@@ -2,7 +2,7 @@
     font-family: 'voyadores-icon-regular';
     src:  url('fonts/voyadores-icon-regular.eot?sam0ts');
     src:  url('fonts/voyadores-icon-regular.eot?sam0ts#iefix') format('embedded-opentype'),
-      url('fonts/voyadores-icon-regular.ttf?sam0ts') format('truetype'),
+      url('fonts/voyadores-icon-regular.woff2?sam0ts') format('woff2'),url('fonts/voyadores-icon-regular.ttf?sam0ts') format('truetype'),
       url('fonts/voyadores-icon-regular.woff?sam0ts') format('woff'),
       url('fonts/voyadores-icon-regular.svg?sam0ts#voyadores-icon-regular') format('svg');
     font-weight: normal;
@@ -14,7 +14,7 @@
     font-family: 'voyadores-icon-solid';
     src:  url('fonts/voyadores-icon-solid.eot?mnixei');
     src:  url('fonts/voyadores-icon-solid.eot?mnixei#iefix') format('embedded-opentype'),
-      url('fonts/voyadores-icon-solid.ttf?mnixei') format('truetype'),
+      url('fonts/voyadores-icon-solid.woff2?mnixei') format('woff2'),url('fonts/voyadores-icon-solid.ttf?mnixei') format('truetype'),
       url('fonts/voyadores-icon-solid.woff?mnixei') format('woff'),
       url('fonts/voyadores-icon-solid.svg?mnixei#voyadores-icon-solid') format('svg');
     font-weight: normal;

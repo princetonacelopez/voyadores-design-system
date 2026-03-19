@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 ---
-<BaseLayout title="Form Validation" activeSection="components">
+<BaseLayout title="Form validation" activeSection="components">
   <Fragment slot="head">
     <link rel="stylesheet" href="/css/bootstrap/bootstrap.voyadores.theme.min.css" />
     <link rel="stylesheet" href="/css/form-validation/form-validation.min.css" />
@@ -10,7 +10,7 @@ import PageHeader from '../../components/PageHeader.astro';
 
   <PageHeader
     eyebrow="Components / Others"
-    title="Form Validation"
+    title="Form validation"
     description="jQuery plugin for client-side form validation with built-in rules (required, email, minlength, pattern), custom validators, and Bootstrap-compatible error messages."
   />
 
@@ -160,6 +160,6 @@ $(function () {
   .code-block code { font-family: var(--mono); font-size: 13px; color: #f5f5f5; line-height: 1.8; white-space: pre; }
   .demo-area { padding: 24px; border: 1px solid var(--g5); border-radius: 2px; background: var(--white); }
   .bs-scope { cursor: auto; }
-  .req { color: #d91f11; }
+  .req { color: var(--vds-danger-text); }
   .fv-result { margin-top: 20px; padding: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; font-size: 12px; white-space: pre-wrap; font-family: var(--mono); }
 </style>

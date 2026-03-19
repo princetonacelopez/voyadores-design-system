@@ -1,183 +1,100 @@
 ---
 const roles = [
   {
-    icon: 'vi-palette',
     role: 'Designers',
-    summary: 'Start with shared Figma libraries, grid rules, and WCAG-ready color and type scales.',
     links: [
-      { label: 'Figma Libraries', href: '/figma-libraries' },
-      { label: 'Color & Type', href: '/color' },
+      { label: 'Figma libraries', href: '/figma-libraries' },
+      { label: 'UX design process', href: '/get-started/design/ux-design-process' },
+      { label: 'Color', href: '/color' },
+      { label: 'Spacing', href: '/components/bootstrap/spacing' },
     ],
   },
   {
-    icon: 'vi-laptop-code',
     role: 'Developers',
-    summary: 'Get up and running with Bootstrap 5.3 theme tokens, utility classes, and code patterns.',
     links: [
-      { label: 'Developer Setup', href: '/get-started/develop/developer-setup' },
-      { label: 'Bootstrap 5.3', href: '/components' },
+      { label: 'Developer setup', href: '/get-started/develop/developer-setup' },
+      { label: 'Components', href: '/components' },
+      { label: 'Code branching', href: '/get-started/develop/code-branching' },
+      { label: 'CDN files', href: '/resources' },
     ],
   },
   {
-    icon: 'vi-compass',
-    role: 'System Analysts',
-    summary: 'Align specs and acceptance criteria with UX process standards and accessibility checklists.',
+    role: 'System analysts',
     links: [
-      { label: 'UX Process', href: '/get-started/design/ux-design-process' },
       { label: 'Accessibility', href: '/get-started/design/accessibility' },
+      { label: 'QA item assignment', href: '/get-started/internal/qa-items-assignment-resolution-guidelines' },
+      { label: 'Changelog guidelines', href: '/get-started/internal/changelog-guidelines' },
+      { label: 'Plugin documentation', href: '/documentation' },
     ],
   },
   {
-    icon: 'vi-megaphone',
-    role: 'Sales & Brand',
-    summary: 'Download official lighthouse logo marks and keep messaging crisp across every touchpoint.',
+    role: 'Sales and brand',
     links: [
-      { label: 'Logo Assets', href: '/logo' },
-      { label: 'Content Guide', href: '/language-and-grammar' },
+      { label: 'Logo', href: '/logo' },
+      { label: 'Brand strategy', href: '/strategy' },
+      { label: 'Language and grammar', href: '/language-and-grammar' },
+      { label: 'Images', href: '/images' },
     ],
   },
 ];
 ---
 
-<section id="roles" class="vh-band vh-band--surface">
+<section class="vh-band vh-band--sunken" aria-labelledby="roles-title">
   <div class="vh-container">
-    <div class="vh-section-head">
-      <p class="vh-section-eyebrow">Start by Role</p>
-      <h2 class="vh-section-title">Tailored entry points for every discipline</h2>
-      <p class="vh-section-desc">
-        Jump straight to the guides, tokens, and assets built for the way your team works.
-      </p>
-    </div>
-
-    <div class="vh-roles-grid">
+    <h2 id="roles-title" class="vh-h2">Start with your role</h2>
+    <div class="roles">
       {roles.map((item) => (
-        <article class="vh-role-card">
-          <div class="vh-role-icon" aria-hidden="true">
-            <i class={`vi-regular ${item.icon}`}></i>
-          </div>
-          <h3 class="vh-role-title">{item.role}</h3>
-          <p class="vh-role-summary">{item.summary}</p>
-          <ul class="vh-role-links">
-            {item.links.map((link) => (
-              <li>
-                <a href={link.href} class="vh-role-link">
-                  <span>{link.label}</span>
-                  <i class="vi-regular vi-arrow-right" aria-hidden="true"></i>
-                </a>
-              </li>
-            ))}
+        <div>
+          <h3>{item.role}</h3>
+          <ul>
+            {item.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
           </ul>
-        </article>
+        </div>
       ))}
     </div>
   </div>
 </section>
 
 <style>
-  .vh-roles-grid {
+  .roles {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    gap: 40px 24px;
   }
 
-  .vh-role-card {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    border-radius: 18px;
-    background: var(--vds-surface-raised, #ffffff);
-    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.12));
-    transition: border-color 180ms ease,
-      transform 200ms var(--vds-ease, cubic-bezier(0.25, 1, 0.5, 1)),
-      box-shadow 200ms ease;
-  }
-
-  .vh-role-card:hover {
-    border-color: var(--vds-brand-border, color-mix(in srgb, #f7921e 45%, transparent));
-    transform: translateY(-2px);
-    box-shadow: var(--vds-shadow-sm, 0 8px 20px rgba(24, 18, 10, 0.05));
-  }
-
-  .vh-role-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: var(--vds-brand-subtle, #fcf3e8);
-    border: 1px solid var(--vds-brand-border, color-mix(in srgb, #f7921e 28%, transparent));
-    color: var(--vds-brand-text, #a35f10);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 19px;
-    margin-bottom: 18px;
-  }
-
-  .vh-role-title {
+  h3 {
     margin: 0 0 8px;
-    font-family: var(--font, 'Lexend', sans-serif);
-    font-size: 1.08rem;
+    font-size: 20px;
     font-weight: 600;
-    letter-spacing: -0.015em;
-    color: var(--vds-text-heading, #181614);
+    line-height: 28px;
+    color: var(--vds-text-heading);
   }
 
-  .vh-role-summary {
-    margin: 0 0 20px;
-    font-size: 0.875rem;
-    line-height: 1.55;
-    color: var(--vds-text-muted, #52504c);
-    flex: 1;
-  }
-
-  .vh-role-links {
+  ul {
     list-style: none;
     margin: 0;
-    padding: 14px 0 0;
-    border-top: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    padding: 0;
   }
 
-  .vh-role-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 4px 0;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--vds-brand-text, #a35f10);
+  li a {
+    display: block;
+    padding: 8px 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--vds-brand-text);
     text-decoration: none;
-    transition: color 140ms ease;
   }
 
-  .vh-role-link:hover {
-    color: var(--vds-brand-text-strong, #794509);
+  li a:hover {
+    color: var(--vds-brand-text-strong);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  :global([data-theme='dark']) .vh-role-link:hover {
-    color: #fcca91;
+  @media (max-width: 900px) {
+    .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-
-  .vh-role-link .vi-regular {
-    font-size: 14px;
-    transition: transform 160ms var(--vds-ease, cubic-bezier(0.25, 1, 0.5, 1));
-  }
-
-  .vh-role-link:hover .vi-regular {
-    transform: translateX(3px);
-  }
-
-  @media (max-width: 1024px) {
-    .vh-roles-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 600px) {
-    .vh-roles-grid {
-      grid-template-columns: 1fr;
-    }
+  @media (max-width: 480px) {
+    .roles { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   }
 </style>

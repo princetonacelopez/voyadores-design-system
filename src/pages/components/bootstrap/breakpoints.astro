@@ -26,7 +26,7 @@ const breakpoints = [
 
   <!-- Reference table -->
   <div class="csec">
-    <h2 class="csec-heading">Reference Table</h2>
+    <h2 class="csec-heading">Reference table</h2>
     <p class="csec-desc">All seven VDS breakpoints with their min-widths, class infixes, and container max-widths. Values differ from stock Bootstrap 5.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="display:block;padding:0">
@@ -38,7 +38,7 @@ const breakpoints = [
               <th>Min width</th>
               <th>Class infix</th>
               <th>Container max-width</th>
-              <th style="color:#aaa;font-weight:400">Note</th>
+              <th style="color:var(--vds-text-subtle);font-weight:400">Note</th>
             </tr>
           </thead>
           <tbody>
@@ -54,7 +54,7 @@ const breakpoints = [
                   }
                 </td>
                 <td><code>{bp.container}</code></td>
-                <td style="font-size:12px;color:#888">{bp.note}</td>
+                <td style="font-size:12px;color:var(--vds-text-subtle)">{bp.note}</td>
               </tr>
             ))}
           </tbody>
@@ -80,7 +80,7 @@ const breakpoints = [
 
   <!-- Comparison: VDS vs Bootstrap -->
   <div class="csec">
-    <h2 class="csec-heading">VDS vs Stock Bootstrap 5</h2>
+    <h2 class="csec-heading">VDS vs stock Bootstrap 5</h2>
     <p class="csec-desc">VDS shifts breakpoints to better match modern device widths and adds a seventh tier for ultra-wide displays.</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="display:block;padding:0">
@@ -90,12 +90,12 @@ const breakpoints = [
           </thead>
           <tbody>
             <tr><td>xs</td><td><code>0</code></td><td><code>0</code></td><td class="text-muted">—</td></tr>
-            <tr><td>sm</td><td><code>576px</code></td><td><code class="text-warning">600px</code></td><td style="font-size:12px;color:#888">+24px</td></tr>
+            <tr><td>sm</td><td><code>576px</code></td><td><code class="fw-bold">600px</code></td><td style="font-size:12px;color:var(--vds-text-subtle)">+24px</td></tr>
             <tr><td>md</td><td><code>768px</code></td><td><code>768px</code></td><td class="text-muted">—</td></tr>
-            <tr><td>lg</td><td><code>992px</code></td><td><code class="text-warning">1024px</code></td><td style="font-size:12px;color:#888">+32px</td></tr>
-            <tr><td>xl</td><td><code>1200px</code></td><td><code class="text-warning">1280px</code></td><td style="font-size:12px;color:#888">+80px</td></tr>
-            <tr><td>xxl</td><td><code>1400px</code></td><td><code class="text-warning">1440px</code></td><td style="font-size:12px;color:#888">+40px</td></tr>
-            <tr class="table-success"><td>xxxl</td><td><span class="text-muted fst-italic">not in Bootstrap</span></td><td><code>1600px</code></td><td style="font-size:12px;color:#077d55;font-weight:600">VDS only</td></tr>
+            <tr><td>lg</td><td><code>992px</code></td><td><code class="fw-bold">1024px</code></td><td style="font-size:12px;color:var(--vds-text-subtle)">+32px</td></tr>
+            <tr><td>xl</td><td><code>1200px</code></td><td><code class="fw-bold">1280px</code></td><td style="font-size:12px;color:var(--vds-text-subtle)">+80px</td></tr>
+            <tr><td>xxl</td><td><code>1400px</code></td><td><code class="fw-bold">1440px</code></td><td style="font-size:12px;color:var(--vds-text-subtle)">+40px</td></tr>
+            <tr class="table-success"><td>xxxl</td><td><span class="text-muted fst-italic">not in Bootstrap</span></td><td><code>1600px</code></td><td style="font-size:12px;color:var(--vds-success-text);font-weight:600">VDS only</td></tr>
           </tbody>
         </table>
       </div>
@@ -104,7 +104,7 @@ const breakpoints = [
 
   <!-- Usage patterns -->
   <div class="csec">
-    <h2 class="csec-heading">Usage Patterns</h2>
+    <h2 class="csec-heading">Usage patterns</h2>
     <p class="csec-desc">Append the infix <code>-{'{bp}'}</code> to most utility classes. xs has no infix — it's the default (mobile-first).</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="flex-direction:column;align-items:flex-start;gap:10px">
@@ -160,7 +160,7 @@ const breakpoints = [
 
   <!-- Live responsive demo -->
   <div class="csec">
-    <h2 class="csec-heading">Live Demo</h2>
+    <h2 class="csec-heading">Live demo</h2>
     <p class="csec-desc">Resize your browser to see columns reflow across VDS breakpoints: 1 col → 2 col (sm 600px) → 3 col (lg 1024px) → 4 col (xl 1280px).</p>
     <div class="demo">
       <div class="demo-preview bs-scope" style="display:block;padding:16px">
@@ -168,7 +168,7 @@ const breakpoints = [
           <div class="row g-3">
             {['1','2','3','4'].map(n => (
               <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-                <div class="p-4 bg-primary text-white rounded text-center" style="font-size:13px">
+                <div class="p-4 text-bg-primary rounded text-center" style="font-size:13px">
                   col {n}
                 </div>
               </div>
@@ -215,15 +215,15 @@ const breakpoints = [
 <style>
   .csec { margin-bottom: 56px; }
   .csec-heading { font-size: 16px; font-weight: 700; color: var(--black); margin: 0 0 8px; letter-spacing: -.01em; }
-  .csec-desc { font-size: 13px; font-weight: 400; color: var(--g2); line-height: 1.7; margin-bottom: 16px; }
+  .csec-desc { font-size: 13px; font-weight: 400; color: var(--vds-text-muted); line-height: 1.7; margin-bottom: 16px; }
   .csec-desc code { font-family: var(--mono); font-size: .875em; background: var(--g5); padding: 1px 5px; border-radius: 3px; color: var(--g1); }
   .demo { margin-bottom: 16px; }
   .demo-preview { display: flex; flex-wrap: wrap; gap: 8px; padding: 28px; border: 1px solid var(--g5); border-radius: 4px; background: var(--white); align-items: center; }
   .code-block { background: #111; border-radius: 4px; overflow: hidden; }
   .cb-tabs { display: flex; border-bottom: 1px solid #2a2a2a; padding: 0 16px; }
-  .cb-tab { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #666; background: none; border: none; padding: 10px 14px; border-bottom: 2px solid transparent; transition: color .12s, border-color .12s; }
+  .cb-tab { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--vds-text-subtle); background: none; border: none; padding: 10px 14px; border-bottom: 2px solid transparent; transition: color .12s, border-color .12s; }
   .cb-tab:hover { color: #ccc; }
-  .cb-tab.is-on { color: var(--brand); border-bottom-color: var(--brand); }
+  .cb-tab.is-on { color: var(--vds-brand-text); border-bottom-color: var(--brand); }
   .code-block pre { margin: 0; padding: 20px 24px; overflow-x: auto; }
   .code-block code { font-family: var(--mono); font-size: 12.5px; color: #e8e8e8; line-height: 1.85; white-space: pre; }
   .bs-scope * { cursor: auto !important; }

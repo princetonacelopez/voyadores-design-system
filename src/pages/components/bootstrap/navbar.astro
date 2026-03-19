@@ -19,7 +19,7 @@ import PageHeader from '../../../components/PageHeader.astro';
         <nav class="navbar navbar-expand-lg bg-body-tertiary px-3" style="border-radius:4px">
           <div class="container-fluid px-0">
             <a class="navbar-brand" href="#">Voyadores</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navDemo">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navDemo" aria-controls="navDemo" aria-expanded="false" aria-label="Toggle navigation">
               <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navDemo">
@@ -98,7 +98,7 @@ import PageHeader from '../../../components/PageHeader.astro';
   /* Sections */
   .csec { margin-bottom: 72px; scroll-margin-top: 24px; }
   .csec-desc {
-    font-size: 13px; font-weight: 400; color: var(--g2);
+    font-size: 13px; font-weight: 400; color: var(--vds-text-muted);
     line-height: 1.7; margin-bottom: 20px;
   }
   .csec-desc code {
@@ -125,14 +125,13 @@ import PageHeader from '../../../components/PageHeader.astro';
     border-bottom: 1px solid #2a2a2a; padding: 0 16px;
   }
   .cb-tab {
-    font-family: var(--mono); font-size: 11px; font-weight: 500;
-    letter-spacing: .04em; text-transform: uppercase;
-    color: #666; background: none; border: none;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    color: var(--vds-text-subtle); background: none; border: none;
     padding: 10px 14px; border-bottom: 2px solid transparent;
     transition: color .12s, border-color .12s;
   }
   .cb-tab:hover  { color: #ccc; }
-  .cb-tab.is-on  { color: var(--brand); border-bottom-color: var(--brand); }
+  .cb-tab.is-on  { color: var(--vds-brand-text); border-bottom-color: var(--brand); }
   .code-block pre { margin: 0; padding: 20px 24px; overflow-x: auto; }
   .code-block code {
     font-family: var(--mono); font-size: 12.5px;

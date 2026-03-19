@@ -80,16 +80,16 @@ const examples = [
 ];
 ---
 
-<BaseLayout title="UTM Parameters" activeSection="docs">
+<BaseLayout title="UTM parameters" activeSection="docs">
   <PageHeader
     eyebrow="Documentation / SEO"
-    title="UTM Parameters"
+    title="UTM parameters"
     description="UTM parameters are query string tags appended to URLs to track the source, medium, and campaign of traffic in Google Analytics, GA4, and other analytics platforms."
   />
 
   <!-- What are UTMs -->
   <div class="csec">
-    <h2 class="csec-heading">What are UTM Parameters?</h2>
+    <h2 class="csec-heading">What are UTM parameters?</h2>
     <p class="csec-desc">UTM stands for <strong>Urchin Tracking Module</strong> — named after Urchin Software, acquired by Google in 2005 to become Google Analytics. UTM parameters are appended to a destination URL as a query string and are read by analytics tools to attribute sessions to specific campaigns.</p>
     <p class="csec-desc">Example URL with UTMs:</p>
     <div class="url-example">
@@ -108,7 +108,7 @@ const examples = [
 
   <!-- Parameters reference -->
   <div class="csec">
-    <h2 class="csec-heading">Parameters Reference</h2>
+    <h2 class="csec-heading">Parameters reference</h2>
     <p class="csec-desc">GA4 reads all six UTM parameters. The first three (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>) are required for attribution to work correctly.</p>
     <div class="param-table">
       <div class="pt-thead">
@@ -136,7 +136,7 @@ const examples = [
 
   <!-- Medium taxonomy -->
   <div class="csec">
-    <h2 class="csec-heading">Standard Medium Values</h2>
+    <h2 class="csec-heading">Standard medium values</h2>
     <p class="csec-desc">Use a consistent <code>utm_medium</code> taxonomy across your team. GA4 uses medium to group sessions into Default Channel Groups (Paid Search, Email, Social, etc.). Non-standard values will land in "Unassigned".</p>
     <div class="medium-grid">
       {mediums.map(m => (
@@ -150,7 +150,7 @@ const examples = [
 
   <!-- Examples -->
   <div class="csec">
-    <h2 class="csec-heading">Real-World Examples</h2>
+    <h2 class="csec-heading">Real-world examples</h2>
     <p class="csec-desc">Copy and adapt these patterns for your campaigns. Replace placeholder values with your actual campaign names.</p>
     <div class="examples-list">
       {examples.map(e => (
@@ -164,7 +164,7 @@ const examples = [
 
   <!-- Naming conventions -->
   <div class="csec">
-    <h2 class="csec-heading">Naming Conventions</h2>
+    <h2 class="csec-heading">Naming conventions</h2>
     <p class="csec-desc">UTM values are case-sensitive in GA4. <code>Email</code> and <code>email</code> appear as two separate dimensions. Agree on and enforce a naming convention across your team.</p>
     <div class="tips-grid">
       {[
@@ -239,7 +239,7 @@ const examples = [
 <style>
   .csec { margin-bottom: 56px; }
   .csec-heading { font-size: 16px; font-weight: 700; color: var(--black); margin: 0 0 8px; letter-spacing: -.01em; }
-  .csec-desc { font-size: 13px; color: var(--g2); line-height: 1.7; margin-bottom: 12px; max-width: 680px; }
+  .csec-desc { font-size: 13px; color: var(--vds-text-muted); line-height: 1.7; margin-bottom: 12px; max-width: 680px; }
   .csec-desc code { font-family: var(--mono); font-size: .875em; background: var(--g5); padding: 1px 5px; border-radius: 3px; color: var(--g1); }
   .csec-desc strong { color: var(--black); }
 
@@ -251,32 +251,32 @@ const examples = [
     overflow-x: auto; white-space: nowrap;
     word-break: keep-all;
   }
-  .ue-base    { color: #aaa; }
-  .ue-sep     { color: #555; }
+  .ue-base    { color: #c7c3bd; }
+  .ue-sep     { color: var(--vds-text-subtle); }
   .ue-key     { color: #f9b361; }
   .ue-val     { color: #77dd77; }
 
   /* Parameter table */
   .param-table { border: 1px solid var(--g5); border-radius: 6px; overflow: hidden; }
   .pt-thead { display: grid; grid-template-columns: 180px 90px 1fr 200px; background: var(--g6); border-bottom: 1px solid var(--g5); }
-  .pt-thead > span { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--g3); padding: 10px 14px; }
+  .pt-thead > span { font-size: 12px; font-weight: 700; color: var(--vds-text-subtle); padding: 10px 14px; }
   .pt-row { display: grid; grid-template-columns: 180px 90px 1fr 200px; border-top: 1px solid var(--g5); align-items: start; }
   .pt-param { padding: 12px 14px; }
-  .pt-param code { font-family: var(--mono); font-size: 12px; color: var(--brand); background: rgba(247,146,30,.08); padding: 2px 6px; border-radius: 3px; }
+  .pt-param code { font-family: var(--mono); font-size: 12px; color: var(--vds-brand-text); background: rgba(247,146,30,.08); padding: 2px 6px; border-radius: 3px; }
   .pt-req   { padding: 12px 14px; }
-  .pt-desc  { padding: 12px 14px 12px 0; font-size: 13px; color: var(--g2); line-height: 1.6; }
+  .pt-desc  { padding: 12px 14px 12px 0; font-size: 13px; color: var(--vds-text-muted); line-height: 1.6; }
   .pt-ex    { padding: 12px 14px 12px 0; display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
-  .ex-tag   { font-family: var(--mono); font-size: 10px; background: var(--g5); color: var(--g2); padding: 2px 6px; border-radius: 3px; }
+  .ex-tag   { font-family: var(--mono); font-size: 10px; background: var(--g5); color: var(--vds-text-muted); padding: 2px 6px; border-radius: 3px; }
   .badge-req { display: inline-block; font-size: 10px; font-weight: 700; font-family: var(--mono); background: #fadcd9; color: #a1160a; padding: 2px 7px; border-radius: 100px; }
-  .badge-opt { display: inline-block; font-size: 10px; font-weight: 700; font-family: var(--mono); background: var(--g5); color: var(--g3); padding: 2px 7px; border-radius: 100px; }
+  .badge-opt { display: inline-block; font-size: 10px; font-weight: 700; font-family: var(--mono); background: var(--g5); color: var(--vds-text-muted); padding: 2px 7px; border-radius: 100px; }
 
   /* Medium grid */
   .medium-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid var(--g5); border-radius: 6px; overflow: hidden; }
   .medium-row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-top: 1px solid var(--g5); border-right: 1px solid var(--g5); }
   .medium-row:nth-child(even) { border-right: none; }
   .medium-row:nth-child(-n+2) { border-top: none; }
-  .medium-val { font-family: var(--mono); font-size: 12px; color: var(--brand); background: rgba(247,146,30,.08); padding: 2px 8px; border-radius: 3px; min-width: 100px; flex-shrink: 0; }
-  .medium-desc { font-size: 13px; color: var(--g2); }
+  .medium-val { font-family: var(--mono); font-size: 12px; color: var(--vds-brand-text); background: rgba(247,146,30,.08); padding: 2px 8px; border-radius: 3px; min-width: 100px; flex-shrink: 0; }
+  .medium-desc { font-size: 13px; color: var(--vds-text-muted); }
 
   /* Examples */
   .examples-list { display: flex; flex-direction: column; gap: 8px; }
@@ -284,22 +284,22 @@ const examples = [
   .ex-scenario { display: block; padding: 10px 14px; font-size: 12px; font-weight: 600; color: var(--black); background: var(--g6); border-bottom: 1px solid var(--g5); }
   .ex-url {
     padding: 12px 14px; font-family: var(--mono); font-size: 12px; color: var(--g1);
-    line-height: 1.6; word-break: break-all; background: #0a0a0a; color: #aaa;
+    line-height: 1.6; word-break: break-all; background: #0a0a0a; color: #c7c3bd;
   }
 
   /* Tips grid */
   .tips-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .tip-card { border: 1px solid var(--g5); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
   .tip-title { font-size: 12px; font-weight: 700; color: var(--black); }
-  .tip-body  { font-size: 12px; color: var(--g2); line-height: 1.6; }
+  .tip-body  { font-size: 12px; color: var(--vds-text-muted); line-height: 1.6; }
 
   /* Channel table */
   .channel-table { border: 1px solid var(--g5); border-radius: 6px; overflow: hidden; }
   .ch-thead { display: grid; grid-template-columns: 160px 1fr 1fr; background: var(--g6); border-bottom: 1px solid var(--g5); }
-  .ch-thead > span { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--g3); padding: 10px 14px; }
+  .ch-thead > span { font-size: 12px; font-weight: 700; color: var(--vds-text-subtle); padding: 10px 14px; }
   .ch-row { display: grid; grid-template-columns: 160px 1fr 1fr; border-top: 1px solid var(--g5); align-items: center; }
   .ch-name { padding: 10px 14px; font-size: 13px; font-weight: 600; color: var(--black); }
-  .ch-val  { padding: 10px 14px; font-size: 12px; color: var(--g2); }
+  .ch-val  { padding: 10px 14px; font-size: 12px; color: var(--vds-text-muted); }
   .ch-val code { font-family: var(--mono); font-size: 11px; background: var(--g5); padding: 1px 5px; border-radius: 3px; color: var(--g1); }
 
   /* Tools list */
@@ -307,7 +307,7 @@ const examples = [
   .tool-row { display: grid; grid-template-columns: 240px 1fr; align-items: baseline; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--g5); }
   .tool-row:first-child { border-top: none; }
   .tool-name { font-size: 13px; font-weight: 600; color: var(--black); }
-  .tool-note { font-size: 13px; color: var(--g2); line-height: 1.5; }
+  .tool-note { font-size: 13px; color: var(--vds-text-muted); line-height: 1.5; }
 
   @media (max-width: 1100px) {
     .tips-grid { grid-template-columns: repeat(2, 1fr); }

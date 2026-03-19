@@ -4,6 +4,8 @@ import {
   SIDEBAR_GROUPS,
   normalizePath,
 } from '../data/navigation';
+import logoLight from '../assets/brand/logo-light.svg?url&no-inline';
+import logoDark from '../assets/brand/logo-dark.svg?url&no-inline';
 
 interface Props {
   activeSection?: string;
@@ -28,12 +30,12 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
 }
 ---
 
-<aside id="sidebar" class="vds-sidebar" aria-label="Documentation navigation" data-active-section={activeSection}>
+<nav id="sidebar" class="vds-sidebar" aria-label="All pages" data-active-section={activeSection}>
   <!-- Mobile Drawer Header -->
   <div class="vds-sb-mobile-head">
     <a href="/" class="vds-sb-mobile-logo" aria-label="Voyadores Home">
-      <img class="vds-img-light" src="/images/voyadores-logo-combination-horizontal-light.svg" alt="Voyadores" width="122" height="28" />
-      <img class="vds-img-dark" src="/images/voyadores-logo-combination-horizontal-dark.svg" alt="Voyadores" width="122" height="28" />
+      <img class="vds-img-light" src={logoLight} alt="Voyadores" width="123" height="24" loading="lazy" />
+      <img class="vds-img-dark" src={logoDark} alt="Voyadores" width="123" height="24" loading="lazy" />
     </a>
     <button type="button" class="vds-sb-close" id="vds-sidebar-close" aria-label="Close navigation menu">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -53,8 +55,8 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
       type="search"
       id="vds-sb-filter"
       class="vds-sb-filter"
-      placeholder="Filter navigation..."
-      aria-label="Filter navigation links"
+      placeholder="Filter pages"
+      aria-label="Filter pages"
       autocomplete="off"
       spellcheck="false"
     />
@@ -73,7 +75,7 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
   </div>
 
   <!-- Navigation Tree -->
-  <nav class="vds-sb-nav" id="vds-sb-nav" aria-label="Sidebar">
+  <div class="vds-sb-nav" id="vds-sb-nav">
     <!-- Top flat Design System links -->
     <div class="vds-sb-section vds-sb-section--top" data-sb-section>
       {DESIGN_SYSTEM_LINKS.map((item) => (
@@ -84,7 +86,6 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
           aria-current={isActiveHref(item.href) ? 'page' : undefined}
         >
           <span class="vds-sb-link-label">{item.label}</span>
-          {item.badge && <span class="vds-sb-badge">{item.badge}</span>}
         </a>
       ))}
     </div>
@@ -106,10 +107,10 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
             aria-expanded={open ? 'true' : 'false'}
             aria-controls={`${group.id}-panel`}
           >
-            <span class="vds-sb-group-label">{group.label}</span>
             <svg class="vds-sb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
+              <polyline points="9 6 15 12 9 18" />
             </svg>
+            <span class="vds-sb-group-label">{group.label}</span>
           </button>
 
           <div class="vds-sb-group-items" id={`${group.id}-panel`}>
@@ -122,8 +123,7 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
                   aria-current={isActiveHref(item.href) ? 'page' : undefined}
                 >
                   <span class="vds-sb-link-label">{item.label}</span>
-                  {item.badge && <span class="vds-sb-badge">{item.badge}</span>}
-                </a>
+                        </a>
               ))}
 
               {group.subgroups && group.subgroups.map((sub) => {
@@ -144,11 +144,10 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
                       aria-expanded={subOpen ? 'true' : 'false'}
                       aria-controls={`${sub.id}-panel`}
                     >
-                      <span class="vds-sb-subgroup-label">{sub.label}</span>
-                      <span class="vds-sb-count">{sub.items.length}</span>
-                      <svg class="vds-sb-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="6 9 12 15 18 9" />
+                              <svg class="vds-sb-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 6 15 12 9 18" />
                       </svg>
+                      <span class="vds-sb-subgroup-label">{sub.label}</span>
                     </button>
 
                     <div class="vds-sb-subgroup-items" id={`${sub.id}-panel`}>
@@ -161,8 +160,7 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
                             aria-current={isActiveHref(item.href) ? 'page' : undefined}
                           >
                             <span class="vds-sb-link-label">{item.label}</span>
-                            {item.badge && <span class="vds-sb-badge">{item.badge}</span>}
-                          </a>
+                                            </a>
                         ))}
                       </div>
                     </div>
@@ -178,146 +176,19 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
     <!-- Filter Empty State -->
     <div class="vds-sb-empty" id="vds-sb-empty" hidden>
       <p class="vds-sb-empty-title">No matching pages</p>
-      <p class="vds-sb-empty-desc">Try searching globally with <kbd class="vds-sb-empty-kbd">⌘K</kbd>.</p>
+      <p class="vds-sb-empty-desc">Search also looks at descriptions. Press <kbd class="vds-sb-empty-kbd" data-shortcut>⌘K</kbd>.</p>
     </div>
-  </nav>
-
-  <!-- Utility Footer -->
-  <div class="vds-sb-footer">
-    <a href="/resources" class:list={['vds-sb-util-link', { 'is-on': isActiveHref('/resources') }]}>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="7 10 12 15 17 10" />
-        <line x1="12" y1="15" x2="12" y2="3" />
-      </svg>
-      <span>CDN &amp; Assets</span>
-      <span class="vds-sb-version">v1.1.0</span>
-    </a>
   </div>
-</aside>
 
-<script is:inline>
-  (function () {
-    var sidebar = document.getElementById('sidebar');
-    if (!sidebar) return;
-
-    // Collapsible group / subgroup toggle
-    sidebar.querySelectorAll('[data-group]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-group');
-        var el = id ? document.getElementById(id) : null;
-        if (!el) return;
-        var open = el.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    });
-
-    // Live filter input
-    var input = document.getElementById('vds-sb-filter');
-    var clearBtn = document.getElementById('vds-sb-filter-clear');
-    var emptyState = document.getElementById('vds-sb-empty');
-    var allLinks = Array.from(sidebar.querySelectorAll('[data-sb-item]'));
-    var allGroups = Array.from(sidebar.querySelectorAll('[data-sb-group]'));
-    var allSubgroups = Array.from(sidebar.querySelectorAll('[data-sb-subgroup]'));
-    var topSection = sidebar.querySelector('[data-sb-section]');
-
-    function applyFilter() {
-      if (!input) return;
-      var q = input.value.trim().toLowerCase();
-      if (clearBtn) clearBtn.hidden = q.length === 0;
-
-      if (!q) {
-        allLinks.forEach(function (a) { a.hidden = false; });
-        allSubgroups.forEach(function (sg) {
-          sg.hidden = false;
-          var def = sg.getAttribute('data-default-open') === 'true';
-          sg.classList.toggle('is-open', def);
-          var btn = sg.querySelector('[data-group]');
-          if (btn) btn.setAttribute('aria-expanded', def ? 'true' : 'false');
-        });
-        allGroups.forEach(function (g) {
-          g.hidden = false;
-          var def = g.getAttribute('data-default-open') === 'true';
-          g.classList.toggle('is-open', def);
-          var btn = g.querySelector('[data-group]');
-          if (btn) btn.setAttribute('aria-expanded', def ? 'true' : 'false');
-        });
-        if (topSection) topSection.hidden = false;
-        if (emptyState) emptyState.hidden = true;
-        return;
-      }
-
-      var totalMatches = 0;
-
-      allLinks.forEach(function (a) {
-        var text = (a.getAttribute('data-sb-item') || '') + ' ' + (a.textContent || '').toLowerCase();
-        var match = text.indexOf(q) !== -1;
-        a.hidden = !match;
-        if (match) totalMatches++;
-      });
-
-      if (topSection) {
-        var topHasMatch = Array.from(topSection.querySelectorAll('[data-sb-item]')).some(function (a) {
-          return !a.hidden;
-        });
-        topSection.hidden = !topHasMatch;
-      }
-
-      allSubgroups.forEach(function (sg) {
-        var hasMatch = Array.from(sg.querySelectorAll('[data-sb-item]')).some(function (a) {
-          return !a.hidden;
-        });
-        sg.hidden = !hasMatch;
-        if (hasMatch) {
-          sg.classList.add('is-open');
-          var btn = sg.querySelector('[data-group]');
-          if (btn) btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-
-      allGroups.forEach(function (g) {
-        var hasMatch = Array.from(g.querySelectorAll('[data-sb-item]')).some(function (a) {
-          return !a.hidden;
-        });
-        g.hidden = !hasMatch;
-        if (hasMatch) {
-          g.classList.add('is-open');
-          var btn = g.querySelector('[data-group]');
-          if (btn) btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-
-      if (emptyState) emptyState.hidden = totalMatches > 0;
-    }
-
-    if (input) {
-      input.addEventListener('input', applyFilter);
-      input.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && input.value) {
-          e.stopPropagation();
-          input.value = '';
-          applyFilter();
-        }
-      });
-    }
-
-    if (clearBtn && input) {
-      clearBtn.addEventListener('click', function () {
-        input.value = '';
-        applyFilter();
-        input.focus();
-      });
-    }
-
-    // Keep active item visible inside sidebar scroll container on initial load
-    var activeItem = sidebar.querySelector('.is-on[aria-current="page"]');
-    if (activeItem && typeof activeItem.scrollIntoView === 'function') {
-      requestAnimationFrame(function () {
-        activeItem.scrollIntoView({ block: 'nearest' });
-      });
-    }
-  })();
-</script>
+  <a href="/resources" class:list={['vds-sb-util-link', { 'is-on': isActiveHref('/resources') }]} aria-current={isActiveHref('/resources') ? 'page' : undefined}>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
+    </svg>
+    CDN files and assets
+  </a>
+</nav>
 
 <style>
   /* ── Sidebar Shell (Bootstrap-immune explicit resets) ────────────────── */
@@ -371,8 +242,8 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     margin: 0;
     border: 1px solid var(--vds-border);
@@ -391,15 +262,14 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
   .vds-sb-filter-wrap {
     box-sizing: border-box;
     position: relative;
-    padding: 14px 14px 10px;
+    padding: 16px 16px 8px;
     flex-shrink: 0;
-    border-bottom: 1px solid var(--vds-border);
   }
 
   .vds-sb-filter-icon {
     position: absolute;
-    left: 24px;
-    top: calc(50% + 2px);
+    left: 28px;
+    top: calc(50% + 4px);
     transform: translateY(-50%);
     color: var(--vds-text-subtle);
     pointer-events: none;
@@ -409,18 +279,17 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
     box-sizing: border-box;
     display: block;
     width: 100%;
-    height: 34px;
+    height: 36px;
     margin: 0;
-    padding: 0 28px 0 32px;
+    padding: 0 32px 0 36px;
     font-family: var(--font);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     line-height: 1.4;
     color: var(--vds-text-heading);
-    background: var(--vds-surface-sunken);
-    border: 1px solid var(--vds-border);
+    background: var(--vds-surface);
+    border: 1px solid var(--vds-border-strong);
     border-radius: var(--vds-radius-md);
-    outline: none;
     appearance: none;
     -webkit-appearance: none;
     transition: border-color 0.15s var(--vds-ease), background-color 0.15s var(--vds-ease), box-shadow 0.15s var(--vds-ease);
@@ -438,23 +307,22 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
     border-color: var(--vds-border-strong);
   }
 
-  .vds-sb-filter:focus {
-    background: var(--vds-surface);
-    border-color: var(--vds-brand);
-    box-shadow: 0 0 0 3px var(--vds-brand-subtle);
+  .vds-sb-filter:focus-visible {
+    outline: 2px solid var(--vds-focus);
+    outline-offset: -1px;
   }
 
   .vds-sb-filter-clear {
     box-sizing: border-box;
     position: absolute;
-    right: 20px;
-    top: calc(50% + 2px);
+    right: 24px;
+    top: calc(50% + 4px);
     transform: translateY(-50%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     padding: 0;
     margin: 0;
     border: 0;
@@ -479,406 +347,174 @@ function isGroupOpen(group: (typeof SIDEBAR_GROUPS)[number]): boolean {
     flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 10px 10px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    padding: 8px 16px 24px;
     scrollbar-width: thin;
     scrollbar-color: var(--vds-border) transparent;
   }
 
-  .vds-sb-nav::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  .vds-sb-nav::-webkit-scrollbar-thumb {
-    background: var(--vds-border);
-    border-radius: 6px;
-  }
-
-  .vds-sb-section--top {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    padding-bottom: 10px;
-    margin-bottom: 6px;
-    border-bottom: 1px solid var(--vds-border);
-  }
-
-  .vds-sb-section--top[hidden] {
-    display: none;
-  }
-
-  /* ── Group Header ────────────────────────────────────────────────────── */
-  .vds-sb-group {
-    margin: 0;
-    padding: 0;
-  }
-
-  .vds-sb-group[hidden] {
-    display: none;
-  }
-
-  .vds-sb-group + .vds-sb-group {
-    margin-top: 4px;
-    padding-top: 6px;
-    border-top: 1px solid var(--vds-border);
-  }
-
-  .vds-sb-group-btn {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    margin: 0;
-    padding: 7px 10px;
-    border: 0;
-    border-radius: var(--vds-radius-sm);
-    background: transparent;
-    font-family: var(--font);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--vds-text-subtle);
-    cursor: pointer;
-    text-align: left;
-    transition: color 0.14s var(--vds-ease), background-color 0.14s var(--vds-ease);
-  }
-
-  .vds-sb-group-btn:hover {
-    color: var(--vds-text-heading);
-    background: var(--vds-surface-hovered);
-  }
-
-  .vds-sb-group-btn:focus-visible {
-    outline: 2px solid var(--vds-brand);
-    outline-offset: -2px;
-  }
-
-  .vds-sb-group-label {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .vds-sb-chevron {
-    flex-shrink: 0;
-    opacity: 0.7;
-    transition: transform 0.22s var(--vds-ease);
-  }
-
-  .vds-sb-group.is-open > .vds-sb-group-btn .vds-sb-chevron,
-  .vds-sb-subgroup.is-open > .vds-sb-subgroup-btn .vds-sb-chevron {
-    transform: rotate(180deg);
-  }
-
-  .vds-sb-group-items,
-  .vds-sb-subgroup-items {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.24s var(--vds-ease);
-  }
-
-  .vds-sb-group.is-open > .vds-sb-group-items,
-  .vds-sb-subgroup.is-open > .vds-sb-subgroup-items {
-    grid-template-rows: 1fr;
-  }
-
+  .vds-sb-section--top,
+  .vds-sb-group,
   .vds-sb-group-inner,
   .vds-sb-subgroup-inner {
-    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 1px;
   }
 
-  .vds-sb-group.is-open > .vds-sb-group-items > .vds-sb-group-inner {
-    padding-top: 2px;
-    padding-bottom: 4px;
-  }
-
-  /* ── Sub-groups ──────────────────────────────────────────────────────── */
-  .vds-sb-subgroup[hidden] {
+  .vds-sb-nav [hidden] {
     display: none;
   }
 
-  .vds-sb-subgroup-btn {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    width: 100%;
-    margin: 2px 0 0;
-    padding: 6px 10px 6px 14px;
-    border: 0;
-    border-radius: var(--vds-radius-sm);
-    background: transparent;
-    font-family: var(--font);
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--vds-text-muted);
-    cursor: pointer;
-    text-align: left;
-    transition: color 0.14s var(--vds-ease), background-color 0.14s var(--vds-ease);
-  }
-
-  .vds-sb-subgroup-btn:hover {
-    color: var(--vds-text-heading);
-    background: var(--vds-surface-hovered);
-  }
-
-  .vds-sb-subgroup-btn:focus-visible {
-    outline: 2px solid var(--vds-brand);
-    outline-offset: -2px;
-  }
-
-  .vds-sb-subgroup-label {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .vds-sb-count {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    color: var(--vds-text-subtle);
-    padding: 1px 5px;
-    border-radius: var(--vds-radius-pill);
-    background: var(--vds-surface-sunken);
-  }
-
-  .vds-sb-subgroup-inner {
-    margin-left: 16px;
-    padding-left: 8px;
-    border-left: 1px solid var(--vds-border);
-  }
-
-  .vds-sb-subgroup.is-open > .vds-sb-subgroup-items > .vds-sb-subgroup-inner {
-    margin-top: 2px;
-    margin-bottom: 4px;
-  }
-
-  /* ── Links & Active State ────────────────────────────────────────────── */
+  /* ── Rows: one height, one type size. Depth is shown by indent. ───────── */
+  .vds-sb-group-btn,
+  .vds-sb-subgroup-btn,
   .vds-sb-link,
-  .vds-sb-sublink {
-    box-sizing: border-box;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 0;
-    font-family: var(--font);
-    line-height: 1.35;
-    text-decoration: none;
-    border-radius: var(--vds-radius-sm);
-    color: var(--vds-text-muted);
-    transition: color 0.14s var(--vds-ease), background-color 0.14s var(--vds-ease);
-  }
-
-  .vds-sb-link {
-    padding: 7px 10px 7px 14px;
-    font-size: 13.5px;
-    font-weight: 500;
-  }
-
-  .vds-sb-link--top {
-    padding-left: 10px;
-    font-weight: 500;
-  }
-
-  .vds-sb-sublink {
-    padding: 6px 10px;
-    font-size: 13px;
-    font-weight: 450;
-  }
-
-  .vds-sb-link[hidden],
-  .vds-sb-sublink[hidden] {
-    display: none;
-  }
-
-  .vds-sb-link-label {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .vds-sb-link:hover,
-  .vds-sb-sublink:hover {
-    color: var(--vds-text-heading);
-    background: var(--vds-surface-hovered);
-    text-decoration: none;
-  }
-
-  .vds-sb-link:focus-visible,
-  .vds-sb-sublink:focus-visible {
-    outline: 2px solid var(--vds-brand);
-    outline-offset: -2px;
-  }
-
-  /* Active Pill + 2px Brand Left Rail */
-  .vds-sb-link.is-on,
-  .vds-sb-sublink.is-on {
-    background: var(--vds-brand-subtle);
-    color: var(--vds-brand-text);
-    font-weight: 600;
-  }
-
-  .vds-sb-link.is-on::before,
-  .vds-sb-sublink.is-on::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 5px;
-    bottom: 5px;
-    width: 2.5px;
-    border-radius: 2px;
-    background: var(--vds-brand);
-  }
-
-  .vds-sb-sublink.is-on::before {
-    left: -9px;
-  }
-
-  .vds-sb-badge {
-    flex-shrink: 0;
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    line-height: 1.3;
-    padding: 1px 6px;
-    border-radius: var(--vds-radius-pill);
-    background: var(--vds-surface-sunken);
-    border: 1px solid var(--vds-border);
-    color: var(--vds-text-subtle);
-  }
-
-  .is-on .vds-sb-badge {
-    background: var(--vds-surface);
-    border-color: var(--vds-brand-border);
-    color: var(--vds-brand-text-strong);
-  }
-
-  /* Empty state */
-  .vds-sb-empty {
-    padding: 28px 14px;
-    text-align: center;
-  }
-
-  .vds-sb-empty[hidden] {
-    display: none;
-  }
-
-  .vds-sb-empty-title {
-    margin: 0 0 6px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--vds-text-heading);
-  }
-
-  .vds-sb-empty-desc {
-    margin: 0;
-    font-size: 12px;
-    color: var(--vds-text-subtle);
-  }
-
-  .vds-sb-empty-kbd {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    padding: 1px 5px;
-    background: var(--vds-surface-sunken);
-    border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-xs);
-    color: var(--vds-text-muted);
-  }
-
-  /* ── Sidebar Utility Footer ──────────────────────────────────────────── */
-  .vds-sb-footer {
-    box-sizing: border-box;
-    flex-shrink: 0;
-    padding: 10px;
-    border-top: 1px solid var(--vds-border);
-    background: var(--vds-surface);
-  }
-
+  .vds-sb-sublink,
   .vds-sb-util-link {
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 8px 10px;
+    gap: 4px;
+    width: 100%;
+    min-height: 32px;
+    margin: 0;
+    padding: 6px 8px 6px var(--indent, 28px);
+    border: 0;
+    border-radius: var(--vds-radius-sm);
+    background: transparent;
     font-family: var(--font);
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.3;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
     color: var(--vds-text-muted);
-    background: var(--vds-surface-sunken);
-    border: 1px solid var(--vds-border);
-    border-radius: var(--vds-radius-md);
+    text-align: left;
     text-decoration: none;
-    transition: background-color 0.14s var(--vds-ease), border-color 0.14s var(--vds-ease), color 0.14s var(--vds-ease);
+    cursor: pointer;
   }
 
-  .vds-sb-util-link:hover {
-    color: var(--vds-text-heading);
-    background: var(--vds-surface-hovered);
-    border-color: var(--vds-border-strong);
-    text-decoration: none;
-  }
-
-  .vds-sb-util-link.is-on {
-    color: var(--vds-brand-text);
-    background: var(--vds-brand-subtle);
-    border-color: var(--vds-brand-border);
-  }
-
-  .vds-sb-util-link > span:first-of-type {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .vds-sb-version {
-    font-family: var(--mono);
-    font-size: 10.5px;
+  .vds-sb-group-btn {
+    --indent: 8px;
     font-weight: 500;
+    color: var(--vds-text-heading);
+  }
+  .vds-sb-link--top {
+    font-weight: 500;
+    color: var(--vds-text-heading);
+  }
+  .vds-sb-group-inner {
+    --indent: 44px;
+  }
+  .vds-sb-subgroup-btn {
+    --indent: 24px;
+  }
+  .vds-sb-subgroup-inner {
+    --indent: 56px;
+  }
+
+  @media (hover: hover) {
+    .vds-sb-group-btn:hover,
+    .vds-sb-subgroup-btn:hover,
+    .vds-sb-link:hover,
+    .vds-sb-sublink:hover,
+    .vds-sb-util-link:hover {
+      color: var(--vds-text-heading);
+      background: var(--vds-surface-hovered);
+    }
+  }
+
+  .vds-sidebar :is(a, button):focus-visible {
+    outline: 2px solid var(--vds-focus);
+    outline-offset: -2px;
+  }
+
+  .vds-sidebar .is-on {
+    background: var(--vds-brand-subtle);
+    color: var(--vds-brand-text);
+    font-weight: 600;
+  }
+
+  .vds-sb-chevron {
+    flex-shrink: 0;
+    width: 16px;
     color: var(--vds-text-subtle);
+    transition: transform 0.15s var(--vds-ease);
+  }
+  .vds-sb-group.is-open > .vds-sb-group-btn .vds-sb-chevron,
+  .vds-sb-subgroup.is-open > .vds-sb-subgroup-btn .vds-sb-chevron {
+    transform: rotate(90deg);
+  }
+
+  /* Closed panels leave the tab order too */
+  .vds-sb-group-items,
+  .vds-sb-subgroup-items {
+    display: none;
+  }
+  .vds-sb-group.is-open > .vds-sb-group-items,
+  .vds-sb-subgroup.is-open > .vds-sb-subgroup-items {
+    display: block;
+  }
+
+  .vds-sb-link-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .vds-sb-empty {
+    padding: 24px 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .vds-sb-empty-title {
+    margin: 0 0 4px;
+    font-weight: 600;
+    color: var(--vds-text-heading);
+  }
+  .vds-sb-empty-desc {
+    margin: 0;
+    color: var(--vds-text-muted);
+  }
+  .vds-sb-empty-kbd {
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .vds-sb-util-link {
+    --indent: 24px;
+    gap: 8px;
+    flex-shrink: 0;
+    min-height: 48px;
+    border-top: 1px solid var(--vds-border);
+    border-radius: 0;
+    color: var(--vds-text-heading);
+    font-weight: 500;
   }
 
   /* ── Mobile Drawer Mode (< 960px matches TopNav breakpoint) ──────────── */
   @media (max-width: 960px) {
     .vds-sidebar {
       top: 0;
-      bottom: 0;
-      width: min(300px, 88vw);
+      width: min(320px, 88vw);
       z-index: 260;
+      visibility: hidden;
       transform: translateX(-100%);
-      transition:
-        transform 0.26s var(--vds-ease),
-        background-color 0.2s var(--vds-ease),
-        border-color 0.2s var(--vds-ease);
-      box-shadow: none;
+      transition: transform 0.22s var(--vds-ease), visibility 0s 0.22s;
     }
-
     .vds-sidebar.open {
-      transform: translateX(0);
+      visibility: visible;
+      transform: none;
+      transition: transform 0.22s var(--vds-ease);
       box-shadow: var(--vds-shadow-overlay);
     }
-
     .vds-sb-mobile-head {
       display: flex;
     }
-
+    .vds-sb-filter {
+      font-size: 16px;
+    }
     .vds-sb-link,
     .vds-sb-sublink,
     .vds-sb-group-btn,
     .vds-sb-subgroup-btn {
-      min-height: 40px;
+      min-height: 44px;
     }
   }
 </style>

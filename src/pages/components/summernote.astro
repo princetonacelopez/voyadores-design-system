@@ -69,6 +69,17 @@ $(function () {
       ['view',   ['codeview']],
     ],
   });
+
+  // Name the controls for screen readers; Summernote only sets tooltips.
+  var $editor = $('#summernote').next('.note-editor');
+  $editor.find('.note-editable').attr('aria-label', 'Editor content');
+  $editor.find('.note-resizebar').removeAttr('aria-label');
+  $editor.find('.note-btn').each(function () {
+    var icon = this.querySelector('[class*="note-icon-"]');
+    var key = icon && icon.className.replace(/.*note-icon-/, '').replace(/-/g, ' ').trim();
+    var name = this.getAttribute('aria-label') || this.title || this.getAttribute('data-bs-original-title') || this.getAttribute('data-original-title') || key;
+    if (name) this.setAttribute('aria-label', name);
+  });
 });
 </script>
 

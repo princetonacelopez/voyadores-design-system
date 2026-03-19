@@ -3,14 +3,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 ---
 
-<BaseLayout title="Navs &amp; Tabs" activeSection="components">
+<BaseLayout title="Navs &amp; tabs" activeSection="components">
   <Fragment slot="head">
     <link rel="stylesheet" href="/css/bootstrap/bootstrap.voyadores.theme.min.css" />
   </Fragment>
 
   <PageHeader
     eyebrow="Components / Bootstrap"
-    title="Navs &amp; Tabs"
+    title="Navs &amp; tabs"
     description="Use .nav with .nav-tabs or .nav-pills. Pair with .tab-content / .tab-pane and Bootstrap JS for switching behavior."
   />
 
@@ -122,7 +122,7 @@ document.getElementById('myTabs').addEventListener('shown.bs.tab', event =&gt; {
   /* Sections */
   .csec { margin-bottom: 72px; scroll-margin-top: 24px; }
   .csec-desc {
-    font-size: 13px; font-weight: 400; color: var(--g2);
+    font-size: 13px; font-weight: 400; color: var(--vds-text-muted);
     line-height: 1.7; margin-bottom: 20px;
   }
   .csec-desc code {
@@ -149,14 +149,13 @@ document.getElementById('myTabs').addEventListener('shown.bs.tab', event =&gt; {
     border-bottom: 1px solid #2a2a2a; padding: 0 16px;
   }
   .cb-tab {
-    font-family: var(--mono); font-size: 11px; font-weight: 500;
-    letter-spacing: .04em; text-transform: uppercase;
-    color: #666; background: none; border: none;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    color: var(--vds-text-subtle); background: none; border: none;
     padding: 10px 14px; border-bottom: 2px solid transparent;
     transition: color .12s, border-color .12s;
   }
   .cb-tab:hover  { color: #ccc; }
-  .cb-tab.is-on  { color: var(--brand); border-bottom-color: var(--brand); }
+  .cb-tab.is-on  { color: var(--vds-brand-text); border-bottom-color: var(--brand); }
   .code-block pre { margin: 0; padding: 20px 24px; overflow-x: auto; }
   .code-block code {
     font-family: var(--mono); font-size: 12.5px;

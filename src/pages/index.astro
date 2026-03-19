@@ -1,10 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionRail from '../components/home/SectionRail.astro';
 import HeroSection from '../components/home/HeroSection.astro';
-import ProductShowcase from '../components/home/ProductShowcase.astro';
 import BentoPillars from '../components/home/BentoPillars.astro';
-import PhilippinesSpotlight from '../components/home/PhilippinesSpotlight.astro';
 import RolePathways from '../components/home/RolePathways.astro';
 import EcosystemBand from '../components/home/EcosystemBand.astro';
 ---
@@ -15,158 +12,39 @@ import EcosystemBand from '../components/home/EcosystemBand.astro';
   activeSection="home"
   layout="home"
 >
-  <div class="vh-home">
-    <SectionRail />
-    <HeroSection />
-    <ProductShowcase />
-    <BentoPillars />
-    <PhilippinesSpotlight />
-    <RolePathways />
-    <EcosystemBand />
-  </div>
+  <HeroSection />
+  <BentoPillars />
+  <RolePathways />
+  <EcosystemBand />
 </BaseLayout>
 
 <style is:global>
-  .vh-home {
-    width: 100%;
-    font-family: var(--font, 'Lexend', sans-serif);
-    color: var(--vds-text, #272727);
-    background: var(--vds-surface, #ffffff);
-  }
-
   .vh-container {
+    box-sizing: border-box;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1264px;
     margin: 0 auto;
     padding: 0 32px;
   }
 
-  .vh-band {
-    width: 100%;
-    padding: 88px 0;
-    border-bottom: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
-    scroll-margin-top: 64px;
-  }
+  .vh-band { padding: 96px 0; }
+  .vh-band--sunken { background: var(--vds-surface-sunken); }
 
-  .vh-band--surface {
-    background: var(--vds-surface, #ffffff);
-  }
-
-  .vh-band--sunken {
-    background: var(--vds-surface-sunken, #f6f5f3);
-  }
-
-  .vh-section-head {
-    max-width: 640px;
-    margin-bottom: 44px;
-  }
-
-  .vh-section-head--center {
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-  }
-
-  .vh-section-eyebrow {
-    margin: 0 0 10px;
-    font-family: var(--mono, 'Chivo Mono', monospace);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--vds-brand-text, #a35f10);
-  }
-
-  .vh-section-title {
-    margin: 0 0 14px;
-    font-family: var(--font, 'Lexend', sans-serif);
-    font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+  .vh-h2 {
+    margin: 0 0 40px;
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
     font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    color: var(--vds-text-heading, #181614);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--vds-text-heading);
   }
 
-  .vh-section-desc {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--vds-text-muted, #52504c);
+  @media (max-width: 960px) {
+    .vh-container { padding: 0 24px; }
+    .vh-band { padding: 64px 0; }
+    .vh-h2 { margin-bottom: 28px; }
   }
-
-  /* Shared pills */
-  .vh-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border-radius: var(--vds-radius-pill, 9999px);
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.25;
-    white-space: nowrap;
-  }
-
-  .vh-pill--brand {
-    background: var(--vds-brand-subtle, #fcf3e8);
-    color: var(--vds-brand-text, #a35f10);
-    border: 1px solid var(--vds-brand-border, color-mix(in srgb, #f7921e 28%, transparent));
-  }
-
-  .vh-pill--neutral {
-    background: var(--vds-surface-sunken, #f6f5f3);
-    color: var(--vds-text-muted, #52504c);
-    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.1));
-  }
-
-  .vh-pill--subtle {
-    background: var(--vds-surface-sunken, #f6f5f3);
-    color: var(--vds-text-heading, #181614);
-    border: 1px solid var(--vds-border, rgba(29, 26, 22, 0.08));
-  }
-
-  /* Shared arrow link */
-  .vh-link-arrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--vds-brand-text, #a35f10);
-    text-decoration: none;
-    margin-top: 4px;
-  }
-
-  .vh-link-arrow--sm {
-    font-size: 0.85rem;
-    margin-top: 2px;
-  }
-
-  .vh-link-arrow .vi-regular {
-    font-size: 15px;
-    transition: transform 160ms var(--vds-ease, cubic-bezier(0.25, 1, 0.5, 1));
-  }
-
-  a:hover > .vh-link-arrow .vi-regular,
-  .vh-link-arrow:hover .vi-regular {
-    transform: translateX(3px);
-  }
-
-  /* Safe fallback if paired theme helper classes aren't loaded yet */
-  .vh-home .vds-img-dark { display: none; }
-  [data-theme='dark'] .vh-home .vds-img-light { display: none; }
-  [data-theme='dark'] .vh-home .vds-img-dark { display: block; }
-
-  @media (max-width: 720px) {
-    .vh-container {
-      padding: 0 20px;
-    }
-
-    .vh-band {
-      padding: 60px 0;
-    }
-
-    .vh-section-head {
-      margin-bottom: 32px;
-    }
+  @media (max-width: 639px) {
+    .vh-container { padding: 0 16px; }
   }
 </style>
