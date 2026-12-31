@@ -229,12 +229,14 @@ const guidelines = [
   }
 
   .g-item {
-    display: flex; align-items: flex-start; gap: 10px;
+    display: flex; align-items: baseline;gap: 10px;
   }
 
   .g-item-dot {
     flex-shrink: 0; width: 5px; height: 5px; border-radius: 50%;
-    background: var(--g3); margin-top: 6px;
+    background: var(--g3);
+    position: relative;
+    top: -2px;
   }
 
   .g-item-label {

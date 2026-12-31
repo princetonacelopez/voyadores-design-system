@@ -225,10 +225,6 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     <div class="code-card">
       <div class="code-head">
         <span class="code-lang">CSS</span>
-        <button type="button" id="copy-usage-btn" class="code-copy-btn">
-          <i class="vi-regular vi-copy" aria-hidden="true"></i>
-          Copy
-        </button>
       </div>
       <pre><code id="usage-code">.element &#123;
   font-family: var(--vds-font-sans-serif);   /* "Lexend" */
@@ -311,20 +307,6 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
       });
       render();
     });
-
-    var copyBtn = document.getElementById('copy-usage-btn');
-    var codeEl = document.getElementById('usage-code');
-    copyBtn && codeEl && copyBtn.addEventListener('click', function () {
-      var text = codeEl.textContent || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          copyBtn.textContent = 'Copied!';
-          setTimeout(function () {
-            copyBtn.innerHTML = '<i class="vi-regular vi-copy" aria-hidden="true"></i> Copy';
-          }, 1600);
-        });
-      }
-    });
   })();
 </script>
 
@@ -377,10 +359,11 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
   }
   .tk-top {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
     flex-wrap: wrap;
+    flex-direction: column;
   }
   .tk-badge {
     font-size: 12px;
@@ -467,12 +450,14 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     font-size: 12px;
     font-weight: 600;
     color: var(--vds-text-subtle);
+    line-height: 18px;
   }
   .tt-readout {
     font-family: var(--mono);
     font-size: 11.5px;
     font-weight: 600;
     color: var(--vds-brand-text);
+    line-height: 18px;
   }
   .tt-input,
   .tt-select {
@@ -497,6 +482,7 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     background: var(--vds-surface-raised);
     border: 1px solid var(--vds-border);
     border-radius: var(--vds-radius-md);
+    height: 38px;
   }
   .tt-seg-btn {
     padding: 6px 12px;
@@ -516,11 +502,13 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     color: var(--vds-brand-text-strong);
     font-weight: 600;
   }
+  .tt-select { height: 38px; padding-block: 0; }
   .tt-range {
     width: 100%;
-    height: 36px;
+    height: 38px;
     accent-color: #f7921e;
     cursor: pointer;
+    margin: 0;
   }
   .tt-presets {
     display: flex;
@@ -549,7 +537,7 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     color: var(--vds-brand-text);
   }
   .tt-canvas {
-    padding: 28px 26px 34px;
+    padding: 28px 22px 34px;
     min-height: 164px;
     display: flex;
     flex-direction: column;
@@ -701,22 +689,6 @@ const chivoWeights    = [100,200,300,400,500,600,700,800,900];
     font-weight: 600;
     color: #f9b361;
   }
-  .code-copy-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: var(--vds-radius-sm);
-    border: 1px solid rgba(255, 248, 240, 0.16);
-    background: #201f1e;
-    color: #f5f3f0;
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: border-color .15s var(--vds-ease);
-  }
-  .code-copy-btn:hover { border-color: #f9b361; }
   .code-card pre { margin: 0; padding: 20px 22px; overflow-x: auto; }
   .code-card code {
     font-family: var(--mono);

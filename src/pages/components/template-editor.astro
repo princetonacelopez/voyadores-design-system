@@ -36,7 +36,7 @@ import FileTemplateEditor from 'https://cdn.voyadores.com/content/js/file-templa
 // Initialize — pass the element ID (without #)
 const editor = new FileTemplateEditor('my-editor', {
   initialContent: '&lt;p&gt;Hello @Model.FirstName,&lt;/p&gt;&lt;p&gt;Your balance is @Model.Balance.&lt;/p&gt;',
-  height: 300,
+  height: '300px',
   placeholder: 'Start typing here...',
   onInit: function () {
     console.log('Editor ready');
@@ -74,9 +74,9 @@ if (jsonEditor.isValid()) {
 import FileTemplateEditor from '/js/file-template-editor/file-template-editor.js';
 
 const editor = new FileTemplateEditor('demo-template-editor', {
-  initialContent: '<p>Dear <strong>@Model.FirstName @Model.LastName</strong>,</p><p>Your account balance as of <em>@Model.Date</em> is <strong>@Model.Balance</strong>.</p><p>Thank you for banking with Voyadores.</p>',
-  height: 280,
+  height: '280px',
 });
+editor.loadCshtml('<p>Dear <strong>@Model.FirstName @Model.LastName</strong>,</p><p>Your account balance as of <em>@Model.Date</em> is <strong>@Model.Balance</strong>.</p><p>Thank you for banking with Voyadores.</p>');
 
 // Name the controls for screen readers; the plugin only sets visual tooltips.
 const root = document.getElementById('demo-template-editor');
@@ -93,5 +93,20 @@ root.querySelector('.file-template-iframe')?.setAttribute('title', 'Template pre
   .code-block { background: #161616; border-radius: 4px; overflow: auto; margin-bottom: 0; }
   .code-block pre { margin: 0; padding: 20px 24px; }
   .code-block code { font-family: var(--mono); font-size: 13px; color: #f5f5f5; line-height: 1.8; white-space: pre; }
-  .demo-area { padding: 24px; border: 1px solid var(--g5); border-radius: 2px; background: var(--white); cursor: auto; }
+  .demo-area { border: 1px solid var(--g5); border-radius: 2px; background: var(--white); cursor: auto; }
+
+  /* The plugin ships no stylesheet, so the demo lays out its toolbar here */
+  :global(.file-template-toolbar) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid var(--g5); background: var(--g6); }
+  :global(.file-template-toolbar-group), :global(.file-template-mode-toggle) { display: flex; align-items: center; gap: 2px; }
+  :global(.file-template-mode-toggle) { margin-left: auto; }
+  :global(.file-template-toolbar-separator) { width: 1px; height: 20px; background: var(--g4); }
+  :global(.file-template-toolbar button) { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--g1); cursor: pointer; }
+  :global(.file-template-toolbar button:hover) { background: var(--g5); }
+  :global(.file-template-toolbar button.active) { background: var(--g4); }
+  :global(.file-template-toolbar svg) { width: 14px; height: 14px; }
+  :global(.file-template-toolbar svg[viewBox$="512"]) { fill: currentColor; }
+  :global(.file-template-font-size) { height: 32px; padding: 0 8px; border: 1px solid var(--g4); border-radius: 4px; background: var(--white); color: var(--g1); font: 500 13px var(--font); }
+  :global(.file-template-image-input) { display: none; }
+  :global(.file-template-iframe), :global(.file-template-code-view) { width: 100%; border: 0; background: #fff; }
+  :global(.file-template-code-view) { display: none; padding: 16px; resize: vertical; color: #161616; }
 </style>

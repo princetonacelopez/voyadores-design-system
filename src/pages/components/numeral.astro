@@ -114,10 +114,10 @@ numeral('74.3%').value();              // 0.743</code></pre></div>
 
   .num-section-label { font-size: 12px; font-weight: 700; color: var(--vds-text-subtle); margin-bottom: 8px; }
   .num-grid { display: flex; flex-direction: column; }
-  .n-row { display: grid; grid-template-columns: 180px 140px 1fr; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--g5); gap: 16px; }
-  .n-row:last-child { border-bottom: none; }
-  .n-label { font-size: 12px; font-weight: 500; color: var(--vds-text-muted); }
-  .n-format { font-size: 12px; font-family: var(--mono); color: var(--vds-text-subtle); background: var(--g6); padding: 2px 6px; border-radius: 3px; }
-  .n-value { font-size: 14px; font-weight: 600; color: var(--black); font-family: var(--mono); text-align: right; }
-  @media (max-width: 640px) { .n-row { grid-template-columns: 1fr 1fr; } .n-format { display: none; } }
+  :global(.n-row) { display: grid; grid-template-columns: 180px 140px 1fr; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--g5); gap: 16px; }
+  :global(.n-row:last-child) { border-bottom: none; }
+  :global(.n-label) { font-size: 12px; font-weight: 500; color: var(--vds-text-muted); }
+  :global(.n-format) { justify-self: start; font-size: 12px; font-family: var(--mono); color: var(--vds-text-subtle); background: var(--g6); padding: 2px 6px; border-radius: 3px; }
+  :global(.n-value) { font-size: 14px; font-weight: 600; color: var(--black); font-family: var(--mono); text-align: right; }
+  @media (max-width: 640px) { :global(.n-row) { grid-template-columns: 1fr 1fr; } :global(.n-format) { display: none; } }
 </style>

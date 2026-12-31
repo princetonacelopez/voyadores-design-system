@@ -208,6 +208,11 @@ document.querySelectorAll('.vds-pre-wrap').forEach((wrap) => {
 });
 document.querySelectorAll('.vds-doc-content pre').forEach((pre) => {
   if (pre.closest('.code-block, .vds-pre-wrap') || !codeOf(pre).trim()) return;
+  const head = pre.parentElement.querySelector(':scope > .code-head');
+  if (head) {
+    addCopyButton(head, 'inline', () => codeOf(pre));
+    return;
+  }
   const wrap = document.createElement('div');
   wrap.className = 'vds-pre-wrap';
   // Carry the block's own margins over so nothing moves

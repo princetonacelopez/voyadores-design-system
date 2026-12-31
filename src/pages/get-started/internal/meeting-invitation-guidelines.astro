@@ -727,7 +727,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     flex-shrink: 0; width: 26px; height: 26px;
     background: var(--brand); color: #161616;
     border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 700; margin-top: 2px;
+    font-size: 11px; font-weight: 700; margin-top: -2px;
   }
 
   .format-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -745,6 +745,8 @@ import PageHeader from '../../../components/PageHeader.astro';
     flex-shrink: 0;
     font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 3px;
     margin-top: 1px;
+    min-width: 76px;
+    text-align: center;
   }
   .format-badge--format  { background: rgba(84,95,232,.1);  color: var(--vds-indigo-text); }
   .format-badge--example { background: rgba(7,125,85,.1);   color: var(--vds-success-text); }
@@ -817,6 +819,8 @@ import PageHeader from '../../../components/PageHeader.astro';
   .p-badge {
     flex-shrink: 0; margin-top: 3px;
     font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 3px;
+    min-width: 74px;
+    text-align: center;
   }
   .p-badge--required { background: rgba(217,31,17,.1);  color: var(--vds-danger-text); }
   .p-badge--optional { background: rgba(127,127,127,.1); color: var(--vds-text-muted); }
@@ -960,7 +964,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
     background: var(--g5); color: var(--g1);
     display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 700; margin-top: 2px;
+    font-size: 11px; font-weight: 700; margin-top: -2px;
   }
 
   .type-card h4 {
@@ -977,5 +981,7 @@ import PageHeader from '../../../components/PageHeader.astro';
     .meta-item { grid-template-columns: 1fr; gap: 6px; }
     .type-cards { grid-template-columns: 1fr; }
     .output-grid { grid-template-columns: 1fr; }
+    .format-row { flex-wrap: nowrap; }
+    .format-row > :last-child { min-width: 0; }
   }
 </style>

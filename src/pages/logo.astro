@@ -234,6 +234,9 @@ const colorUsages = [
     color: var(--vds-text-heading);
   }
 
+  .logo-dl i { font-size: 14px; }
+  .uc-pill i { font-size: 12px; }
+  .rule-badge i { font-size: 16px; }
   .logo-dl {
     display: inline-flex;
     align-items: center;
@@ -447,18 +450,22 @@ const colorUsages = [
     position: relative;
     line-height: 1.5;
   }
-  .rules-col--do li::before {
-    content: '✓';
+  .rules-col li::before {
+    content: '';
     position: absolute;
     left: 0;
-    font-weight: 700;
+    top: calc(0.75em - 7px);
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    mask: var(--rule-icon) center / contain no-repeat;
+  }
+  .rules-col--do li::before {
+    --rule-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
     color: var(--vds-success-text);
   }
   .rules-col--dont li::before {
-    content: '✕';
-    position: absolute;
-    left: 0;
-    font-weight: 700;
+    --rule-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
     color: var(--vds-danger-text);
   }
 

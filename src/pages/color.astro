@@ -281,11 +281,11 @@ const darkColumns = [
           ></button>
           <div class="sc-meta">
             <span class="sc-step">{s.step}</span>
-            {s.primary && <span class="sc-tag">Primary</span>}
-            {s.note && <span class="sc-tag sc-tag--muted">{s.note}</span>}
           </div>
           <button type="button" class="sc-hex swatch-copy" data-copy={s.hex}>{s.hex}</button>
           <button type="button" class="sc-var swatch-copy" data-copy={`var(${s.v})`} title={`Copy var(${s.v})`}>-{s.step}</button>
+          {s.primary && <span class="sc-tag">Primary</span>}
+          {s.note && <span class="sc-tag sc-tag--muted">{s.note}</span>}
         </div>
       ))}
     </div>
@@ -742,6 +742,7 @@ const darkColumns = [
     font-weight: 600;
     letter-spacing: -0.01em;
   }
+  .navy-copy-cue i { font-size: 14px; }
   .navy-copy-cue {
     display: inline-flex;
     align-items: center;
@@ -769,7 +770,7 @@ const darkColumns = [
     color: var(--vds-text-heading);
     margin: 0;
   }
-  .navy-title-row .var-chip { margin-top: 0; }
+  .navy-title-row .var-chip { margin-top: 0; align-self: center; }
   .navy-role {
     font-size: 13px;
     font-weight: 600;
@@ -852,6 +853,7 @@ const darkColumns = [
     background: var(--vds-brand-subtle);
     padding: 1px 5px;
     border-radius: var(--vds-radius-pill);
+    align-self: flex-start;
   }
   .sc-tag--muted {
     color: var(--vds-text-subtle);

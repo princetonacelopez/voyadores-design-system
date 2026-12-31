@@ -128,13 +128,14 @@ $(function () {
 
   .add-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--g5); }
   .add-row .form-control, .add-row .form-select { flex: 1; min-width: 120px; }
+  .add-row :is(.form-control, .form-select, .btn) { height: 32px; min-height: 0; }
 
-  .rp-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--g5); border-radius: 6px; margin-bottom: 8px; background: var(--g6); }
-  .rp-row:last-child { margin-bottom: 0; }
-  .rp-info { flex: 1; min-width: 0; }
-  .rp-name { display: block; font-size: 13px; font-weight: 600; color: var(--black); }
-  .rp-email { display: block; font-size: 11px; color: var(--vds-text-muted); margin-top: 1px; }
-  .rp-meta { flex-shrink: 0; }
-  .rp-remove { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; background: none; border: 1px solid var(--g5); border-radius: 4px; color: var(--vds-text-muted); cursor: pointer; transition: border-color .12s, color .12s; }
-  .rp-remove:hover { border-color: #d91f11; color: var(--vds-danger-text); }
+  :global(.rp-row) { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--g5); border-radius: 6px; margin-bottom: 8px; background: var(--g6); }
+  :global(.rp-row:last-child) { margin-bottom: 0; }
+  :global(.rp-info) { flex: 1; min-width: 0; }
+  :global(.rp-name) { display: block; font-size: 13px; font-weight: 600; color: var(--black); }
+  :global(.rp-email) { display: block; font-size: 11px; color: var(--vds-text-muted); margin-top: 1px; }
+  :global(.rp-meta) { flex-shrink: 0; }
+  :global(.rp-remove) { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; background: none; border: 1px solid var(--g5); border-radius: 4px; color: var(--vds-text-muted); cursor: pointer; transition: border-color .12s, color .12s; }
+  :global(.rp-remove:hover) { border-color: #d91f11; color: var(--vds-danger-text); }
 </style>

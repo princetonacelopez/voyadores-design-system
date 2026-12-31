@@ -404,7 +404,9 @@ const page = preparePage(await Astro.slots.render('default'), headHtml);
   }
 
   /* Keep readable paragraphs inside docs without interfering with shell or BS demos */
-  /* Browser default margins must not push text off the marker or card edge beside it */
+  /* Spacing is always set on purpose: browser default margins would push text off the
+     icon, marker or card edge beside it. Zero specificity, so any page rule still wins. */
+  :where(.vds-doc-content, .vds-home-main) :where(p, h1, h2, h3, h4, h5, h6, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
   :where(.vds-doc-content section :is(div, li, article)) > :where(p, h3, h4, h5, ul, ol):first-child { margin-top: 0; }
   :where(.vds-doc-content section :is(div, li, article)) > :where(p, h3, h4, h5, ul, ol):last-child { margin-bottom: 0; }
   :where(.vds-doc-content section li) > :where(p) { margin-block: 0; }
@@ -506,6 +508,9 @@ const page = preparePage(await Astro.slots.render('default'), headHtml);
     grid-template-columns: minmax(0, 1fr) var(--vds-toc-w);
   }
 
+  /* The gap before Previous / Next is that component's own, on every page */
+  .vds-doc-content > :nth-last-child(1 of :not(script, style, nav, dialog, .modal, .offcanvas)) { margin-bottom: 0; }
+
   .vds-doc-content {
     width: 100%;
     max-width: 980px;
@@ -580,6 +585,16 @@ const page = preparePage(await Astro.slots.render('default'), headHtml);
     color: var(--vds-brand-text);
     font-weight: 500;
   }
+
+  /* ── Bootstrap demos ─────────────────────────────────────────────────── */
+  /* The theme fixes button heights below their padding, which pushes labels off center */
+  .vds-doc-content .btn:not(.d-none) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vds-doc-content .dropdown-toggle::after { flex-shrink: 0; }
+  .vds-doc-content .table > :not(caption) > * > * { vertical-align: middle; }
 
   /* ── Shared Code Blocks & Global Copy Button ─────────────────────────── */
   .code-block {
@@ -661,6 +676,8 @@ const page = preparePage(await Astro.slots.render('default'), headHtml);
     margin-left: auto;
     flex-shrink: 0;
   }
+  .vds-copy-btn--float,
+  .vds-copy-btn--float:hover { background: #2b2927; } /* solid: long code scrolls underneath */
   .vds-copy-btn--float {
     position: absolute;
     top: 10px;

@@ -88,8 +88,8 @@ moment('2026-02-28').isValid(); // true</code></pre></div>
   .code-block code { font-family: var(--mono); font-size: 13px; color: #f5f5f5; line-height: 1.8; white-space: pre; }
   .demo-area { padding: 24px; border: 1px solid var(--g5); border-radius: 2px; background: var(--white); }
   .moment-grid { display: flex; flex-direction: column; gap: 0; }
-  .m-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--g5); gap: 16px; }
-  .m-row:last-child { border-bottom: none; }
-  .m-label { font-size: 12px; font-weight: 500; color: var(--vds-text-muted); flex-shrink: 0; }
-  .m-value { font-size: 13px; font-weight: 500; color: var(--black); font-family: var(--mono); text-align: right; }
+  :global(.m-row) { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--g5); gap: 16px; }
+  :global(.m-row:last-child) { border-bottom: none; }
+  :global(.m-label) { font-size: 12px; font-weight: 500; color: var(--vds-text-muted); flex-shrink: 0; }
+  :global(.m-value) { font-size: 13px; font-weight: 500; color: var(--black); font-family: var(--mono); text-align: right; }
 </style>

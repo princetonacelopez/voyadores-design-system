@@ -264,8 +264,8 @@ const examples = [
   .pt-param { padding: 12px 14px; }
   .pt-param code { font-family: var(--mono); font-size: 12px; color: var(--vds-brand-text); background: rgba(247,146,30,.08); padding: 2px 6px; border-radius: 3px; }
   .pt-req   { padding: 12px 14px; }
-  .pt-desc  { padding: 12px 14px 12px 0; font-size: 13px; color: var(--vds-text-muted); line-height: 1.6; }
-  .pt-ex    { padding: 12px 14px 12px 0; display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
+  .pt-desc  { padding: 12px 14px; font-size: 13px; color: var(--vds-text-muted); line-height: 1.6; }
+  .pt-ex    { padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
   .ex-tag   { font-family: var(--mono); font-size: 10px; background: var(--g5); color: var(--vds-text-muted); padding: 2px 6px; border-radius: 3px; }
   .badge-req { display: inline-block; font-size: 10px; font-weight: 700; font-family: var(--mono); background: #fadcd9; color: #a1160a; padding: 2px 7px; border-radius: 100px; }
   .badge-opt { display: inline-block; font-size: 10px; font-weight: 700; font-family: var(--mono); background: var(--g5); color: var(--vds-text-muted); padding: 2px 7px; border-radius: 100px; }
@@ -312,7 +312,7 @@ const examples = [
   @media (max-width: 1100px) {
     .tips-grid { grid-template-columns: repeat(2, 1fr); }
     .pt-thead, .pt-row { grid-template-columns: 160px 80px 1fr; }
-    .pt-ex { display: none; }
+    .pt-ex, .pt-thead > span:last-child { display: none; }
   }
   @media (max-width: 900px) {
     .medium-grid { grid-template-columns: 1fr; }
@@ -327,5 +327,8 @@ const examples = [
     .tool-row { grid-template-columns: 1fr; gap: 4px; }
     .pt-thead, .pt-row { grid-template-columns: 1fr; }
     .pt-thead > span:not(:first-child) { display: none; }
+    .pt-param { padding-bottom: 0; }
+    .pt-req { padding-block: 8px 0; }
+    .pt-desc { padding-top: 8px; }
   }
 </style>

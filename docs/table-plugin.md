@@ -20,19 +20,19 @@ It supports two data modes:
 
 | Feature | Desktop | Mobile (< 992px) |
 |---|---|---|
-| AJAX or static data loading | ✓ | ✓ |
-| Loading / empty / error states | ✓ | ✓ |
-| Column sorting (asc / desc) | ✓ | ✓ |
-| Column resize (drag handle) | ✓ | ✗ (hidden) |
-| Column drag-and-drop reorder | ✓ | ✗ (disabled) |
-| Row counter (`#`) column | ✓ | ✓ |
-| Load more / pagination | ✓ | ✓ |
-| Animated add row | ✓ | ✓ |
-| Animated update row | ✓ | ✓ |
-| Animated remove row | ✓ | ✓ |
-| View Transition API support | ✓ | ✓ |
-| Dark theme | ✓ | ✓ |
-| `prefers-reduced-motion` | ✓ | ✓ |
+| AJAX or static data loading | Yes | Yes |
+| Loading / empty / error states | Yes | Yes |
+| Column sorting (asc / desc) | Yes | Yes |
+| Column resize (drag handle) | Yes | No (hidden) |
+| Column drag-and-drop reorder | Yes | No (disabled) |
+| Row counter (`#`) column | Yes | Yes |
+| Load more / pagination | Yes | Yes |
+| Animated add row | Yes | Yes |
+| Animated update row | Yes | Yes |
+| Animated remove row | Yes | Yes |
+| View Transition API support | Yes | Yes |
+| Dark theme | Yes | Yes |
+| `prefers-reduced-motion` | Yes | Yes |
 
 ---
 
